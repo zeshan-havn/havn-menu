@@ -83,6 +83,16 @@ if (/^\/nov29\/(dc|sd|miami|phoenix|chicago)\/?$/i.test(location.pathname)) {
 <!-- the opening line of the menu body: cream field, forest label,
      the instruction set as type -->
 <section class="m-intro">
+  <nav class="m-city-picker" id="havn-city-picker" aria-labelledby="m-city-picker-label" hidden>
+    <p id="m-city-picker-label">Choose your city</p>
+    <div class="m-city-links">
+      <a href="/dc">DMV</a>
+      <a href="/sd">SoCal</a>
+      <a href="/miami">Miami</a>
+      <a href="/phoenix">Phoenix</a>
+      <a href="/chicago">Chicago</a>
+    </div>
+  </nav>
   <p class="m-intro-label"><i aria-hidden="true"></i><span id="menu-week-label">This week&rsquo;s menu</span> <span aria-hidden="true">&middot;</span> <time id="m-menu-date"></time></p>
   <h2 class="m-intro-title">Tap a meal<br>for <em>details</em></h2>
   <svg class="m-rule" viewBox="0 0 340 9" preserveAspectRatio="none" aria-hidden="true" focusable="false">
