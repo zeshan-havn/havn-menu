@@ -36,9 +36,9 @@
     },
     "seafood": {
       "source": "CulinaryOps/Dec 6th Menu File/meal-images/seafood-pomegranate-salmon.png",
-      "source_sha256": "b86fa90cac34ef8f2e661fa43c9240948d0ed1f52f2dbc1cd33246e3ea45fffe",
+      "source_sha256": "32bb255db3231b65944bb553cda1feafde6bb6cadb9f7b420c609247494de4b6",
       "output": "assets/current/seafood.jpg",
-      "output_sha256": "be614cf44ab4059fc4c96d1580133c52a47596b9c6d653ed26dfd94b67496854"
+      "output_sha256": "2777dbb5c3950d8655d4ba1c467ae779a413271f9d8941bca0d95d6333c3ee3d"
     },
     "seafood_2": {
       "source": "CulinaryOps/Dec 6th Menu File/meal-images/seafood_2-garlic-butter-shrimp.png",
