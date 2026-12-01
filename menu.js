@@ -27,17 +27,17 @@
      the next weekly run overwrites it. Authored content that is not in
      the CSV (collection flavors/notes, bespoke art, short display
      names) lives in menu-data.overrides.json and survives every run. */
-  /* delivery-week: 2026-11-29 */
-  var DELIVERY_WEEK = "2026-11-29";
+  /* delivery-week: 2026-12-06 */
+  var DELIVERY_WEEK = "2026-12-06";
   var SECTIONS = [
     {
       label: "Chef Special",
       items: [
         {
-          id: "cheat", name: "Steakhouse Steak with Sage Brown Butter", tag: "Chef special", img: "/assets/current/special.jpg",
-          desc: "Steakhouse steak with a sage brown butter sauce, roasted mushrooms and broccoli over cranberry farro.",
-          cal: 848, protein: 65, fat: 44, fiber: 10, carbs: 43,
-          diet: [["Dairy (milk)", "allergen"], ["Gluten (farro)", "allergen"]]
+          id: "cheat", name: "Birria Beef Bowl", tag: "Chef special", img: "/assets/current/special.jpg",
+          desc: "Adobo braised shredded beef with a mild cilantro salsa verde and roasted corn and peppers and onions over cilantro lime rice.",
+          cal: 680, protein: 64, fat: 21, fiber: 5, carbs: 60,
+          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -45,15 +45,15 @@
       label: "Chicken",
       items: [
         {
-          id: "chicken", name: "Smoky Apple Cider BBQ Chicken", tag: "Chicken", img: "/assets/current/chicken.jpg",
-          desc: "Blackened chicken with a smoky apple cider barbecue sauce, charred zucchini and roasted cauliflower over cilantro lime rice.",
-          cal: 468, protein: 50, fat: 10, fiber: 3, carbs: 51,
-          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
+          id: "chicken", name: "Butter Chicken", tag: "Chicken", img: "/assets/current/chicken.jpg",
+          desc: "Butter chicken with a creamy tikka masala sauce and roasted cauliflower and roasted eggplant over cardamom basmati rice.",
+          cal: 687, protein: 58, fat: 35, fiber: 5, carbs: 44,
+          diet: [["Dairy (cream)", "allergen"], ["Gluten free", "safe"]]
         },
         {
-          id: "chicken_2", name: "Maple Sriracha Chicken Bowl", tag: "Chicken", img: "/assets/current/chicken_2.jpg",
-          desc: "Sesame-marinated chicken breast with a maple sriracha glaze, blistered green beans and roasted carrots over basmati rice.",
-          cal: 675, protein: 60, fat: 17, fiber: 6, carbs: 64,
+          id: "chicken_2", name: "Chimichurri Chicken", tag: "Chicken", img: "/assets/current/chicken_2.jpg",
+          desc: "Grilled chicken thighs with a chimichurri and roasted red bell peppers and zucchini over wild rice.",
+          cal: 671, protein: 56, fat: 36, fiber: 5, carbs: 30,
           diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]
@@ -62,10 +62,10 @@
       label: "Beef",
       items: [
         {
-          id: "beef", name: "Moroccan Lamb & Beef Meatballs with Cranberry Farro", tag: "Beef", img: "/assets/current/beef.jpg",
-          desc: "Moroccan lamb and beef meatballs with a garlic yogurt sauce, harissa roasted butternut squash and cauliflower over cranberry farro.",
-          cal: 819, protein: 58, fat: 41, fiber: 9, carbs: 56,
-          diet: [["Dairy (yogurt)", "allergen"], ["Gluten (farro)", "allergen"]]
+          id: "beef", name: "Mongolian Beef", tag: "Beef", img: "/assets/current/beef.jpg",
+          desc: "Tender sliced beef with a savory sweet Mongolian glaze, roasted broccoli and red peppers over jasmine rice.",
+          cal: 702, protein: 64, fat: 20, fiber: 6, carbs: 62,
+          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -73,16 +73,16 @@
       label: "Seafood",
       items: [
         {
-          id: "seafood", name: "Lemon Caper Salmon", tag: "Seafood", img: "/assets/current/seafood.jpg",
-          desc: "Lemon caper salmon with a lemon caper dill sauce and roasted broccoli and beets over lemon herb quinoa.",
-          cal: 678, protein: 56, fat: 36, fiber: 8, carbs: 32,
-          diet: [["Dairy (lemon caper dill sauce)", "allergen"], ["Gluten free", "safe"]]
+          id: "seafood", name: "Pomegranate Salmon", tag: "Seafood", img: "/assets/current/seafood.jpg",
+          desc: "Pomegranate salmon with a whipped pomegranate sauce, roasted zucchini and roasted rainbow carrots over saffron basmati rice.",
+          cal: 767, protein: 50, fat: 36, fiber: 4, carbs: 57,
+          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         },
         {
-          id: "seafood_2", name: "Hibachi Shrimp Fried Rice", tag: "Seafood", img: "/assets/current/seafood_2.jpg",
-          desc: "Garlic hibachi shrimp with vegetable fried rice, roasted mushrooms and zucchini, finished with a ginger garlic tamari sauce.",
-          cal: 578, protein: 54, fat: 15, fiber: 6, carbs: 51,
-          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
+          id: "seafood_2", name: "Garlic Butter Shrimp", tag: "Seafood", img: "/assets/current/seafood_2.jpg",
+          desc: "Garlic herb shrimp with a lemon garlic butter and roasted cauliflower and zucchini over orzo.",
+          cal: 664, protein: 55, fat: 28, fiber: 5, carbs: 41,
+          diet: [["Dairy (butter)", "allergen"], ["Gluten (orzo)", "allergen"]]
         }
       ]
     },
@@ -90,10 +90,10 @@
       label: "Pasta",
       items: [
         {
-          id: "pasta", name: "Butternut Mac and Cheese with Blackened Chicken", tag: "Pasta", img: "/assets/current/pasta.jpg",
-          desc: "Blackened chicken breast over macaroni with a creamy roasted butternut squash cheese sauce.",
-          cal: 622, protein: 56, fat: 26, fiber: 2, carbs: 44,
-          diet: [["Dairy (cheese)", "allergen"], ["Gluten (pasta)", "allergen"]]
+          id: "pasta", name: "Marry Me Chicken Pasta", tag: "Pasta", img: "/assets/current/pasta.jpg",
+          desc: "Pan seared chicken breast over rigatoni in a sun dried tomato cream sauce.",
+          cal: 780, protein: 67, fat: 37, fiber: 2, carbs: 31,
+          diet: [["Dairy (cream + parmigiano)", "allergen"], ["Gluten (pasta)", "allergen"]]
         }
       ]
     },
@@ -101,9 +101,9 @@
       label: "Vegetarian",
       items: [
         {
-          id: "vegetarian", name: "Thai Coconut Curry Bowl", tag: "Vegetarian", img: "/assets/current/veg.jpg",
-          desc: "Marinated tofu with a thai coconut curry sauce and roasted bell peppers and broccoli and shredded cabbage over jasmine rice.",
-          cal: 692, protein: 44, fat: 35, fiber: 7, carbs: 44,
+          id: "vegetarian", name: "Korean Seared Tofu", tag: "Vegetarian", img: "/assets/current/veg.jpg",
+          desc: "Crispy seared tofu with a gochujang glaze and charred broccoli and roasted cremini mushrooms over basmati rice.",
+          cal: 663, protein: 50, fat: 22, fiber: 10, carbs: 71,
           diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]
@@ -118,10 +118,10 @@
           diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         },
         {
-          id: "salad_2", name: "Harvest Bowl Salad", tag: "Salad", img: "/assets/current/salad_2.jpg",
-          desc: "Diced lemon herb chicken over apple cider slaw and kale with roasted sweet potato, shaved carrot and celery, spiced pickled apple and goat cheese, with balsamic vinaigrette on the side.",
-          cal: 506, protein: 42, fat: 25, fiber: 9, carbs: 29,
-          diet: [["Dairy (goat cheese)", "allergen"], ["Gluten free", "safe"]]
+          id: "salad_2", name: "Chinese Chicken Salad", tag: "Salad", img: "/assets/current/salad_2.jpg",
+          desc: "Sesame chicken over kale and purple cabbage with edamame, carrots, roasted red pepper, dried mango, scallions, and pumpkin seeds, with ginger sesame tamari dressing on the side.",
+          cal: 555, protein: 49, fat: 25, fiber: 9, carbs: 28,
+          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -131,22 +131,22 @@
       side: true,
       items: [
         {
-          id: "oats", name: "Apple Pie Overnight Oats", tag: "Oats", side: true,
-          desc: "Creamy overnight oats with a cinnamon apple topping and a graham oat crumble.",
-          cal: 324, protein: 18, fat: 8, fiber: 4, carbs: 43,
-          diet: [["Dairy (yogurt, milk, butter)", "allergen"], ["Gluten (graham crackers)", "allergen"]]
+          id: "oats", name: "Cinnamon Roll Overnight Oats", tag: "Oats", side: true,
+          desc: "Cinnamon maple overnight oats with a brown sugar cinnamon swirl and a vanilla mascarpone style layer.",
+          cal: 397, protein: 27, fat: 8, fiber: 4, carbs: 51,
+          diet: [["Dairy (yogurt, mascarpone)", "allergen"], ["Gluten free", "safe"]]
         },
         {
-          id: "chia", name: "Biscoff Cookie Butter Chia", tag: "Chia", side: true,
-          desc: "Vanilla yogurt chia pudding with Biscoff cookie butter and crushed Biscoff cookies.",
-          cal: 379, protein: 23, fat: 15, fiber: 9, carbs: 29,
-          diet: [["Dairy (yogurt)", "allergen"], ["Gluten (biscoff)", "allergen"]]
+          id: "chia", name: "Tiramisu Chia Pudding", tag: "Chia", side: true,
+          desc: "Tiramisu chia pudding with a vanilla mascarpone style layer and a light cocoa dusting.",
+          cal: 376, protein: 25, fat: 14, fiber: 11, carbs: 27,
+          diet: [["Dairy (yogurt)", "allergen"], ["Gluten free", "safe"]]
         },
         {
-          id: "chia_2", name: "Pumpkin Cheesecake Chia Pudding", tag: "Chia", side: true,
-          desc: "Pumpkin spice chia pudding with a maple vanilla mascarpone style cheesecake layer and graham oat crumble.",
-          cal: 454, protein: 25, fat: 17, fiber: 10, carbs: 39,
-          diet: [["Dairy (yogurt, mascarpone)", "allergen"], ["Gluten (graham)", "allergen"]]
+          id: "chia_2", name: "Chocolate Chia Pudding", tag: "Chia", side: true,
+          desc: "Chocolate chia pudding with a chocolate mascarpone cream and fresh raspberries.",
+          cal: 323, protein: 23, fat: 13, fiber: 10, carbs: 30,
+          diet: [["Dairy (yogurt)", "allergen"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -156,9 +156,9 @@
       side: true,
       items: [
         {
-          id: "broth", name: "Golden Broth", tag: "Broth", side: true,
-          desc: "Our golden high protein and collagen rich turmeric and coconut milk bone broth slow simmered for 24 hours.",
-          cal: 394, protein: 32, fat: 28, fiber: 0, carbs: 6,
+          id: "broth", name: "Daily Glow Broth", tag: "Broth", side: true,
+          desc: "Clarified chicken bone broth with ginger, lemon, sea salt, white pepper and fresh herbs.",
+          cal: 75, protein: 10, fat: 1, fiber: 0, carbs: 2,
           diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]

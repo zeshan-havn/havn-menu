@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "releaseDigest": "1586a0057a075e968a682a841f29a5e35f6c139570459ff10da802006a2a0fea",
+  "releaseDigest": "286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919",
   "menu": {
-    "id": "delivery-2026-11-29",
-    "version": "sha256-1586a0057a075e968a682a841f29a5e35f6c139570459ff10da802006a2a0fea",
-    "weekLabel": "November 29",
+    "id": "delivery-2026-12-06",
+    "version": "sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919",
+    "weekLabel": "December 6",
     "pricingPolicyId": "backend-25-10-v1",
     "offerPolicyId": "welcome-20-40-v1",
     "imagePolicy": {
@@ -14,25 +14,13 @@
     },
     "featuredIds": [
       "cheat",
-      "chicken_2",
-      "pasta"
+      "beef",
+      "seafood"
     ],
     "presets": {
       "seven": [
         {
           "itemId": "cheat",
-          "quantity": 1
-        },
-        {
-          "itemId": "chicken_2",
-          "quantity": 1
-        },
-        {
-          "itemId": "pasta",
-          "quantity": 1
-        },
-        {
-          "itemId": "chicken",
           "quantity": 1
         },
         {
@@ -44,7 +32,19 @@
           "quantity": 1
         },
         {
+          "itemId": "chicken",
+          "quantity": 1
+        },
+        {
+          "itemId": "chicken_2",
+          "quantity": 1
+        },
+        {
           "itemId": "seafood_2",
+          "quantity": 1
+        },
+        {
+          "itemId": "pasta",
           "quantity": 1
         }
       ],
@@ -54,11 +54,11 @@
           "quantity": 1
         },
         {
-          "itemId": "chicken_2",
+          "itemId": "beef",
           "quantity": 1
         },
         {
-          "itemId": "pasta",
+          "itemId": "seafood",
           "quantity": 1
         },
         {
@@ -66,7 +66,7 @@
           "quantity": 1
         },
         {
-          "itemId": "beef",
+          "itemId": "chicken_2",
           "quantity": 1
         }
       ]
@@ -77,39 +77,34 @@
         "type": "meal",
         "category": "Beef",
         "menuSection": "Chef Special",
-        "name": "Steakhouse Steak with Sage Brown Butter",
+        "name": "Birria Beef Bowl",
         "priceCents": 2500,
-        "description": "Sliced steakhouse steak with a sage brown butter sauce, roasted mushrooms and broccoli over cranberry farro for a hearty, savory plate with a nutty finish.",
+        "description": "Adobo braised shredded beef with a mild cilantro salsa verde and roasted corn and peppers and onions over cilantro lime rice for a rich, slow cooked bowl with a bright finish.",
         "macros": {
-          "calories": 848,
-          "protein": 65,
-          "fat": 44,
-          "fiber": 10,
-          "netCarbs": 43
+          "calories": 680,
+          "protein": 64,
+          "fat": 21,
+          "fiber": 5,
+          "netCarbs": 60
         },
         "diet": [
-          "Dairy (Milk)",
-          "Gluten (Farro)"
+          "Dairy Free",
+          "Gluten Free"
         ],
-        "allergens": [
-          "dairy",
-          "gluten"
-        ],
+        "allergens": [],
         "featured": true,
         "customizations": [
           "Low carb",
           "No carb",
-          "Extra protein",
-          "Dairy-free",
-          "Gluten-free"
+          "Extra protein"
         ],
         "image": {
-          "url": "/assets/releases/sha256-1586a0057a075e968a682a841f29a5e35f6c139570459ff10da802006a2a0fea/cheat.jpg",
-          "width": 1163,
-          "height": 1600,
+          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/cheat.jpg",
+          "width": 1024,
+          "height": 1408,
           "format": "jpeg",
-          "sha256": "1ea1188e7aa710f206a50099e8315207364e19e55a9478a3162c8d6b32e51dc5",
-          "alt": "Steakhouse Steak with Sage Brown Butter"
+          "sha256": "fea782ed90d9644727e5b7470a6f006ba3e22a574a610375c8bbf17364e8226e",
+          "alt": "Birria Beef Bowl"
         }
       },
       {
@@ -117,128 +112,18 @@
         "type": "meal",
         "category": "Chicken",
         "menuSection": "Chicken",
-        "name": "Smoky Apple Cider BBQ Chicken",
+        "name": "Butter Chicken",
         "priceCents": 2500,
-        "description": "Blackened chicken thigh with a smoky apple cider barbecue sauce, charred zucchini and roasted cauliflower over cilantro lime rice for a savory, smoky bowl with a tangy finish.",
+        "description": "Tender butter chicken finished with a creamy tikka masala sauce, served with roasted cauliflower and roasted eggplant over cardamom basmati rice for a warm, aromatic plate with a rich, comforting finish.",
         "macros": {
-          "calories": 468,
-          "protein": 50,
-          "fat": 10,
-          "fiber": 3,
-          "netCarbs": 51
-        },
-        "diet": [
-          "Dairy Free",
-          "Gluten Free"
-        ],
-        "allergens": [],
-        "featured": false,
-        "customizations": [
-          "Low carb",
-          "No carb",
-          "Extra protein"
-        ],
-        "image": {
-          "url": "/assets/releases/sha256-1586a0057a075e968a682a841f29a5e35f6c139570459ff10da802006a2a0fea/chicken.jpg",
-          "width": 1163,
-          "height": 1600,
-          "format": "jpeg",
-          "sha256": "16bfdb9b5dcc76b7547ab3ef901bcbd5421bba1b8c8c35da17fda07c45524b42",
-          "alt": "Smoky Apple Cider BBQ Chicken"
-        }
-      },
-      {
-        "id": "chicken_2",
-        "type": "meal",
-        "category": "Chicken",
-        "menuSection": "Chicken",
-        "name": "Maple Sriracha Chicken Bowl",
-        "priceCents": 2500,
-        "description": "Chicken breast marinated in maple, toasted sesame, ginger and garlic, then roasted and finished with a maple sriracha glaze, served with blistered green beans and roasted carrots over basmati rice for a sweet, spicy bowl with a nutty finish.",
-        "macros": {
-          "calories": 675,
-          "protein": 60,
-          "fat": 17,
-          "fiber": 6,
-          "netCarbs": 64
-        },
-        "diet": [
-          "Dairy Free",
-          "Gluten Free"
-        ],
-        "allergens": [],
-        "featured": true,
-        "customizations": [
-          "Low carb",
-          "No carb",
-          "Extra protein"
-        ],
-        "image": {
-          "url": "/assets/releases/sha256-1586a0057a075e968a682a841f29a5e35f6c139570459ff10da802006a2a0fea/chicken_2.jpg",
-          "width": 1163,
-          "height": 1600,
-          "format": "jpeg",
-          "sha256": "724deefd7b86312515411140c887f2a918da1ca4a68a1eaa2cc0b8dfb3b59b94",
-          "alt": "Maple Sriracha Chicken Bowl"
-        }
-      },
-      {
-        "id": "beef",
-        "type": "meal",
-        "category": "Beef",
-        "menuSection": "Beef",
-        "name": "Moroccan Lamb & Beef Meatballs with Cranberry Farro",
-        "priceCents": 2500,
-        "description": "Moroccan spiced lamb and beef meatballs with a garlic yogurt sauce, harissa roasted butternut squash and cauliflower over cranberry farro for a warm, aromatic plate with a tangy finish.",
-        "macros": {
-          "calories": 819,
+          "calories": 687,
           "protein": 58,
-          "fat": 41,
-          "fiber": 9,
-          "netCarbs": 56
+          "fat": 35,
+          "fiber": 5,
+          "netCarbs": 44
         },
         "diet": [
-          "Dairy (Yogurt)",
-          "Gluten (Farro)"
-        ],
-        "allergens": [
-          "dairy",
-          "gluten"
-        ],
-        "featured": false,
-        "customizations": [
-          "Low carb",
-          "No carb",
-          "Extra protein",
-          "Dairy-free",
-          "Gluten-free"
-        ],
-        "image": {
-          "url": "/assets/releases/sha256-1586a0057a075e968a682a841f29a5e35f6c139570459ff10da802006a2a0fea/beef.jpg",
-          "width": 1163,
-          "height": 1600,
-          "format": "jpeg",
-          "sha256": "27712e779b775e0667aacd7a145a80deefa0b8b6a88ff9bd6554ce21d4d25f3a",
-          "alt": "Moroccan Lamb & Beef Meatballs with Cranberry Farro"
-        }
-      },
-      {
-        "id": "seafood",
-        "type": "meal",
-        "category": "Seafood",
-        "menuSection": "Seafood",
-        "name": "Lemon Caper Salmon",
-        "priceCents": 2500,
-        "description": "Lemon caper salmon with a lemon caper dill sauce and roasted broccoli and beets over lemon herb quinoa for a bright, briny plate with a herbaceous finish.",
-        "macros": {
-          "calories": 678,
-          "protein": 56,
-          "fat": 36,
-          "fiber": 8,
-          "netCarbs": 32
-        },
-        "diet": [
-          "Dairy (Lemon Caper Dill Sauce)",
+          "Dairy (Cream)",
           "Gluten Free"
         ],
         "allergens": [
@@ -252,28 +137,28 @@
           "Dairy-free"
         ],
         "image": {
-          "url": "/assets/releases/sha256-1586a0057a075e968a682a841f29a5e35f6c139570459ff10da802006a2a0fea/seafood.jpg",
-          "width": 1163,
-          "height": 1600,
+          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/chicken.jpg",
+          "width": 1024,
+          "height": 1408,
           "format": "jpeg",
-          "sha256": "ad91c1e246a01b3455a97e56fc5a793189885a0d87c1c0d9e7f05362cc9fba0f",
-          "alt": "Lemon Caper Salmon"
+          "sha256": "b9d33595822231c8fa7fc58470fa71f63a4296a64ce329370b4b664528e10c67",
+          "alt": "Butter Chicken"
         }
       },
       {
-        "id": "seafood_2",
+        "id": "chicken_2",
         "type": "meal",
-        "category": "Seafood",
-        "menuSection": "Seafood",
-        "name": "Hibachi Shrimp Fried Rice",
+        "category": "Chicken",
+        "menuSection": "Chicken",
+        "name": "Chimichurri Chicken",
         "priceCents": 2500,
-        "description": "Garlic hibachi shrimp finished with a ginger garlic tamari sauce, served with roasted mushrooms and zucchini over vegetable fried rice for a savory, colorful bowl with an umami finish.",
+        "description": "Grilled chicken thighs finished with a bright chimichurri, served with roasted red bell peppers and roasted zucchini over wild rice for a fresh, Argentinian inspired plate with a vibrant, garlicky finish.",
         "macros": {
-          "calories": 578,
-          "protein": 54,
-          "fat": 15,
-          "fiber": 6,
-          "netCarbs": 51
+          "calories": 671,
+          "protein": 56,
+          "fat": 36,
+          "fiber": 5,
+          "netCarbs": 30
         },
         "diet": [
           "Dairy Free",
@@ -287,38 +172,108 @@
           "Extra protein"
         ],
         "image": {
-          "url": "/assets/releases/sha256-1586a0057a075e968a682a841f29a5e35f6c139570459ff10da802006a2a0fea/seafood_2.jpg",
+          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/chicken_2.jpg",
           "width": 1024,
           "height": 1408,
           "format": "jpeg",
-          "sha256": "6bcd636aa14d5f3948e9caf69ea24b5d5a678fb53f4ee43e00fae7337ba64346",
-          "alt": "Hibachi Shrimp Fried Rice"
+          "sha256": "a0d47d27d2a8595ab2d90af8179786f6e4d38a5a8e568ea168b5bcb22eaf3233",
+          "alt": "Chimichurri Chicken"
         }
       },
       {
-        "id": "pasta",
+        "id": "beef",
         "type": "meal",
-        "category": "Pasta",
-        "menuSection": "Pasta",
-        "name": "Butternut Mac and Cheese with Blackened Chicken",
+        "category": "Beef",
+        "menuSection": "Beef",
+        "name": "Mongolian Beef",
         "priceCents": 2500,
-        "description": "Blackened chicken breast over macaroni folded through a generous cheese sauce blended with roasted butternut squash for a rich, savory dish with a creamy finish.",
+        "description": "Tender sliced beef finished with a savory sweet Mongolian glaze, served with roasted broccoli and red peppers over jasmine rice for a rich, colorful bowl with a glossy finish.",
         "macros": {
-          "calories": 622,
-          "protein": 56,
-          "fat": 26,
-          "fiber": 2,
-          "netCarbs": 44
+          "calories": 702,
+          "protein": 64,
+          "fat": 20,
+          "fiber": 6,
+          "netCarbs": 62
         },
         "diet": [
-          "Dairy (Cheese)",
-          "Gluten (Pasta)"
+          "Dairy Free",
+          "Gluten Free"
+        ],
+        "allergens": [],
+        "featured": true,
+        "customizations": [
+          "Low carb",
+          "No carb",
+          "Extra protein"
+        ],
+        "image": {
+          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/beef.jpg",
+          "width": 1024,
+          "height": 1408,
+          "format": "jpeg",
+          "sha256": "faa068deff02420d291e1a8b1f595d5f75c43cf0696657f91ddcdd5e61515f45",
+          "alt": "Mongolian Beef"
+        }
+      },
+      {
+        "id": "seafood",
+        "type": "meal",
+        "category": "Seafood",
+        "menuSection": "Seafood",
+        "name": "Pomegranate Salmon",
+        "priceCents": 2500,
+        "description": "Salmon marinated in pomegranate molasses, sumac and Aleppo pepper, then roasted and served over saffron basmati rice with roasted zucchini, rainbow carrots and a whipped pomegranate sauce.",
+        "macros": {
+          "calories": 767,
+          "protein": 50,
+          "fat": 36,
+          "fiber": 4,
+          "netCarbs": 57
+        },
+        "diet": [
+          "Dairy Free",
+          "Gluten Free"
+        ],
+        "allergens": [],
+        "featured": true,
+        "customizations": [
+          "Low carb",
+          "No carb",
+          "Extra protein"
+        ],
+        "image": {
+          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/seafood.jpg",
+          "width": 654,
+          "height": 900,
+          "format": "jpeg",
+          "sha256": "2668cd50f7ceb20c7d610b6c077d01081c5a255cbd258158c50c1f467d31526d",
+          "alt": "Pomegranate Salmon"
+        }
+      },
+      {
+        "id": "seafood_2",
+        "type": "meal",
+        "category": "Seafood",
+        "menuSection": "Seafood",
+        "name": "Garlic Butter Shrimp",
+        "priceCents": 2500,
+        "description": "Garlic herb shrimp with a lemon garlic butter and roasted cauliflower and zucchini over orzo for a buttery, garlic forward plate with a bright lemon finish.",
+        "macros": {
+          "calories": 664,
+          "protein": 55,
+          "fat": 28,
+          "fiber": 5,
+          "netCarbs": 41
+        },
+        "diet": [
+          "Dairy (Butter)",
+          "Gluten (Orzo)"
         ],
         "allergens": [
           "dairy",
           "gluten"
         ],
-        "featured": true,
+        "featured": false,
         "customizations": [
           "Low carb",
           "No carb",
@@ -327,12 +282,52 @@
           "Gluten-free"
         ],
         "image": {
-          "url": "/assets/releases/sha256-1586a0057a075e968a682a841f29a5e35f6c139570459ff10da802006a2a0fea/pasta.jpg",
-          "width": 1163,
-          "height": 1600,
+          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/seafood_2.jpg",
+          "width": 1024,
+          "height": 1408,
           "format": "jpeg",
-          "sha256": "ecc29db80bde4efa312b085469fd87dad713528c9f8d84c589b1f8c36963d14c",
-          "alt": "Butternut Mac and Cheese with Blackened Chicken"
+          "sha256": "3e4ff72a75f698a3f2cd9b0b8046637ab4894a8cc3220ec4469c1f9b23066937",
+          "alt": "Garlic Butter Shrimp"
+        }
+      },
+      {
+        "id": "pasta",
+        "type": "meal",
+        "category": "Pasta",
+        "menuSection": "Pasta",
+        "name": "Marry Me Chicken Pasta",
+        "priceCents": 2500,
+        "description": "Pan seared chicken breast over rigatoni in a sun dried tomato cream sauce with garlic, Parmigiano, Italian herbs, and a hint of red pepper for a rich, indulgent Italian American pasta with a deeply savory finish.",
+        "macros": {
+          "calories": 780,
+          "protein": 67,
+          "fat": 37,
+          "fiber": 2,
+          "netCarbs": 31
+        },
+        "diet": [
+          "Dairy (Cream + Parmigiano)",
+          "Gluten (Pasta)"
+        ],
+        "allergens": [
+          "dairy",
+          "gluten"
+        ],
+        "featured": false,
+        "customizations": [
+          "Low carb",
+          "No carb",
+          "Extra protein",
+          "Dairy-free",
+          "Gluten-free"
+        ],
+        "image": {
+          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/pasta.jpg",
+          "width": 1024,
+          "height": 1408,
+          "format": "jpeg",
+          "sha256": "865b5d0848176b5777736b857ddd835b200adeb26ac0f03a40a7f3080b9c70e8",
+          "alt": "Marry Me Chicken Pasta"
         }
       },
       {
@@ -340,15 +335,15 @@
         "type": "meal",
         "category": "Veg",
         "menuSection": "Veg",
-        "name": "Thai Coconut Curry Bowl",
+        "name": "Korean Seared Tofu",
         "priceCents": 2500,
-        "description": "Marinated tofu with a thai coconut curry sauce and roasted bell peppers and broccoli and shredded cabbage over jasmine rice for a rich, fragrant bowl with a creamy coconut finish.",
+        "description": "Extra firm tofu seared crispy and finished with a sweet spicy gochujang glaze, served with charred broccoli and roasted cremini mushrooms over basmati rice for a bold, Korean inspired plate with a fiery, umami finish.",
         "macros": {
-          "calories": 692,
-          "protein": 44,
-          "fat": 35,
-          "fiber": 7,
-          "netCarbs": 44
+          "calories": 663,
+          "protein": 50,
+          "fat": 22,
+          "fiber": 10,
+          "netCarbs": 71
         },
         "diet": [
           "Dairy Free",
@@ -362,12 +357,12 @@
           "Extra protein"
         ],
         "image": {
-          "url": "/assets/releases/sha256-1586a0057a075e968a682a841f29a5e35f6c139570459ff10da802006a2a0fea/vegetarian.jpg",
-          "width": 1024,
-          "height": 1408,
+          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/vegetarian.jpg",
+          "width": 654,
+          "height": 900,
           "format": "jpeg",
-          "sha256": "731ec3800ce43c28c8fa25d81d72996294506060f53dbc5bf51bb283d2903868",
-          "alt": "Thai Coconut Curry Bowl"
+          "sha256": "8090f592561f6b790130d39b8c4d7bfa784a480ff112e6cdf8758307e98bd854",
+          "alt": "Korean Seared Tofu"
         }
       },
       {
@@ -398,7 +393,7 @@
           "Extra protein"
         ],
         "image": {
-          "url": "/assets/releases/sha256-1586a0057a075e968a682a841f29a5e35f6c139570459ff10da802006a2a0fea/salad.jpg",
+          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/salad.jpg",
           "width": 1024,
           "height": 1280,
           "format": "jpeg",
@@ -411,20 +406,55 @@
         "type": "meal",
         "category": "Salads",
         "menuSection": "Salads",
-        "name": "Harvest Bowl Salad",
+        "name": "Chinese Chicken Salad",
         "priceCents": 2500,
-        "description": "Diced lemon herb chicken over apple cider cabbage slaw and kale with roasted sweet potatoes, carrots, celery, spiced pickled apple, goat cheese and toasted pumpkin seeds, served with a balsamic vinaigrette on the side for a colorful, hearty salad with a bright, tangy finish.",
+        "description": "Sesame chicken over a sturdy kale and shredded purple cabbage base with edamame, shredded carrots, cooled roasted red pepper, dried mango, scallions, and plain toasted pumpkin seeds, served with a ginger sesame tamari dressing on the side for a bright, savory salad with distinct sweet, nutty, and umami notes.",
         "macros": {
-          "calories": 506,
-          "protein": 42,
+          "calories": 555,
+          "protein": 49,
           "fat": 25,
           "fiber": 9,
-          "netCarbs": 29
+          "netCarbs": 28
         },
         "diet": [
-          "Dairy (Goat Cheese)",
+          "Dairy Free",
           "Gluten Free",
           "high protein"
+        ],
+        "allergens": [],
+        "featured": false,
+        "customizations": [
+          "Low carb",
+          "No carb",
+          "Extra protein"
+        ],
+        "image": {
+          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/salad_2.jpg",
+          "width": 1024,
+          "height": 1280,
+          "format": "jpeg",
+          "sha256": "b759fa18144c3526e803769675b557f61c74da30df66b1e6ceadbde7c5a32711",
+          "alt": "Chinese Chicken Salad"
+        }
+      },
+      {
+        "id": "oats",
+        "type": "side",
+        "category": "Breakfast",
+        "menuSection": "Breakfast",
+        "name": "Cinnamon Roll Overnight Oats",
+        "priceCents": 1000,
+        "description": "Creamy cinnamon maple overnight oats layered with a brown sugar cinnamon swirl and finished with a lightly sweet vanilla mascarpone style cream.",
+        "macros": {
+          "calories": 397,
+          "protein": 27,
+          "fat": 8,
+          "fiber": 4,
+          "netCarbs": 51
+        },
+        "diet": [
+          "Dairy (Yogurt, Mascarpone)",
+          "Gluten Free"
         ],
         "allergens": [
           "dairy"
@@ -435,46 +465,6 @@
           "No carb",
           "Extra protein",
           "Dairy-free"
-        ],
-        "image": {
-          "url": "/assets/releases/sha256-1586a0057a075e968a682a841f29a5e35f6c139570459ff10da802006a2a0fea/salad_2.jpg",
-          "width": 1024,
-          "height": 1280,
-          "format": "jpeg",
-          "sha256": "feb59470dc33547695ca11f3323c61a9134ee9563078bd52a765d177ebe5fdb6",
-          "alt": "Harvest Bowl Salad"
-        }
-      },
-      {
-        "id": "oats",
-        "type": "side",
-        "category": "Breakfast",
-        "menuSection": "Breakfast",
-        "name": "Apple Pie Overnight Oats",
-        "priceCents": 1000,
-        "description": "Creamy yogurt overnight oats layered with butter sautéed cinnamon apples and finished with a graham oat crumble for a cozy, creamy breakfast with a cinnamon finish.",
-        "macros": {
-          "calories": 324,
-          "protein": 18,
-          "fat": 8,
-          "fiber": 4,
-          "netCarbs": 43
-        },
-        "diet": [
-          "Dairy (Yogurt, Milk, Butter)",
-          "Gluten (Graham Crackers)"
-        ],
-        "allergens": [
-          "dairy",
-          "gluten"
-        ],
-        "featured": false,
-        "customizations": [
-          "Low carb",
-          "No carb",
-          "Extra protein",
-          "Dairy-free",
-          "Gluten-free"
         ]
       },
       {
@@ -482,31 +472,29 @@
         "type": "side",
         "category": "Breakfast",
         "menuSection": "Breakfast",
-        "name": "Biscoff Cookie Butter Chia",
+        "name": "Tiramisu Chia Pudding",
         "priceCents": 1000,
-        "description": "Creamy vanilla yogurt chia pudding layered with Biscoff cookie butter and finished with crushed Biscoff cookies.",
+        "description": "Creamy tiramisu chia pudding layered with a vanilla mascarpone style cream and finished with a light cocoa dusting.",
         "macros": {
-          "calories": 379,
-          "protein": 23,
-          "fat": 15,
-          "fiber": 9,
-          "netCarbs": 29
+          "calories": 376,
+          "protein": 25,
+          "fat": 14,
+          "fiber": 11,
+          "netCarbs": 27
         },
         "diet": [
           "Dairy (Yogurt)",
-          "Gluten (Biscoff)"
+          "Gluten Free"
         ],
         "allergens": [
-          "dairy",
-          "gluten"
+          "dairy"
         ],
         "featured": false,
         "customizations": [
           "Low carb",
           "No carb",
           "Extra protein",
-          "Dairy-free",
-          "Gluten-free"
+          "Dairy-free"
         ]
       },
       {
@@ -514,31 +502,29 @@
         "type": "side",
         "category": "Breakfast",
         "menuSection": "Breakfast",
-        "name": "Pumpkin Cheesecake Chia Pudding",
+        "name": "Chocolate Chia Pudding",
         "priceCents": 1000,
-        "description": "Pumpkin spice chia pudding layered with a maple vanilla mascarpone style cheesecake cream and finished with a graham oat crumble.",
+        "description": "Creamy chocolate chia pudding layered with a chocolate mascarpone cream and finished with fresh raspberries.",
         "macros": {
-          "calories": 454,
-          "protein": 25,
-          "fat": 17,
+          "calories": 323,
+          "protein": 23,
+          "fat": 13,
           "fiber": 10,
-          "netCarbs": 39
+          "netCarbs": 30
         },
         "diet": [
-          "Dairy (Yogurt, Mascarpone)",
-          "Gluten (Graham)"
+          "Dairy (Yogurt)",
+          "Gluten Free"
         ],
         "allergens": [
-          "dairy",
-          "gluten"
+          "dairy"
         ],
         "featured": false,
         "customizations": [
           "Low carb",
           "No carb",
           "Extra protein",
-          "Dairy-free",
-          "Gluten-free"
+          "Dairy-free"
         ]
       },
       {
@@ -546,15 +532,15 @@
         "type": "side",
         "category": "Wellness",
         "menuSection": "Wellness",
-        "name": "Golden Broth",
+        "name": "Daily Glow Broth",
         "priceCents": 1000,
-        "description": "Our golden turmeric and coconut milk bone broth slow simmered for 24 hours with fresh ginger and warming spices.",
+        "description": "Clarified chicken bone broth with ginger, lemon, sea salt, white pepper, parsley and thyme, served warm or chilled.",
         "macros": {
-          "calories": 394,
-          "protein": 32,
-          "fat": 28,
+          "calories": 75,
+          "protein": 10,
+          "fat": 1,
           "fiber": 0,
-          "netCarbs": 6
+          "netCarbs": 2
         },
         "diet": [
           "Dairy Free",
@@ -610,11 +596,11 @@
   "cities": {
     "DC": {
       "timezone": "America/New_York",
-      "cutoffAt": "2026-11-27T00:00:00Z",
+      "cutoffAt": "2026-12-04T00:00:00Z",
       "cutoffLabel": "Thursday at 7 PM ET",
       "deliveryDates": [
-        "2026-11-29",
-        "2026-11-30"
+        "2026-12-06",
+        "2026-12-07"
       ],
       "deliveryWindows": [
         "Sunday Morning",
@@ -628,11 +614,11 @@
     },
     "SD": {
       "timezone": "America/Los_Angeles",
-      "cutoffAt": "2026-11-27T04:00:00Z",
-      "cutoffLabel": "Thursday at 8 PM PT",
+      "cutoffAt": "2026-12-04T00:00:00Z",
+      "cutoffLabel": "Thursday at 4 PM PT",
       "deliveryDates": [
-        "2026-11-29",
-        "2026-11-30"
+        "2026-12-06",
+        "2026-12-07"
       ],
       "deliveryWindows": [
         "Sunday Morning",
