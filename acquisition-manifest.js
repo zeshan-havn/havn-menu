@@ -1,11 +1,11 @@
-/* acquisition-manifest.json sha256=55f14c22245b1232a6b15e8703880f3dbef67b68d4a965c13dfa083753b4f450 */
+/* acquisition-manifest.json sha256=d20cff4ce0ac951b30dbe2cdb0fa542e6b8f8e3ba900425472109f671b98a607 */
 window.HAVN_ACQUISITION_MANIFEST =
 {
   "schemaVersion": 1,
-  "releaseDigest": "286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919",
+  "releaseDigest": "d8fcf144c1e4ca7a1e5d153be8252509647626a39bc20fa7f43b8e5f4b7347cf",
   "menu": {
     "id": "delivery-2026-12-06",
-    "version": "sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919",
+    "version": "sha256-d8fcf144c1e4ca7a1e5d153be8252509647626a39bc20fa7f43b8e5f4b7347cf",
     "weekLabel": "December 6",
     "pricingPolicyId": "backend-25-10-v1",
     "offerPolicyId": "welcome-20-40-v1",
@@ -101,7 +101,7 @@ window.HAVN_ACQUISITION_MANIFEST =
           "Extra protein"
         ],
         "image": {
-          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/cheat.jpg",
+          "url": "/assets/releases/sha256-d8fcf144c1e4ca7a1e5d153be8252509647626a39bc20fa7f43b8e5f4b7347cf/cheat.jpg",
           "width": 1024,
           "height": 1408,
           "format": "jpeg",
@@ -139,7 +139,7 @@ window.HAVN_ACQUISITION_MANIFEST =
           "Dairy-free"
         ],
         "image": {
-          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/chicken.jpg",
+          "url": "/assets/releases/sha256-d8fcf144c1e4ca7a1e5d153be8252509647626a39bc20fa7f43b8e5f4b7347cf/chicken.jpg",
           "width": 1024,
           "height": 1408,
           "format": "jpeg",
@@ -174,7 +174,7 @@ window.HAVN_ACQUISITION_MANIFEST =
           "Extra protein"
         ],
         "image": {
-          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/chicken_2.jpg",
+          "url": "/assets/releases/sha256-d8fcf144c1e4ca7a1e5d153be8252509647626a39bc20fa7f43b8e5f4b7347cf/chicken_2.jpg",
           "width": 1024,
           "height": 1408,
           "format": "jpeg",
@@ -209,7 +209,7 @@ window.HAVN_ACQUISITION_MANIFEST =
           "Extra protein"
         ],
         "image": {
-          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/beef.jpg",
+          "url": "/assets/releases/sha256-d8fcf144c1e4ca7a1e5d153be8252509647626a39bc20fa7f43b8e5f4b7347cf/beef.jpg",
           "width": 1024,
           "height": 1408,
           "format": "jpeg",
@@ -244,11 +244,11 @@ window.HAVN_ACQUISITION_MANIFEST =
           "Extra protein"
         ],
         "image": {
-          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/seafood.jpg",
-          "width": 654,
-          "height": 900,
+          "url": "/assets/releases/sha256-d8fcf144c1e4ca7a1e5d153be8252509647626a39bc20fa7f43b8e5f4b7347cf/seafood.jpg",
+          "width": 1163,
+          "height": 1600,
           "format": "jpeg",
-          "sha256": "2668cd50f7ceb20c7d610b6c077d01081c5a255cbd258158c50c1f467d31526d",
+          "sha256": "be614cf44ab4059fc4c96d1580133c52a47596b9c6d653ed26dfd94b67496854",
           "alt": "Pomegranate Salmon"
         }
       },
@@ -284,7 +284,7 @@ window.HAVN_ACQUISITION_MANIFEST =
           "Gluten-free"
         ],
         "image": {
-          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/seafood_2.jpg",
+          "url": "/assets/releases/sha256-d8fcf144c1e4ca7a1e5d153be8252509647626a39bc20fa7f43b8e5f4b7347cf/seafood_2.jpg",
           "width": 1024,
           "height": 1408,
           "format": "jpeg",
@@ -324,7 +324,7 @@ window.HAVN_ACQUISITION_MANIFEST =
           "Gluten-free"
         ],
         "image": {
-          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/pasta.jpg",
+          "url": "/assets/releases/sha256-d8fcf144c1e4ca7a1e5d153be8252509647626a39bc20fa7f43b8e5f4b7347cf/pasta.jpg",
           "width": 1024,
           "height": 1408,
           "format": "jpeg",
@@ -359,7 +359,7 @@ window.HAVN_ACQUISITION_MANIFEST =
           "Extra protein"
         ],
         "image": {
-          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/vegetarian.jpg",
+          "url": "/assets/releases/sha256-d8fcf144c1e4ca7a1e5d153be8252509647626a39bc20fa7f43b8e5f4b7347cf/vegetarian.jpg",
           "width": 654,
           "height": 900,
           "format": "jpeg",
@@ -395,7 +395,7 @@ window.HAVN_ACQUISITION_MANIFEST =
           "Extra protein"
         ],
         "image": {
-          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/salad.jpg",
+          "url": "/assets/releases/sha256-d8fcf144c1e4ca7a1e5d153be8252509647626a39bc20fa7f43b8e5f4b7347cf/salad.jpg",
           "width": 1024,
           "height": 1280,
           "format": "jpeg",
@@ -431,7 +431,7 @@ window.HAVN_ACQUISITION_MANIFEST =
           "Extra protein"
         ],
         "image": {
-          "url": "/assets/releases/sha256-286ce96c42d058d523ef5238fbf3d4ca4cfc854e2d7924171630dabf2e4a5919/salad_2.jpg",
+          "url": "/assets/releases/sha256-d8fcf144c1e4ca7a1e5d153be8252509647626a39bc20fa7f43b8e5f4b7347cf/salad_2.jpg",
           "width": 1024,
           "height": 1280,
           "format": "jpeg",
