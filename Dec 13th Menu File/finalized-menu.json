@@ -1,0 +1,796 @@
+{
+  "$schema": "../finalized-menu.schema.json",
+  "week": "2026-12-13",
+  "market_scope": "both",
+  "authored_by": "Zeshan Afzal · final December 13 portion sheet approved for release",
+  "notes": "Owner-reviewed December 13 portions and per-serving nutrition. Steak uses toasted brown rice. Portion-only changes retain the existing dish photography.",
+  "slots": {
+    "cheat": {
+      "display_name": "Chicken Shawarma Bowl",
+      "ops_match_name": "Chicken Shawarma Bowl",
+      "featured": true,
+      "protein_category": "chicken",
+      "inherent_mods": [],
+      "short_description": "Shawarma chicken with a red, white and green sauce, roasted bell peppers and charred sweet corn over cumin rice pilaf",
+      "long_description": "Warm spiced chicken shawarma finished with a red, white and green sauce, served with roasted bell peppers and charred sweet corn over cumin rice pilaf for a bold, smoky bowl with a bright finish.",
+      "dairy": "Dairy (Yogurt)",
+      "gluten": "Gluten Free",
+      "allergens": [
+        "dairy"
+      ],
+      "macros": {
+        "calories": 692,
+        "protein_g": 56,
+        "fat_g": 27,
+        "fiber_g": 4,
+        "net_carbs_g": 55
+      },
+      "components": [
+        {
+          "recipe": "Shawarma",
+          "type": "protein",
+          "oz": 6.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Cumin Rice Pilaf",
+          "type": "carb",
+          "oz": 4.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Bell Peppers",
+          "type": "vegetable",
+          "oz": 3,
+          "is_new": false
+        },
+        {
+          "recipe": "Corn",
+          "type": "vegetable",
+          "oz": 2.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Red Sauce",
+          "type": "sauce",
+          "oz": 0.5,
+          "is_new": false
+        },
+        {
+          "recipe": "White Sauce",
+          "type": "sauce",
+          "oz": 2,
+          "is_new": false
+        },
+        {
+          "recipe": "Green Sauce",
+          "type": "sauce",
+          "oz": 0.5,
+          "is_new": false
+        }
+      ],
+      "is_new_dish": false
+    },
+    "chicken": {
+      "display_name": "Honey Sriracha Chicken Bowl",
+      "ops_match_name": "Honey Sriracha Chicken Bowl",
+      "featured": false,
+      "protein_category": "chicken",
+      "inherent_mods": [],
+      "short_description": "Roasted chicken breast with a sweet and spicy honey sriracha glaze, charred green beans and roasted carrots over basmati rice",
+      "long_description": "Roasted chicken breast finished with a sweet and spicy honey sriracha glaze, served with charred green beans and roasted carrots over basmati rice for a colorful, high protein bowl with a fiery finish.",
+      "dairy": "Dairy Free",
+      "gluten": "Gluten Free",
+      "allergens": [],
+      "macros": {
+        "calories": 742,
+        "protein_g": 63,
+        "fat_g": 16,
+        "fiber_g": 6,
+        "net_carbs_g": 86
+      },
+      "components": [
+        {
+          "recipe": "Soy Agave Chicken Breast",
+          "type": "protein",
+          "oz": 6.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Basmati Rice",
+          "type": "carb",
+          "oz": 4.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Blistered Green Beans",
+          "type": "vegetable",
+          "oz": 3,
+          "is_new": false
+        },
+        {
+          "recipe": "Carrots",
+          "type": "vegetable",
+          "oz": 3,
+          "is_new": false
+        },
+        {
+          "recipe": "Honey Chili Tamari Glaze",
+          "type": "sauce",
+          "oz": 2,
+          "is_new": false
+        }
+      ],
+      "is_new_dish": false
+    },
+    "chicken_2": {
+      "display_name": "Lemon Herb Chicken with Whipped Feta",
+      "ops_match_name": "Lemon Herb Chicken with Whipped Feta",
+      "featured": false,
+      "protein_category": "chicken",
+      "inherent_mods": [],
+      "short_description": "Lemon herb chicken breast with a whipped lemon garlic feta and roasted sweet potato and lacinato kale with a house pickled vegetable medley and dried cranberries",
+      "long_description": "Lemon herb chicken breast with a whipped lemon garlic feta and roasted sweet potato and lacinato kale with a house pickled vegetable medley and dried cranberries for a bright, herb forward plate with a creamy finish.",
+      "dairy": "Dairy (Feta)",
+      "gluten": "Gluten Free",
+      "allergens": [
+        "dairy"
+      ],
+      "macros": {
+        "calories": 634,
+        "protein_g": 55,
+        "fat_g": 31,
+        "fiber_g": 7,
+        "net_carbs_g": 32
+      },
+      "components": [
+        {
+          "recipe": "Lemon Herb Chicken",
+          "type": "protein",
+          "oz": 5,
+          "is_new": false
+        },
+        {
+          "recipe": "Roasted Sweet Potatoes",
+          "type": "carb",
+          "oz": 4,
+          "is_new": false
+        },
+        {
+          "recipe": "Lacinato Kale",
+          "type": "vegetable",
+          "oz": 4.5,
+          "is_new": false
+        },
+        {
+          "recipe": "House Pickled Vegetable Medley",
+          "type": "vegetable",
+          "oz": 1.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Dried Cranberries",
+          "type": "vegetable",
+          "oz": 0.25,
+          "is_new": false
+        },
+        {
+          "recipe": "Whipped Lemon Garlic Feta",
+          "type": "sauce",
+          "oz": 2,
+          "is_new": false
+        },
+        {
+          "recipe": "Herb Finishing Oil",
+          "type": "sauce",
+          "oz": 0.25,
+          "is_new": false
+        }
+      ]
+    },
+    "beef": {
+      "display_name": "Texas Steakhouse Steak",
+      "ops_match_name": "Texas Steakhouse Steak",
+      "featured": false,
+      "protein_category": "beef",
+      "inherent_mods": [],
+      "short_description": "Sliced steak with a garlic herb steakhouse butter, roasted mushrooms and broccoli over toasted brown rice",
+      "long_description": "Sliced herb marinated steak finished with a garlic herb steakhouse butter, served with roasted mushrooms and broccoli over toasted brown rice for a hearty, classic plate with a buttery finish.",
+      "dairy": "Dairy (Milk)",
+      "gluten": "Gluten Free",
+      "allergens": [
+        "dairy"
+      ],
+      "macros": {
+        "calories": 784,
+        "protein_g": 64,
+        "fat_g": 42,
+        "fiber_g": 7,
+        "net_carbs_g": 33
+      },
+      "components": [
+        {
+          "recipe": "Top Sirloin",
+          "type": "protein",
+          "oz": 6.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Brown Rice",
+          "type": "carb",
+          "oz": 4.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Mushrooms",
+          "type": "vegetable",
+          "oz": 3,
+          "is_new": false
+        },
+        {
+          "recipe": "Broccoli",
+          "type": "vegetable",
+          "oz": 3,
+          "is_new": false
+        },
+        {
+          "recipe": "Garlic Herb Steakhouse Butter",
+          "type": "sauce",
+          "oz": 0.75,
+          "is_new": false
+        }
+      ],
+      "is_new_dish": false
+    },
+    "seafood": {
+      "display_name": "Blackened Salmon",
+      "ops_match_name": "Blackened Salmon",
+      "featured": true,
+      "protein_category": "seafood",
+      "inherent_mods": [],
+      "short_description": "Blackened Salmon with a Maple Honey Dijon Reduction and Roasted Broccoli and Roasted Beets over Tri Color Quinoa",
+      "long_description": "Blackened salmon finished with a maple honey dijon reduction, served with roasted broccoli and roasted beets over tri color quinoa for a sweet, savory seafood plate with a refined finish.",
+      "dairy": "Dairy Free",
+      "gluten": "Gluten Free",
+      "allergens": [],
+      "macros": {
+        "calories": 665,
+        "protein_g": 55,
+        "fat_g": 31,
+        "fiber_g": 8,
+        "net_carbs_g": 41
+      },
+      "components": [
+        {
+          "recipe": "Salmon",
+          "type": "protein",
+          "oz": 6,
+          "is_new": false
+        },
+        {
+          "recipe": "Tri-color Quinoa",
+          "type": "carb",
+          "oz": 4.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Broccoli",
+          "type": "vegetable",
+          "oz": 3,
+          "is_new": false
+        },
+        {
+          "recipe": "Beets",
+          "type": "vegetable",
+          "oz": 3,
+          "is_new": false
+        },
+        {
+          "recipe": "Maple Honey Dijon Reduction",
+          "type": "sauce",
+          "oz": 2,
+          "is_new": false
+        }
+      ],
+      "is_new_dish": false
+    },
+    "seafood_2": {
+      "display_name": "Bang Bang Shrimp Bowl",
+      "ops_match_name": "Bang Bang Shrimp Bowl",
+      "featured": true,
+      "protein_category": "seafood",
+      "inherent_mods": [],
+      "short_description": "Garlic herb shrimp with a creamy sweet chili bang bang sauce, charred corn and roasted red peppers over cilantro lime rice",
+      "long_description": "Garlic herb shrimp finished with a creamy sweet chili bang bang sauce, served with charred corn and roasted red peppers over cilantro lime rice for a bold, colorful bowl with a sweet heat finish.",
+      "dairy": "Dairy Free",
+      "gluten": "Gluten Free",
+      "allergens": [],
+      "macros": {
+        "calories": 729,
+        "protein_g": 52,
+        "fat_g": 27,
+        "fiber_g": 4,
+        "net_carbs_g": 66
+      },
+      "components": [
+        {
+          "recipe": "Garlic Herb Shrimp",
+          "type": "protein",
+          "oz": 6.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Cilantro Lime Rice (basmati Rice)",
+          "type": "carb",
+          "oz": 4.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Corn",
+          "type": "vegetable",
+          "oz": 3,
+          "is_new": false
+        },
+        {
+          "recipe": "Roasted Red Peppers",
+          "type": "vegetable",
+          "oz": 3,
+          "is_new": false
+        },
+        {
+          "recipe": "Bang Bang Sauce",
+          "type": "sauce",
+          "oz": 2,
+          "is_new": false
+        }
+      ],
+      "is_new_dish": false
+    },
+    "pasta": {
+      "display_name": "Beef Bolognese",
+      "ops_match_name": "Beef Bolognese",
+      "featured": false,
+      "protein_category": "beef",
+      "inherent_mods": [],
+      "short_description": "Beef bolognese with a rich tomato sofrito over pappardelle",
+      "long_description": "Slow simmered beef bolognese with a rich tomato sofrito over pappardelle for a hearty, classic Italian plate with a deep, comforting finish.",
+      "dairy": "Dairy Free",
+      "gluten": "Gluten (Pasta)",
+      "allergens": [
+        "gluten"
+      ],
+      "macros": {
+        "calories": 654,
+        "protein_g": 50,
+        "fat_g": 27,
+        "fiber_g": 6,
+        "net_carbs_g": 50
+      },
+      "components": [
+        {
+          "recipe": "Beef Bolognese",
+          "type": "protein",
+          "oz": 9,
+          "is_new": false
+        },
+        {
+          "recipe": "Pappardelle Pasta",
+          "type": "carb",
+          "oz": 6,
+          "is_new": false
+        }
+      ],
+      "is_new_dish": false
+    },
+    "vegetarian": {
+      "display_name": "Buffalo Cauliflower Bowl",
+      "ops_match_name": "Buffalo Cauliflower Bowl",
+      "featured": false,
+      "short_description": "Crispy Buffalo Cauliflower and Crispy Tofu with a Tangy Buffalo Glaze and Roasted Rainbow Carrots over Herbed Quinoa",
+      "long_description": "Crispy buffalo cauliflower and crispy tofu finished with a tangy buffalo glaze, served with roasted rainbow carrots over herbed quinoa for a bold, comforting plate with a vibrant, plant forward finish.",
+      "dairy": "Dairy Free",
+      "gluten": "Gluten Free",
+      "allergens": [],
+      "macros": {
+        "calories": 595,
+        "protein_g": 45,
+        "fat_g": 31,
+        "fiber_g": 9,
+        "net_carbs_g": 35
+      },
+      "components": [
+        {
+          "recipe": "Marinated Tofu",
+          "type": "protein",
+          "oz": 6.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Tri-color Quinoa",
+          "type": "carb",
+          "oz": 4.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Cauliflower",
+          "type": "vegetable",
+          "oz": 3,
+          "is_new": false
+        },
+        {
+          "recipe": "Rainbow Carrots",
+          "type": "vegetable",
+          "oz": 3,
+          "is_new": false
+        },
+        {
+          "recipe": "Buffalo Glaze",
+          "type": "sauce",
+          "oz": 2,
+          "is_new": false
+        }
+      ],
+      "is_new_dish": false,
+      "protein_category": "vegetarian",
+      "inherent_mods": []
+    },
+    "salad": {
+      "display_name": "Ruby Goddess Salad",
+      "ops_match_name": "Ruby Goddess Salad",
+      "featured": false,
+      "protein_category": "chicken",
+      "inherent_mods": [
+        "high protein"
+      ],
+      "short_description": "Lemon herb chicken over purple cabbage and kale with chickpeas, pickled red onions, watermelon radish, blueberries, pomegranate and pumpkin seeds, with a ruby beet tahini dressing",
+      "long_description": "Lemon herb chicken layered over purple cabbage and kale with roasted chickpeas, pickled red onions, acidulated watermelon radish, blueberries, pomegranate arils and toasted pumpkin seeds, served with a ruby beet tahini dressing for a bright, crunchy salad with a tangy finish.",
+      "dairy": "Dairy Free",
+      "gluten": "Gluten Free",
+      "allergens": [],
+      "macros": {
+        "calories": 513,
+        "protein_g": 47,
+        "fat_g": 23,
+        "fiber_g": 13,
+        "net_carbs_g": 30
+      },
+      "components": [
+        {
+          "recipe": "Shredded Purple Cabbage",
+          "type": "vegetable",
+          "oz": 3.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Undressed Shredded Kale",
+          "type": "vegetable",
+          "oz": 1.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Roasted Chickpeas",
+          "type": "vegetable",
+          "oz": 1.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Pickled Red Onions",
+          "type": "vegetable",
+          "oz": 1.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Lemon Herb Chicken",
+          "type": "protein",
+          "oz": 4,
+          "is_new": false
+        },
+        {
+          "recipe": "Acidulated Watermelon Radish",
+          "type": "vegetable",
+          "oz": 1.25,
+          "is_new": false
+        },
+        {
+          "recipe": "Fresh Blueberries",
+          "type": "vegetable",
+          "oz": 1.25,
+          "is_new": false
+        },
+        {
+          "recipe": "Pomegranate Arils",
+          "type": "base",
+          "oz": 0.75,
+          "is_new": false
+        },
+        {
+          "recipe": "Toasted Pumpkin Seeds",
+          "type": "base",
+          "oz": 0.4,
+          "is_new": false
+        },
+        {
+          "recipe": "Ruby Beet Tahini",
+          "type": "sauce",
+          "oz": 2,
+          "is_new": false
+        }
+      ],
+      "is_new_dish": false
+    },
+    "salad_2": {
+      "display_name": "Harvest Bowl Salad",
+      "ops_match_name": "Harvest Bowl Salad",
+      "featured": false,
+      "protein_category": "chicken",
+      "inherent_mods": [
+        "high protein"
+      ],
+      "short_description": "Diced Lemon Herb Chicken over Apple Cider Slaw and Kale with Roasted Sweet Potato, Shaved Carrot and Celery, Spiced Pickled Apple and Goat Cheese, with Balsamic Vinaigrette on the side",
+      "long_description": "Diced lemon herb chicken over apple cider cabbage slaw and kale with roasted sweet potatoes, carrots, celery, spiced pickled apple, goat cheese and toasted pumpkin seeds, served with a balsamic vinaigrette on the side for a colorful, hearty salad with a bright, tangy finish.",
+      "dairy": "Dairy (Goat Cheese)",
+      "gluten": "Gluten Free",
+      "allergens": [
+        "dairy"
+      ],
+      "macros": {
+        "calories": 506,
+        "protein_g": 42,
+        "fat_g": 25,
+        "fiber_g": 9,
+        "net_carbs_g": 29
+      },
+      "components": [
+        {
+          "recipe": "Apple Cider Cabbage Slaw",
+          "type": "vegetable",
+          "oz": 4,
+          "is_new": false
+        },
+        {
+          "recipe": "Undressed Shredded Kale",
+          "type": "vegetable",
+          "oz": 1.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Lemon Herb Chicken",
+          "type": "protein",
+          "oz": 4,
+          "is_new": false
+        },
+        {
+          "recipe": "Roasted Sweet Potatoes",
+          "type": "carb",
+          "oz": 2,
+          "is_new": false
+        },
+        {
+          "recipe": "Rainbow Carrots",
+          "type": "vegetable",
+          "oz": 1.25,
+          "is_new": false
+        },
+        {
+          "recipe": "Shaved Celery",
+          "type": "vegetable",
+          "oz": 1.25,
+          "is_new": false
+        },
+        {
+          "recipe": "Spiced Pickled Apple",
+          "type": "vegetable",
+          "oz": 1.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Goat Cheese (firm aged)",
+          "type": "vegetable",
+          "oz": 0.4,
+          "is_new": false
+        },
+        {
+          "recipe": "Toasted Pumpkin Seeds",
+          "type": "vegetable",
+          "oz": 0.25,
+          "is_new": false
+        },
+        {
+          "recipe": "Balsamic Vinaigrette",
+          "type": "sauce",
+          "oz": 1,
+          "is_new": false
+        }
+      ],
+      "is_new_dish": false
+    },
+    "oats": {
+      "display_name": "Strawberry Overnight Oats",
+      "ops_match_name": "Strawberry Overnight Oats",
+      "featured": false,
+      "protein_category": null,
+      "inherent_mods": [],
+      "short_description": "Premium rolled oats in organic milk, lightly sweetened with maple and vanilla, finished with fresh strawberries.",
+      "long_description": "Premium rolled oats in organic milk, lightly sweetened with maple and vanilla, finished with fresh strawberries.",
+      "dairy": "Dairy (Milk)",
+      "gluten": "Gluten Free",
+      "allergens": [
+        "dairy"
+      ],
+      "macros": {
+        "calories": 225,
+        "protein_g": 17,
+        "fat_g": 3,
+        "fiber_g": 4,
+        "net_carbs_g": 30
+      },
+      "components": [
+        {
+          "recipe": "Classic Overnight Oats Base",
+          "type": "base",
+          "oz": 6,
+          "is_new": false
+        },
+        {
+          "recipe": "Fresh Strawberries",
+          "type": "base",
+          "oz": 2,
+          "is_new": false
+        }
+      ],
+      "is_new_dish": false
+    },
+    "chia": {
+      "display_name": "Mango Chia Pudding",
+      "ops_match_name": "Mango Chia Pudding",
+      "featured": false,
+      "protein_category": null,
+      "inherent_mods": [],
+      "short_description": "Mango chia pudding with a coconut mascarpone cream and fresh mango",
+      "long_description": "Creamy mango chia pudding layered with a coconut mascarpone cream and topped with fresh mango.",
+      "dairy": "Dairy (Mascarpone)",
+      "gluten": "Gluten Free",
+      "allergens": [
+        "dairy"
+      ],
+      "macros": {
+        "calories": 393,
+        "protein_g": 22,
+        "fat_g": 16,
+        "fiber_g": 10,
+        "net_carbs_g": 30
+      },
+      "components": [
+        {
+          "recipe": "Mango Chia Pudding",
+          "type": "base",
+          "oz": 8,
+          "is_new": false
+        },
+        {
+          "recipe": "Coconut Mascarpone Cream",
+          "type": "base",
+          "oz": 2,
+          "is_new": false
+        },
+        {
+          "recipe": "Fresh Mango Topping",
+          "type": "base",
+          "oz": 1.5,
+          "is_new": false
+        }
+      ],
+      "is_new_dish": false
+    },
+    "chia_2": {
+      "display_name": "Chai Apple Crisp Chia Pudding",
+      "ops_match_name": "Chai Apple Crisp Chia Pudding",
+      "featured": false,
+      "protein_category": null,
+      "inherent_mods": [],
+      "short_description": "Chai spiced chia pudding with cinnamon apples and a toasted oat crisp",
+      "long_description": "Creamy chai spiced chia pudding layered with butter sautéed cinnamon apples and finished with a toasted oat crisp.",
+      "dairy": "Dairy (Yogurt)",
+      "gluten": "Gluten Free",
+      "allergens": [
+        "dairy"
+      ],
+      "macros": {
+        "calories": 400,
+        "protein_g": 22,
+        "fat_g": 15,
+        "fiber_g": 13,
+        "net_carbs_g": 34
+      },
+      "components": [
+        {
+          "recipe": "Spiced Chai Chia Pudding",
+          "type": "base",
+          "oz": 8,
+          "is_new": false
+        },
+        {
+          "recipe": "Butter-Sautéed Cinnamon Apples",
+          "type": "base",
+          "oz": 1.5,
+          "is_new": false
+        },
+        {
+          "recipe": "Toasted Oat Crisp Crumble",
+          "type": "base",
+          "oz": 0.5,
+          "is_new": false
+        }
+      ],
+      "is_new_dish": false
+    },
+    "broth": {
+      "display_name": "Classic Bone Broth",
+      "ops_match_name": "Classic Bone Broth",
+      "featured": false,
+      "protein_category": null,
+      "inherent_mods": [],
+      "short_description": "Our classic high protein and collagen rich chicken bone broth slow simmered for 24 hours",
+      "long_description": "Our classic chicken bone broth slow simmered for 24 hours with fresh herbs and spices.",
+      "dairy": "Dairy Free",
+      "gluten": "Gluten Free",
+      "allergens": [],
+      "macros": {
+        "calories": 420,
+        "protein_g": 41,
+        "fat_g": 26,
+        "fiber_g": 0,
+        "net_carbs_g": 6
+      },
+      "is_new_dish": false,
+      "components": [
+        {
+          "recipe": "Chicken Bone Broth",
+          "type": "base",
+          "oz": 14,
+          "is_new": false
+        }
+      ]
+    },
+    "wellness_shots": {
+      "display_name": "Wellness Shots",
+      "ops_match_name": "Wellness Shot Bundle",
+      "featured": false,
+      "protein_category": null,
+      "inherent_mods": [],
+      "short_description": "Four 2oz wellness shots: Immunity, Endurance, Purify, Clarity",
+      "long_description": "Bundle of four 2oz wellness shots — Immunity, Endurance, Purify, and Clarity — cold-pressed daily and made with fresh ginger, turmeric, lemon, and seasonal botanicals.",
+      "dairy": "Dairy Free",
+      "gluten": "Gluten Free",
+      "allergens": [],
+      "macros": null,
+      "components": [
+        {
+          "recipe": "Immunity Gold Shot",
+          "type": "base",
+          "oz": 2,
+          "is_new": false
+        },
+        {
+          "recipe": "Endurance Red Shot",
+          "type": "base",
+          "oz": 2,
+          "is_new": false
+        },
+        {
+          "recipe": "Purify Green Shot",
+          "type": "base",
+          "oz": 2,
+          "is_new": false
+        },
+        {
+          "recipe": "Clarity Blue Shot",
+          "type": "base",
+          "oz": 2,
+          "is_new": false
+        }
+      ],
+      "is_new_dish": false
+    }
+  }
+}
