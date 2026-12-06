@@ -27,17 +27,17 @@
      the next weekly run overwrites it. Authored content that is not in
      the CSV (collection flavors/notes, bespoke art, short display
      names) lives in menu-data.overrides.json and survives every run. */
-  /* delivery-week: 2026-12-06 */
-  var DELIVERY_WEEK = "2026-12-06";
+  /* delivery-week: 2026-12-13 */
+  var DELIVERY_WEEK = "2026-12-13";
   var SECTIONS = [
     {
       label: "Chef Special",
       items: [
         {
-          id: "cheat", name: "Birria Beef Bowl", tag: "Chef special", img: "/assets/current/special.jpg",
-          desc: "Adobo braised shredded beef with a mild cilantro salsa verde and roasted corn and peppers and onions over cilantro lime rice.",
-          cal: 680, protein: 64, fat: 21, fiber: 5, carbs: 60,
-          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
+          id: "cheat", name: "Chicken Shawarma Bowl", tag: "Chef special", img: "/assets/current/special.jpg",
+          desc: "Shawarma chicken with a red, white and green sauce, roasted bell peppers and charred sweet corn over cumin rice pilaf.",
+          cal: 692, protein: 56, fat: 27, fiber: 4, carbs: 55,
+          diet: [["Dairy (yogurt)", "allergen"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -45,16 +45,16 @@
       label: "Chicken",
       items: [
         {
-          id: "chicken", name: "Butter Chicken", tag: "Chicken", img: "/assets/current/chicken.jpg",
-          desc: "Butter chicken with a creamy tikka masala sauce and roasted cauliflower and roasted eggplant over cardamom basmati rice.",
-          cal: 687, protein: 58, fat: 35, fiber: 5, carbs: 44,
-          diet: [["Dairy (cream)", "allergen"], ["Gluten free", "safe"]]
+          id: "chicken", name: "Honey Sriracha Chicken Bowl", tag: "Chicken", img: "/assets/current/chicken.jpg",
+          desc: "Roasted chicken breast with a sweet and spicy honey sriracha glaze, charred green beans and roasted carrots over basmati rice.",
+          cal: 742, protein: 63, fat: 16, fiber: 6, carbs: 86,
+          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         },
         {
-          id: "chicken_2", name: "Chimichurri Chicken", tag: "Chicken", img: "/assets/current/chicken_2.jpg",
-          desc: "Grilled chicken thighs with a chimichurri and roasted red bell peppers and zucchini over wild rice.",
-          cal: 671, protein: 56, fat: 36, fiber: 5, carbs: 30,
-          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
+          id: "chicken_2", name: "Lemon Herb Chicken with Whipped Feta", tag: "Chicken", img: "/assets/current/chicken_2.jpg",
+          desc: "Lemon herb chicken breast with a whipped lemon garlic feta and roasted sweet potato and lacinato kale with a house pickled vegetable medley and dried cranberries.",
+          cal: 634, protein: 55, fat: 31, fiber: 7, carbs: 32,
+          diet: [["Dairy (feta)", "allergen"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -62,10 +62,10 @@
       label: "Beef",
       items: [
         {
-          id: "beef", name: "Mongolian Beef", tag: "Beef", img: "/assets/current/beef.jpg",
-          desc: "Tender sliced beef with a savory sweet Mongolian glaze, roasted broccoli and red peppers over jasmine rice.",
-          cal: 702, protein: 64, fat: 20, fiber: 6, carbs: 62,
-          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
+          id: "beef", name: "Texas Steakhouse Steak", tag: "Beef", img: "/assets/current/beef.jpg",
+          desc: "Sliced steak with a garlic herb steakhouse butter, roasted mushrooms and broccoli over toasted brown rice.",
+          cal: 784, protein: 64, fat: 42, fiber: 7, carbs: 33,
+          diet: [["Dairy (milk)", "allergen"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -73,16 +73,16 @@
       label: "Seafood",
       items: [
         {
-          id: "seafood", name: "Pomegranate Salmon", tag: "Seafood", img: "/assets/current/seafood.jpg",
-          desc: "Pomegranate salmon with a whipped pomegranate sauce, roasted zucchini and roasted rainbow carrots over saffron basmati rice.",
-          cal: 767, protein: 50, fat: 36, fiber: 4, carbs: 57,
+          id: "seafood", name: "Blackened Salmon", tag: "Seafood", img: "/assets/current/seafood.jpg",
+          desc: "Blackened salmon with a maple honey dijon reduction and roasted broccoli and roasted beets over tri color quinoa.",
+          cal: 665, protein: 55, fat: 31, fiber: 8, carbs: 41,
           diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         },
         {
-          id: "seafood_2", name: "Garlic Butter Shrimp", tag: "Seafood", img: "/assets/current/seafood_2.jpg",
-          desc: "Garlic herb shrimp with a lemon garlic butter and roasted cauliflower and zucchini over orzo.",
-          cal: 664, protein: 55, fat: 28, fiber: 5, carbs: 41,
-          diet: [["Dairy (butter)", "allergen"], ["Gluten (orzo)", "allergen"]]
+          id: "seafood_2", name: "Bang Bang Shrimp Bowl", tag: "Seafood", img: "/assets/current/seafood_2.jpg",
+          desc: "Garlic herb shrimp with a creamy sweet chili bang bang sauce, charred corn and roasted red peppers over cilantro lime rice.",
+          cal: 729, protein: 52, fat: 27, fiber: 4, carbs: 66,
+          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -90,10 +90,10 @@
       label: "Pasta",
       items: [
         {
-          id: "pasta", name: "Marry Me Chicken Pasta", tag: "Pasta", img: "/assets/current/pasta.jpg",
-          desc: "Pan seared chicken breast over rigatoni in a sun dried tomato cream sauce.",
-          cal: 780, protein: 67, fat: 37, fiber: 2, carbs: 31,
-          diet: [["Dairy (cream + parmigiano)", "allergen"], ["Gluten (pasta)", "allergen"]]
+          id: "pasta", name: "Beef Bolognese", tag: "Pasta", img: "/assets/current/pasta.jpg",
+          desc: "Beef bolognese with a rich tomato sofrito over pappardelle.",
+          cal: 654, protein: 50, fat: 27, fiber: 6, carbs: 50,
+          diet: [["Dairy free", "safe"], ["Gluten (pasta)", "allergen"]]
         }
       ]
     },
@@ -101,9 +101,9 @@
       label: "Vegetarian",
       items: [
         {
-          id: "vegetarian", name: "Korean Seared Tofu", tag: "Vegetarian", img: "/assets/current/veg.jpg",
-          desc: "Crispy seared tofu with a gochujang glaze and charred broccoli and roasted cremini mushrooms over basmati rice.",
-          cal: 663, protein: 50, fat: 22, fiber: 10, carbs: 71,
+          id: "vegetarian", name: "Buffalo Cauliflower Bowl", tag: "Vegetarian", img: "/assets/current/veg.jpg",
+          desc: "Crispy buffalo cauliflower and crispy tofu with a tangy buffalo glaze and roasted rainbow carrots over herbed quinoa.",
+          cal: 595, protein: 45, fat: 31, fiber: 9, carbs: 35,
           diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]
@@ -112,16 +112,16 @@
       label: "Salads",
       items: [
         {
-          id: "salad", name: "Green Goddess Salad", tag: "Salad", img: "/assets/current/salad.jpg",
-          desc: "Diced lemon herb chicken over shredded purple cabbage and kale with pickled red onion, cucumber, roasted chickpeas, red grapes, toasted pumpkin seeds and dried apricots, with tahini green goddess on the side.",
-          cal: 479, protein: 45, fat: 20, fiber: 10, carbs: 31,
+          id: "salad", name: "Ruby Goddess Salad", tag: "Salad", img: "/assets/current/salad.jpg",
+          desc: "Lemon herb chicken over purple cabbage and kale with chickpeas, pickled red onions, watermelon radish, blueberries, pomegranate and pumpkin seeds, with a ruby beet tahini dressing.",
+          cal: 513, protein: 47, fat: 23, fiber: 13, carbs: 30,
           diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         },
         {
-          id: "salad_2", name: "Chinese Chicken Salad", tag: "Salad", img: "/assets/current/salad_2.jpg",
-          desc: "Sesame chicken over kale and purple cabbage with edamame, carrots, roasted red pepper, dried mango, scallions, and pumpkin seeds, with ginger sesame tamari dressing on the side.",
-          cal: 555, protein: 49, fat: 25, fiber: 9, carbs: 28,
-          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
+          id: "salad_2", name: "Harvest Bowl Salad", tag: "Salad", img: "/assets/current/salad_2.jpg",
+          desc: "Diced lemon herb chicken over apple cider slaw and kale with roasted sweet potato, shaved carrot and celery, spiced pickled apple and goat cheese, with balsamic vinaigrette on the side.",
+          cal: 506, protein: 42, fat: 25, fiber: 9, carbs: 29,
+          diet: [["Dairy (goat cheese)", "allergen"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -131,21 +131,21 @@
       side: true,
       items: [
         {
-          id: "oats", name: "Cinnamon Roll Overnight Oats", tag: "Oats", side: true,
-          desc: "Cinnamon maple overnight oats with a brown sugar cinnamon swirl and a vanilla mascarpone style layer.",
-          cal: 397, protein: 27, fat: 8, fiber: 4, carbs: 51,
-          diet: [["Dairy (yogurt, mascarpone)", "allergen"], ["Gluten free", "safe"]]
+          id: "oats", name: "Strawberry Overnight Oats", tag: "Oats", side: true,
+          desc: "Premium rolled oats in organic milk, lightly sweetened with maple and vanilla, finished with fresh strawberries.",
+          cal: 225, protein: 17, fat: 3, fiber: 4, carbs: 30,
+          diet: [["Dairy (milk)", "allergen"], ["Gluten free", "safe"]]
         },
         {
-          id: "chia", name: "Tiramisu Chia Pudding", tag: "Chia", side: true,
-          desc: "Tiramisu chia pudding with a vanilla mascarpone style layer and a light cocoa dusting.",
-          cal: 376, protein: 25, fat: 14, fiber: 11, carbs: 27,
-          diet: [["Dairy (yogurt)", "allergen"], ["Gluten free", "safe"]]
+          id: "chia", name: "Mango Chia Pudding", tag: "Chia", side: true,
+          desc: "Mango chia pudding with a coconut mascarpone cream and fresh mango.",
+          cal: 393, protein: 22, fat: 16, fiber: 10, carbs: 30,
+          diet: [["Dairy (mascarpone)", "allergen"], ["Gluten free", "safe"]]
         },
         {
-          id: "chia_2", name: "Chocolate Chia Pudding", tag: "Chia", side: true,
-          desc: "Chocolate chia pudding with a chocolate mascarpone cream and fresh raspberries.",
-          cal: 323, protein: 23, fat: 13, fiber: 10, carbs: 30,
+          id: "chia_2", name: "Chai Apple Crisp Chia Pudding", tag: "Chia", side: true,
+          desc: "Chai spiced chia pudding with cinnamon apples and a toasted oat crisp.",
+          cal: 400, protein: 22, fat: 15, fiber: 13, carbs: 34,
           diet: [["Dairy (yogurt)", "allergen"], ["Gluten free", "safe"]]
         }
       ]
@@ -156,9 +156,9 @@
       side: true,
       items: [
         {
-          id: "broth", name: "Daily Glow Broth", tag: "Broth", side: true,
-          desc: "Clarified chicken bone broth with ginger, lemon, sea salt, white pepper and fresh herbs.",
-          cal: 75, protein: 10, fat: 1, fiber: 0, carbs: 2,
+          id: "broth", name: "Classic Bone Broth", tag: "Broth", side: true,
+          desc: "Our classic high protein and collagen rich chicken bone broth slow simmered for 24 hours.",
+          cal: 420, protein: 41, fat: 26, fiber: 0, carbs: 6,
           diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]
