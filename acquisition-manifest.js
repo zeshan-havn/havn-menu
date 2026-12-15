@@ -1,12 +1,12 @@
-/* acquisition-manifest.json sha256=bd9e6dce3e1b732e28b9d4c68ccda63b1f617c5c2b2be518f89ea4579dce8fe8 */
+/* acquisition-manifest.json sha256=dbfa763e0affb9a222303c247a2d76d46294e2144a45cbf90f7e13a4ffdf7218 */
 window.HAVN_ACQUISITION_MANIFEST =
 {
   "schemaVersion": 1,
-  "releaseDigest": "cae2adff7be7ab8851d970b801d24327d6bf3390add0eaca42b144a2c02f611f",
+  "releaseDigest": "06cbaffc7906f933354ba77c191da17481d8535f365ab077a49fc979f4c637b8",
   "menu": {
-    "id": "delivery-2026-12-13",
-    "version": "sha256-cae2adff7be7ab8851d970b801d24327d6bf3390add0eaca42b144a2c02f611f",
-    "weekLabel": "December 13",
+    "id": "delivery-2026-12-20",
+    "version": "sha256-06cbaffc7906f933354ba77c191da17481d8535f365ab077a49fc979f4c637b8",
+    "weekLabel": "December 20",
     "pricingPolicyId": "backend-25-10-v1",
     "offerPolicyId": "welcome-20-40-v1",
     "imagePolicy": {
@@ -16,7 +16,7 @@ window.HAVN_ACQUISITION_MANIFEST =
     },
     "featuredIds": [
       "cheat",
-      "seafood",
+      "chicken",
       "seafood_2"
     ],
     "presets": {
@@ -26,15 +26,11 @@ window.HAVN_ACQUISITION_MANIFEST =
           "quantity": 1
         },
         {
-          "itemId": "seafood",
+          "itemId": "chicken",
           "quantity": 1
         },
         {
           "itemId": "seafood_2",
-          "quantity": 1
-        },
-        {
-          "itemId": "chicken",
           "quantity": 1
         },
         {
@@ -43,6 +39,10 @@ window.HAVN_ACQUISITION_MANIFEST =
         },
         {
           "itemId": "beef",
+          "quantity": 1
+        },
+        {
+          "itemId": "seafood",
           "quantity": 1
         },
         {
@@ -56,7 +56,7 @@ window.HAVN_ACQUISITION_MANIFEST =
           "quantity": 1
         },
         {
-          "itemId": "seafood",
+          "itemId": "chicken",
           "quantity": 1
         },
         {
@@ -64,11 +64,11 @@ window.HAVN_ACQUISITION_MANIFEST =
           "quantity": 1
         },
         {
-          "itemId": "chicken",
+          "itemId": "chicken_2",
           "quantity": 1
         },
         {
-          "itemId": "chicken_2",
+          "itemId": "beef",
           "quantity": 1
         }
       ]
@@ -79,15 +79,15 @@ window.HAVN_ACQUISITION_MANIFEST =
         "type": "meal",
         "category": "Beef",
         "menuSection": "Chef Special",
-        "name": "Chicken Shawarma Bowl",
+        "name": "Smash Burger Bowl",
         "priceCents": 2500,
-        "description": "Warm spiced chicken shawarma finished with a red, white and green sauce, served with roasted bell peppers and charred sweet corn over cumin rice pilaf for a bold, smoky bowl with a bright finish.",
+        "description": "Seasoned ground beef finished with a smoky special burger sauce, served with caramelized onions, a crisp apple cider cabbage slaw, and roasted sweet potato wedges for a bold, craveable plate with a nostalgic, American finish.",
         "macros": {
-          "calories": 692,
-          "protein": 56,
-          "fat": 27,
-          "fiber": 4,
-          "netCarbs": 55
+          "calories": 780,
+          "protein": 53,
+          "fat": 46,
+          "fiber": 8,
+          "netCarbs": 38
         },
         "diet": [
           "Dairy (Yogurt)",
@@ -104,12 +104,12 @@ window.HAVN_ACQUISITION_MANIFEST =
           "Dairy-free"
         ],
         "image": {
-          "url": "/assets/releases/sha256-cae2adff7be7ab8851d970b801d24327d6bf3390add0eaca42b144a2c02f611f/cheat.jpg",
-          "width": 1163,
-          "height": 1600,
+          "url": "/assets/releases/sha256-06cbaffc7906f933354ba77c191da17481d8535f365ab077a49fc979f4c637b8/cheat.jpg",
+          "width": 1024,
+          "height": 1408,
           "format": "jpeg",
-          "sha256": "aed44cea1bed10b98cb5e4ae40e492295f40da2ba1230261ff759c42e5d6ee91",
-          "alt": "Chicken Shawarma Bowl"
+          "sha256": "0a379aac79ad636297bc21acd91f395eb2fee43a1bb2a99a0877d100cbdc81ab",
+          "alt": "Smash Burger Bowl"
         }
       },
       {
@@ -117,34 +117,34 @@ window.HAVN_ACQUISITION_MANIFEST =
         "type": "meal",
         "category": "Chicken",
         "menuSection": "Chicken",
-        "name": "Honey Sriracha Chicken Bowl",
+        "name": "Smoky Apple Cider BBQ Chicken",
         "priceCents": 2500,
-        "description": "Roasted chicken breast finished with a sweet and spicy honey sriracha glaze, served with charred green beans and roasted carrots over basmati rice for a colorful, high protein bowl with a fiery finish.",
+        "description": "Blackened chicken thigh with a smoky apple cider barbecue sauce, charred zucchini and roasted cauliflower over cilantro lime rice for a savory, smoky bowl with a tangy finish.",
         "macros": {
-          "calories": 742,
-          "protein": 63,
-          "fat": 16,
-          "fiber": 6,
-          "netCarbs": 86
+          "calories": 590,
+          "protein": 65,
+          "fat": 13,
+          "fiber": 4,
+          "netCarbs": 62
         },
         "diet": [
           "Dairy Free",
           "Gluten Free"
         ],
         "allergens": [],
-        "featured": false,
+        "featured": true,
         "customizations": [
           "Low carb",
           "No carb",
           "Extra protein"
         ],
         "image": {
-          "url": "/assets/releases/sha256-cae2adff7be7ab8851d970b801d24327d6bf3390add0eaca42b144a2c02f611f/chicken.jpg",
-          "width": 1024,
-          "height": 1408,
+          "url": "/assets/releases/sha256-06cbaffc7906f933354ba77c191da17481d8535f365ab077a49fc979f4c637b8/chicken.jpg",
+          "width": 1163,
+          "height": 1600,
           "format": "jpeg",
-          "sha256": "dd72bc29bfa76c8e11ec2dcb810a12020ae191a9a52b4cfccea7b633918aee97",
-          "alt": "Honey Sriracha Chicken Bowl"
+          "sha256": "16bfdb9b5dcc76b7547ab3ef901bcbd5421bba1b8c8c35da17fda07c45524b42",
+          "alt": "Smoky Apple Cider BBQ Chicken"
         }
       },
       {
@@ -152,37 +152,34 @@ window.HAVN_ACQUISITION_MANIFEST =
         "type": "meal",
         "category": "Chicken",
         "menuSection": "Chicken",
-        "name": "Lemon Herb Chicken with Whipped Feta",
+        "name": "Mediterranean Chickpea Chicken Bowl with Green Tahini",
         "priceCents": 2500,
-        "description": "Lemon herb chicken breast with a whipped lemon garlic feta and roasted sweet potato and lacinato kale with a house pickled vegetable medley and dried cranberries for a bright, herb forward plate with a creamy finish.",
+        "description": "Mediterranean chicken layered over tri color quinoa with roasted chickpeas, broccoli and pickled red onions, served with a green tahini dressing for a fresh, herbaceous bowl with a bright finish.",
         "macros": {
-          "calories": 634,
-          "protein": 55,
-          "fat": 31,
-          "fiber": 7,
-          "netCarbs": 32
+          "calories": 667,
+          "protein": 61,
+          "fat": 25,
+          "fiber": 14,
+          "netCarbs": 44
         },
         "diet": [
-          "Dairy (Feta)",
+          "Dairy Free",
           "Gluten Free"
         ],
-        "allergens": [
-          "dairy"
-        ],
+        "allergens": [],
         "featured": false,
         "customizations": [
           "Low carb",
           "No carb",
-          "Extra protein",
-          "Dairy-free"
+          "Extra protein"
         ],
         "image": {
-          "url": "/assets/releases/sha256-cae2adff7be7ab8851d970b801d24327d6bf3390add0eaca42b144a2c02f611f/chicken_2.jpg",
-          "width": 1071,
-          "height": 1469,
+          "url": "/assets/releases/sha256-06cbaffc7906f933354ba77c191da17481d8535f365ab077a49fc979f4c637b8/chicken_2.jpg",
+          "width": 1163,
+          "height": 1600,
           "format": "jpeg",
-          "sha256": "56fd312b51886ae959bce927a12c8a56d2e9e9834d2f3243b29e066bfb14caef",
-          "alt": "Lemon Herb Chicken with Whipped Feta"
+          "sha256": "87a85e845995c51e67e65681ee606e25527d22bedd0fc1485e675d9758ba7828",
+          "alt": "Mediterranean Chickpea Chicken Bowl with Green Tahini"
         }
       },
       {
@@ -190,18 +187,18 @@ window.HAVN_ACQUISITION_MANIFEST =
         "type": "meal",
         "category": "Beef",
         "menuSection": "Beef",
-        "name": "Texas Steakhouse Steak",
+        "name": "Rosemary Thyme Steak",
         "priceCents": 2500,
-        "description": "Sliced herb marinated steak finished with a garlic herb steakhouse butter, served with roasted mushrooms and broccoli over toasted brown rice for a hearty, classic plate with a buttery finish.",
+        "description": "Rosemary and thyme crusted top sirloin finished with a savory steakhouse reduction and served with roasted garlic potatoes, cremini mushrooms and blistered green beans for a hearty, classic steakhouse plate with a deeply savory finish.",
         "macros": {
-          "calories": 784,
-          "protein": 64,
-          "fat": 42,
+          "calories": 733,
+          "protein": 65,
+          "fat": 31,
           "fiber": 7,
-          "netCarbs": 33
+          "netCarbs": 44
         },
         "diet": [
-          "Dairy (Milk)",
+          "Dairy (Steakhouse Reduction)",
           "Gluten Free"
         ],
         "allergens": [
@@ -215,12 +212,12 @@ window.HAVN_ACQUISITION_MANIFEST =
           "Dairy-free"
         ],
         "image": {
-          "url": "/assets/releases/sha256-cae2adff7be7ab8851d970b801d24327d6bf3390add0eaca42b144a2c02f611f/beef.jpg",
-          "width": 1163,
-          "height": 1600,
+          "url": "/assets/releases/sha256-06cbaffc7906f933354ba77c191da17481d8535f365ab077a49fc979f4c637b8/beef.jpg",
+          "width": 1024,
+          "height": 1408,
           "format": "jpeg",
-          "sha256": "d3f2f246dd4946951677bc41e42728376926fbe6cadd93e061d0a63560c184be",
-          "alt": "Texas Steakhouse Steak"
+          "sha256": "be564618ba068de1da6b028c7061a3038769ca896fb911d43ae671c6e1dba3fc",
+          "alt": "Rosemary Thyme Steak"
         }
       },
       {
@@ -228,34 +225,34 @@ window.HAVN_ACQUISITION_MANIFEST =
         "type": "meal",
         "category": "Seafood",
         "menuSection": "Seafood",
-        "name": "Blackened Salmon",
+        "name": "Hibachi Shrimp Fried Rice",
         "priceCents": 2500,
-        "description": "Blackened salmon finished with a maple honey dijon reduction, served with roasted broccoli and roasted beets over tri color quinoa for a sweet, savory seafood plate with a refined finish.",
+        "description": "Garlic hibachi shrimp finished with a ginger garlic tamari sauce, served with roasted mushrooms and zucchini over vegetable fried rice for a savory, colorful bowl with an umami finish.",
         "macros": {
-          "calories": 665,
-          "protein": 55,
-          "fat": 31,
-          "fiber": 8,
-          "netCarbs": 41
+          "calories": 564,
+          "protein": 53,
+          "fat": 14,
+          "fiber": 6,
+          "netCarbs": 48
         },
         "diet": [
           "Dairy Free",
           "Gluten Free"
         ],
         "allergens": [],
-        "featured": true,
+        "featured": false,
         "customizations": [
           "Low carb",
           "No carb",
           "Extra protein"
         ],
         "image": {
-          "url": "/assets/releases/sha256-cae2adff7be7ab8851d970b801d24327d6bf3390add0eaca42b144a2c02f611f/seafood.jpg",
+          "url": "/assets/releases/sha256-06cbaffc7906f933354ba77c191da17481d8535f365ab077a49fc979f4c637b8/seafood.jpg",
           "width": 1024,
           "height": 1408,
           "format": "jpeg",
-          "sha256": "60839ab6eeb05d66d8cd92f656b7c5aea510bdbee5aac9c5251a12956b704095",
-          "alt": "Blackened Salmon"
+          "sha256": "6bcd636aa14d5f3948e9caf69ea24b5d5a678fb53f4ee43e00fae7337ba64346",
+          "alt": "Hibachi Shrimp Fried Rice"
         }
       },
       {
@@ -263,34 +260,39 @@ window.HAVN_ACQUISITION_MANIFEST =
         "type": "meal",
         "category": "Seafood",
         "menuSection": "Seafood",
-        "name": "Bang Bang Shrimp Bowl",
+        "name": "Marry Me Salmon",
         "priceCents": 2500,
-        "description": "Garlic herb shrimp finished with a creamy sweet chili bang bang sauce, served with charred corn and roasted red peppers over cilantro lime rice for a bold, colorful bowl with a sweet heat finish.",
+        "description": "Roasted salmon finished with a creamy sun dried tomato parmesan sauce, served with roasted mushrooms and broccoli over herb orzo for a rich, comforting plate with a savory finish.",
         "macros": {
-          "calories": 729,
-          "protein": 52,
-          "fat": 27,
-          "fiber": 4,
-          "netCarbs": 66
+          "calories": 750,
+          "protein": 54,
+          "fat": 41,
+          "fiber": 6,
+          "netCarbs": 40
         },
         "diet": [
-          "Dairy Free",
-          "Gluten Free"
+          "Dairy (Cream, Parmesan)",
+          "Gluten (Orzo)"
         ],
-        "allergens": [],
+        "allergens": [
+          "dairy",
+          "gluten"
+        ],
         "featured": true,
         "customizations": [
           "Low carb",
           "No carb",
-          "Extra protein"
+          "Extra protein",
+          "Dairy-free",
+          "Gluten-free"
         ],
         "image": {
-          "url": "/assets/releases/sha256-cae2adff7be7ab8851d970b801d24327d6bf3390add0eaca42b144a2c02f611f/seafood_2.jpg",
-          "width": 1163,
-          "height": 1600,
+          "url": "/assets/releases/sha256-06cbaffc7906f933354ba77c191da17481d8535f365ab077a49fc979f4c637b8/seafood_2.jpg",
+          "width": 1024,
+          "height": 1408,
           "format": "jpeg",
-          "sha256": "384b79248c46eac3e9d02d475c9288d6a35f12bfdee86b450dbbc07fa3844a77",
-          "alt": "Bang Bang Shrimp Bowl"
+          "sha256": "2122eed3343115cf1b14580ce34ce54f144b0cfe415bf724227b5462073cbe80",
+          "alt": "Marry Me Salmon"
         }
       },
       {
@@ -298,21 +300,22 @@ window.HAVN_ACQUISITION_MANIFEST =
         "type": "meal",
         "category": "Pasta",
         "menuSection": "Pasta",
-        "name": "Beef Bolognese",
+        "name": "Hot Honey Mac and Cheese",
         "priceCents": 2500,
-        "description": "Slow simmered beef bolognese with a rich tomato sofrito over pappardelle for a hearty, classic Italian plate with a deep, comforting finish.",
+        "description": "Tender hot honey chicken finished with a sweet and spicy hot honey sauce, served over rich and creamy mac and cheese for an indulgent, comfort forward plate with a bold, sweet heat finish.",
         "macros": {
-          "calories": 654,
+          "calories": 775,
           "protein": 50,
-          "fat": 27,
-          "fiber": 6,
-          "netCarbs": 50
+          "fat": 39,
+          "fiber": 2,
+          "netCarbs": 54
         },
         "diet": [
-          "Dairy Free",
+          "Dairy (Cheese)",
           "Gluten (Pasta)"
         ],
         "allergens": [
+          "dairy",
           "gluten"
         ],
         "featured": false,
@@ -320,15 +323,16 @@ window.HAVN_ACQUISITION_MANIFEST =
           "Low carb",
           "No carb",
           "Extra protein",
+          "Dairy-free",
           "Gluten-free"
         ],
         "image": {
-          "url": "/assets/releases/sha256-cae2adff7be7ab8851d970b801d24327d6bf3390add0eaca42b144a2c02f611f/pasta.jpg",
+          "url": "/assets/releases/sha256-06cbaffc7906f933354ba77c191da17481d8535f365ab077a49fc979f4c637b8/pasta.jpg",
           "width": 1024,
           "height": 1408,
           "format": "jpeg",
-          "sha256": "ee94d63f398a5d05caf3ef359d269e5dced8046762cfb10d4d4b18f5ffef4ed7",
-          "alt": "Beef Bolognese"
+          "sha256": "c488923b4bac1a9a621d3f4e27c2a8fc87be3b656a81e59d997957e632cbb6ae",
+          "alt": "Hot Honey Mac and Cheese"
         }
       },
       {
@@ -336,15 +340,15 @@ window.HAVN_ACQUISITION_MANIFEST =
         "type": "meal",
         "category": "Veg",
         "menuSection": "Veg",
-        "name": "Buffalo Cauliflower Bowl",
+        "name": "Chickpea Tikka Masala",
         "priceCents": 2500,
-        "description": "Crispy buffalo cauliflower and crispy tofu finished with a tangy buffalo glaze, served with roasted rainbow carrots over herbed quinoa for a bold, comforting plate with a vibrant, plant forward finish.",
+        "description": "Crispy seared tofu simmered in a creamy coconut tikka masala with roasted cauliflower and chickpeas over basmati rice for a warm, aromatic plate with a bold, comforting finish.",
         "macros": {
-          "calories": 595,
-          "protein": 45,
-          "fat": 31,
-          "fiber": 9,
-          "netCarbs": 35
+          "calories": 753,
+          "protein": 40,
+          "fat": 33,
+          "fiber": 12,
+          "netCarbs": 68
         },
         "diet": [
           "Dairy Free",
@@ -358,12 +362,12 @@ window.HAVN_ACQUISITION_MANIFEST =
           "Extra protein"
         ],
         "image": {
-          "url": "/assets/releases/sha256-cae2adff7be7ab8851d970b801d24327d6bf3390add0eaca42b144a2c02f611f/vegetarian.jpg",
+          "url": "/assets/releases/sha256-06cbaffc7906f933354ba77c191da17481d8535f365ab077a49fc979f4c637b8/vegetarian.jpg",
           "width": 1024,
           "height": 1408,
           "format": "jpeg",
-          "sha256": "a57c55a1b8df41cb0b49c465e537311bf9f738e02d9a36443632045a4692b779",
-          "alt": "Buffalo Cauliflower Bowl"
+          "sha256": "e042817bde1cc402cf33e5cb55252641869a1e8d11fdd6ac0ae6ec650c379ac1",
+          "alt": "Chickpea Tikka Masala"
         }
       },
       {
@@ -371,54 +375,18 @@ window.HAVN_ACQUISITION_MANIFEST =
         "type": "meal",
         "category": "Salads",
         "menuSection": "Salads",
-        "name": "Ruby Goddess Salad",
+        "name": "Chicken Caesar Crunch Salad",
         "priceCents": 2500,
-        "description": "Lemon herb chicken layered over purple cabbage and kale with roasted chickpeas, pickled red onions, acidulated watermelon radish, blueberries, pomegranate arils and toasted pumpkin seeds, served with a ruby beet tahini dressing for a bright, crunchy salad with a tangy finish.",
+        "description": "Diced lemon herb chicken over shredded kale with roasted chickpeas, shaved celery, pickled cucumber, blueberries and hemp seeds, served with an eggless caper Caesar dressing on the side for a savory, crunchy salad with a tangy finish.",
         "macros": {
-          "calories": 513,
-          "protein": 47,
-          "fat": 23,
-          "fiber": 13,
-          "netCarbs": 30
+          "calories": 419,
+          "protein": 48,
+          "fat": 17,
+          "fiber": 8,
+          "netCarbs": 19
         },
         "diet": [
-          "Dairy Free",
-          "Gluten Free",
-          "high protein"
-        ],
-        "allergens": [],
-        "featured": false,
-        "customizations": [
-          "Low carb",
-          "No carb",
-          "Extra protein"
-        ],
-        "image": {
-          "url": "/assets/releases/sha256-cae2adff7be7ab8851d970b801d24327d6bf3390add0eaca42b144a2c02f611f/salad.jpg",
-          "width": 1280,
-          "height": 1600,
-          "format": "jpeg",
-          "sha256": "98bf98d5ce3ab7e23ec49cd87e949ee6394655d8bad354bc367a2b1d184ac3af",
-          "alt": "Ruby Goddess Salad"
-        }
-      },
-      {
-        "id": "salad_2",
-        "type": "meal",
-        "category": "Salads",
-        "menuSection": "Salads",
-        "name": "Harvest Bowl Salad",
-        "priceCents": 2500,
-        "description": "Diced lemon herb chicken over apple cider cabbage slaw and kale with roasted sweet potatoes, carrots, celery, spiced pickled apple, goat cheese and toasted pumpkin seeds, served with a balsamic vinaigrette on the side for a colorful, hearty salad with a bright, tangy finish.",
-        "macros": {
-          "calories": 506,
-          "protein": 42,
-          "fat": 25,
-          "fiber": 9,
-          "netCarbs": 29
-        },
-        "diet": [
-          "Dairy (Goat Cheese)",
+          "Dairy (Yogurt)",
           "Gluten Free",
           "high protein"
         ],
@@ -433,31 +401,31 @@ window.HAVN_ACQUISITION_MANIFEST =
           "Dairy-free"
         ],
         "image": {
-          "url": "/assets/releases/sha256-cae2adff7be7ab8851d970b801d24327d6bf3390add0eaca42b144a2c02f611f/salad_2.jpg",
+          "url": "/assets/releases/sha256-06cbaffc7906f933354ba77c191da17481d8535f365ab077a49fc979f4c637b8/salad.jpg",
           "width": 1024,
           "height": 1280,
           "format": "jpeg",
-          "sha256": "feb59470dc33547695ca11f3323c61a9134ee9563078bd52a765d177ebe5fdb6",
-          "alt": "Harvest Bowl Salad"
+          "sha256": "58a03c914eb456ec20ddcfaa60fdffdf7da11606ad0947795985f68c5c13e795",
+          "alt": "Chicken Caesar Crunch Salad"
         }
       },
       {
-        "id": "oats",
-        "type": "side",
-        "category": "Breakfast",
-        "menuSection": "Breakfast",
-        "name": "Strawberry Overnight Oats",
-        "priceCents": 1000,
-        "description": "Premium rolled oats in organic milk, lightly sweetened with maple and vanilla, finished with fresh strawberries.",
+        "id": "salad_2",
+        "type": "meal",
+        "category": "Salads",
+        "menuSection": "Salads",
+        "name": "Buffalo Chicken Ranch Kale Salad",
+        "priceCents": 2500,
+        "description": "Diced buffalo chicken over shredded purple cabbage and kale with celery, carrots, whole grape tomatoes, pickled red onions, sharp cheddar and roasted chickpeas, served with a creamy Greek yogurt ranch on the side for a bold, crunchy salad with a creamy finish.",
         "macros": {
-          "calories": 225,
-          "protein": 17,
-          "fat": 3,
-          "fiber": 4,
-          "netCarbs": 30
+          "calories": 500,
+          "protein": 50,
+          "fat": 21,
+          "fiber": 9,
+          "netCarbs": 23
         },
         "diet": [
-          "Dairy (Milk)",
+          "Dairy (Cheddar, Yogurt)",
           "Gluten Free"
         ],
         "allergens": [
@@ -469,6 +437,46 @@ window.HAVN_ACQUISITION_MANIFEST =
           "No carb",
           "Extra protein",
           "Dairy-free"
+        ],
+        "image": {
+          "url": "/assets/releases/sha256-06cbaffc7906f933354ba77c191da17481d8535f365ab077a49fc979f4c637b8/salad_2.jpg",
+          "width": 1024,
+          "height": 1280,
+          "format": "jpeg",
+          "sha256": "97ea2aa2ccaa5d7cda9a9770f980f0a82b0694ba4e3d4569128c66afd5d5434c",
+          "alt": "Buffalo Chicken Ranch Kale Salad"
+        }
+      },
+      {
+        "id": "oats",
+        "type": "side",
+        "category": "Breakfast",
+        "menuSection": "Breakfast",
+        "name": "Apple Pie Overnight Oats",
+        "priceCents": 1000,
+        "description": "Creamy yogurt overnight oats layered with butter sautéed cinnamon apples and finished with a graham oat crumble for a cozy, creamy breakfast with a cinnamon finish.",
+        "macros": {
+          "calories": 324,
+          "protein": 18,
+          "fat": 8,
+          "fiber": 4,
+          "netCarbs": 43
+        },
+        "diet": [
+          "Dairy (Yogurt, Milk, Butter)",
+          "Gluten (Graham Crackers)"
+        ],
+        "allergens": [
+          "dairy",
+          "gluten"
+        ],
+        "featured": false,
+        "customizations": [
+          "Low carb",
+          "No carb",
+          "Extra protein",
+          "Dairy-free",
+          "Gluten-free"
         ]
       },
       {
@@ -476,18 +484,18 @@ window.HAVN_ACQUISITION_MANIFEST =
         "type": "side",
         "category": "Breakfast",
         "menuSection": "Breakfast",
-        "name": "Mango Chia Pudding",
+        "name": "Strawberry Chia Pudding",
         "priceCents": 1000,
-        "description": "Creamy mango chia pudding layered with a coconut mascarpone cream and topped with fresh mango.",
+        "description": "Strawberry chia pudding with house granola and fresh strawberries.",
         "macros": {
-          "calories": 393,
-          "protein": 22,
-          "fat": 16,
-          "fiber": 10,
-          "netCarbs": 30
+          "calories": 304,
+          "protein": 18,
+          "fat": 13,
+          "fiber": 9,
+          "netCarbs": 22
         },
         "diet": [
-          "Dairy (Mascarpone)",
+          "Dairy (Yogurt)",
           "Gluten Free"
         ],
         "allergens": [
@@ -506,29 +514,31 @@ window.HAVN_ACQUISITION_MANIFEST =
         "type": "side",
         "category": "Breakfast",
         "menuSection": "Breakfast",
-        "name": "Chai Apple Crisp Chia Pudding",
+        "name": "Biscoff Cookie Butter Chia",
         "priceCents": 1000,
-        "description": "Creamy chai spiced chia pudding layered with butter sautéed cinnamon apples and finished with a toasted oat crisp.",
+        "description": "Creamy vanilla yogurt chia pudding layered with Biscoff cookie butter and finished with crushed Biscoff cookies.",
         "macros": {
-          "calories": 400,
-          "protein": 22,
+          "calories": 379,
+          "protein": 23,
           "fat": 15,
-          "fiber": 13,
-          "netCarbs": 34
+          "fiber": 9,
+          "netCarbs": 29
         },
         "diet": [
           "Dairy (Yogurt)",
-          "Gluten Free"
+          "Gluten (Biscoff)"
         ],
         "allergens": [
-          "dairy"
+          "dairy",
+          "gluten"
         ],
         "featured": false,
         "customizations": [
           "Low carb",
           "No carb",
           "Extra protein",
-          "Dairy-free"
+          "Dairy-free",
+          "Gluten-free"
         ]
       },
       {
@@ -536,13 +546,13 @@ window.HAVN_ACQUISITION_MANIFEST =
         "type": "side",
         "category": "Wellness",
         "menuSection": "Wellness",
-        "name": "Classic Bone Broth",
+        "name": "Golden Broth",
         "priceCents": 1000,
-        "description": "Our classic chicken bone broth slow simmered for 24 hours with fresh herbs and spices.",
+        "description": "Our golden turmeric and coconut milk bone broth slow simmered for 24 hours with fresh ginger and warming spices.",
         "macros": {
-          "calories": 420,
-          "protein": 41,
-          "fat": 26,
+          "calories": 394,
+          "protein": 32,
+          "fat": 28,
           "fiber": 0,
           "netCarbs": 6
         },
@@ -600,11 +610,11 @@ window.HAVN_ACQUISITION_MANIFEST =
   "cities": {
     "DC": {
       "timezone": "America/New_York",
-      "cutoffAt": "2026-12-11T00:00:00Z",
+      "cutoffAt": "2026-12-18T00:00:00Z",
       "cutoffLabel": "Thursday at 7 PM ET",
       "deliveryDates": [
-        "2026-12-13",
-        "2026-12-14"
+        "2026-12-20",
+        "2026-12-21"
       ],
       "deliveryWindows": [
         "Sunday Morning",
@@ -618,11 +628,11 @@ window.HAVN_ACQUISITION_MANIFEST =
     },
     "SD": {
       "timezone": "America/Los_Angeles",
-      "cutoffAt": "2026-12-11T00:00:00Z",
+      "cutoffAt": "2026-12-18T00:00:00Z",
       "cutoffLabel": "Thursday at 4 PM PT",
       "deliveryDates": [
-        "2026-12-13",
-        "2026-12-14"
+        "2026-12-20",
+        "2026-12-21"
       ],
       "deliveryWindows": [
         "Sunday Morning",
