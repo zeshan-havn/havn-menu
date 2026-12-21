@@ -1339,3 +1339,11 @@ body.m-pending .m-send.m-send-off { opacity: 0.55; margin-top: 18px; }
 @media (prefers-reduced-motion: reduce) {
   .m-pend, .m-pend-backdrop { transition: none; }
 }
+
+/* Holiday break: browse only, nothing to add or send (menu.js HOLIDAY_BREAK). */
+body.m-holiday .m-add,
+body.m-holiday .m-counter,
+body.m-holiday .m-detail-foot,
+body.m-holiday .m-detail-stepper,
+body.m-holiday .m-detail-mods,
+body.m-holiday #m-bar { display: none !important; }

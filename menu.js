@@ -617,6 +617,7 @@
   }
 
   function setQty(id, n) {
+    if (document.body.classList.contains("m-holiday") && n > (qty[id] || 0)) return;
     /* g: adding a meal to the Tasting Menu turns it into a week that keeps
        its two meals; the chia and shots stay free once it reaches 5 */
     var converted = false;
@@ -1892,6 +1893,7 @@
     setThanksgivingTheme(true);
     closedMenuMode = false;
     document.body.classList.remove("m-pending");
+    document.body.classList.remove("m-holiday");
     ["m-pend", "m-pend-backdrop", "m-pend-banner"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) { el.classList.remove("open"); el.hidden = true; }
@@ -1913,17 +1915,34 @@
     document.documentElement.classList.remove("harvest-opening");
   }
 
+  /* Holiday break (Zeshan, Dec 20 2026: "we are off this coming week for the
+     holiday but they will get the weekly menus text the following week and can
+     order then"). While ordering is not open through `until`, the page says so
+     and shows the menu to browse with no Add. */
+  var HOLIDAY_BREAK = { offWeek: "2026-12-27", until: "2026-12-28", nextMenu: "Tuesday, December 29" };
+  function todayEastern() {
+    try { return new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function holidayBreakActive() { return todayEastern() <= HOLIDAY_BREAK.until; }
+  /* menu.js holds the ready-to-launch week until its delivery Sunday; from
+     then on it IS last week's menu, and the preserved
+     snapshot is two weeks old (Dec 21 2026: Dec 13 dishes shown as last week). */
+  function publishedWeekDelivered() { return todayEastern() >= DELIVERY_WEEK; }
+
   function enterPendingMode(showCurrentMenu) {
     if (pendingMode) return;
     pendingMode = true;
     closedMenuMode = !!showCurrentMenu;
+    var holiday = holidayBreakActive();
     setThanksgivingTheme(closedMenuMode);
     document.body.classList.add("m-pending");
+    if (holiday) document.body.classList.add("m-holiday");
 
     /* menu.js already contains the ready-to-launch week. Pending mode swaps
        in the preserved prior-week snapshot before the hidden menu is revealed,
        so the operator toggle controls the first customer reveal by itself. */
-    if (!closedMenuMode && window.HAVN_PREVIOUS_MENU_SECTIONS) {
+    if (!closedMenuMode && !publishedWeekDelivered() && window.HAVN_PREVIOUS_MENU_SECTIONS) {
       SECTIONS = visibleSections(window.HAVN_PREVIOUS_MENU_SECTIONS);
       ITEMS = indexItems(SECTIONS);
       qty = {};
@@ -1956,7 +1975,16 @@
     var pop = document.getElementById("m-pend");
     var popBackdrop = document.getElementById("m-pend-backdrop");
     var okBtn = document.getElementById("m-pend-ok");
-    if (closedMenuMode && pop) {
+    if (holiday) {
+      if (banner) banner.innerHTML = '<span class="m-pend-banner-dot" aria-hidden="true"></span>Off this week for the holidays';
+      var hTitle = document.getElementById("m-pend-title");
+      var hBody = pop && pop.querySelector(".m-pend-body");
+      if (hTitle) hTitle.innerHTML = "We&rsquo;re off<br><em>for the holidays</em>";
+      if (hBody) hBody.textContent = "There are no deliveries the week of December 27. Our next menu goes out " +
+        HOLIDAY_BREAK.nextMenu + ", and you can order then. Here\u2019s " +
+        (closedMenuMode ? "this week\u2019s" : "last week\u2019s") + " menu to browse in the meantime.";
+      if (okBtn) okBtn.textContent = "Browse the menu";
+    } else if (closedMenuMode && pop) {
       var closedTitle = document.getElementById("m-pend-title");
       var closedBody = pop.querySelector(".m-pend-body");
       if (closedTitle) closedTitle.innerHTML = "Ordering is<br><em>currently closed</em>";
