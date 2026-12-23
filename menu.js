@@ -2172,6 +2172,13 @@
   }
 
   (function initPendingMode() {
+    /* The legacy HQ status can still say open when both city cutoffs have
+       closed. Keep all DMV and SoCal links browse-only for this break. */
+    var market = window.HAVN_MENU_CITY || "DC";
+    if ((market === "DC" || market === "SD") && todayEastern() >= "2026-12-21" && holidayBreakActive()) {
+      enterPendingMode();
+      return;
+    }
     /* An archive route is intentionally fixed and must not inherit the live
        operator pending state or its "new menu dropping soon" messaging. */
     if (ARCHIVED_DELIVERY_DATE) { revealResolvedMenu(); return; }
