@@ -27,8 +27,8 @@
      the next weekly run overwrites it. Authored content that is not in
      the CSV (collection flavors/notes, bespoke art, short display
      names) lives in menu-data.overrides.json and survives every run. */
-  /* delivery-week: 2026-12-20 */
-  var DELIVERY_WEEK = "2026-12-20";
+  /* delivery-week: 2027-01-03 */
+  var DELIVERY_WEEK = "2027-01-03";
   var SECTIONS = [
     {
       label: "Chef Special",
@@ -45,16 +45,16 @@
       label: "Chicken",
       items: [
         {
-          id: "chicken", name: "Smoky Apple Cider BBQ Chicken", tag: "Chicken", img: "/assets/current/chicken.jpg",
-          desc: "Blackened chicken with a smoky apple cider barbecue sauce, charred zucchini and roasted cauliflower over cilantro lime rice.",
-          cal: 590, protein: 65, fat: 13, fiber: 4, carbs: 62,
+          id: "chicken", name: "Honey Sriracha Chicken Bowl", tag: "Chicken", img: "/assets/current/chicken.jpg",
+          desc: "Roasted chicken breast with a sweet and spicy honey sriracha glaze, charred green beans and roasted carrots over basmati rice.",
+          cal: 742, protein: 63, fat: 16, fiber: 6, carbs: 86,
           diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         },
         {
-          id: "chicken_2", name: "Mediterranean Chickpea Chicken Bowl with Green Tahini", tag: "Chicken", img: "/assets/current/chicken_2.jpg",
-          desc: "Mediterranean chicken with roasted chickpeas, broccoli and pickled red onions over tri color quinoa, with a green tahini dressing.",
-          cal: 667, protein: 61, fat: 25, fiber: 14, carbs: 44,
-          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
+          id: "chicken_2", name: "Lemon Herb Chicken with Whipped Feta", tag: "Chicken", img: "/assets/current/chicken_2.jpg",
+          desc: "Lemon herb chicken breast with a whipped lemon garlic feta and roasted sweet potato and lacinato kale with a house pickled vegetable medley and dried cranberries.",
+          cal: 634, protein: 55, fat: 31, fiber: 6, carbs: 32,
+          diet: [["Dairy (feta)", "allergen"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -62,10 +62,10 @@
       label: "Beef",
       items: [
         {
-          id: "beef", name: "Rosemary Thyme Steak", tag: "Beef", img: "/assets/current/beef.jpg",
-          desc: "Rosemary thyme steak with a savory steakhouse reduction and roasted garlic potatoes and cremini mushrooms and blistered green beans.",
-          cal: 733, protein: 65, fat: 31, fiber: 7, carbs: 44,
-          diet: [["Dairy (steakhouse reduction)", "allergen"], ["Gluten free", "safe"]]
+          id: "beef", name: "Texas Steakhouse Steak", tag: "Beef", img: "/assets/current/beef.jpg",
+          desc: "Sliced steak with a garlic herb steakhouse butter, roasted mushrooms and broccoli over toasted brown rice.",
+          cal: 784, protein: 64, fat: 42, fiber: 7, carbs: 33,
+          diet: [["Dairy (milk)", "allergen"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -73,16 +73,16 @@
       label: "Seafood",
       items: [
         {
-          id: "seafood", name: "Hibachi Shrimp Fried Rice", tag: "Seafood", img: "/assets/current/seafood.jpg",
-          desc: "Garlic hibachi shrimp with vegetable fried rice, roasted mushrooms and zucchini, finished with a ginger garlic tamari sauce.",
-          cal: 564, protein: 53, fat: 14, fiber: 6, carbs: 48,
-          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
+          id: "seafood", name: "Gochujang Honey Butter Salmon", tag: "Seafood", img: "/assets/current/seafood.jpg",
+          desc: "Roasted salmon with a gochujang honey butter, roasted broccoli and red peppers over jasmine rice.",
+          cal: 748, protein: 49, fat: 40, fiber: 5, carbs: 47,
+          diet: [["Dairy (butter)", "allergen"], ["Gluten free", "safe"]]
         },
         {
-          id: "seafood_2", name: "Marry Me Salmon", tag: "Seafood", img: "/assets/current/seafood_2.jpg",
-          desc: "Roasted salmon with a creamy sun dried tomato parmesan sauce, roasted mushrooms and broccoli over herb orzo.",
-          cal: 750, protein: 54, fat: 41, fiber: 6, carbs: 40,
-          diet: [["Dairy (cream, parmesan)", "allergen"], ["Gluten (orzo)", "allergen"]]
+          id: "seafood_2", name: "Bang Bang Shrimp Bowl", tag: "Seafood", img: "/assets/current/seafood_2.jpg",
+          desc: "Garlic herb shrimp with a creamy sweet chili bang bang sauce, charred corn and roasted red peppers over cilantro lime rice.",
+          cal: 729, protein: 52, fat: 27, fiber: 4, carbs: 66,
+          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -90,10 +90,10 @@
       label: "Pasta",
       items: [
         {
-          id: "pasta", name: "Hot Honey Mac and Cheese", tag: "Pasta", img: "/assets/current/pasta.jpg",
-          desc: "Hot honey chicken with a hot honey sauce over creamy mac and cheese.",
-          cal: 775, protein: 50, fat: 39, fiber: 2, carbs: 54,
-          diet: [["Dairy (cheese)", "allergen"], ["Gluten (pasta)", "allergen"]]
+          id: "pasta", name: "Marry Me Chicken Pasta", tag: "Pasta", img: "/assets/current/pasta.jpg",
+          desc: "Pan seared chicken breast over rigatoni in a sun dried tomato cream sauce.",
+          cal: 780, protein: 67, fat: 37, fiber: 2, carbs: 31,
+          diet: [["Dairy (cream + parmigiano)", "allergen"], ["Gluten (pasta)", "allergen"]]
         }
       ]
     },
@@ -101,9 +101,9 @@
       label: "Vegetarian",
       items: [
         {
-          id: "vegetarian", name: "Chickpea Tikka Masala", tag: "Vegetarian", img: "/assets/current/veg.jpg",
-          desc: "Seared tofu in a creamy coconut tikka masala with roasted cauliflower and chickpeas over basmati rice.",
-          cal: 753, protein: 40, fat: 33, fiber: 12, carbs: 68,
+          id: "vegetarian", name: "Thai Coconut Curry Bowl", tag: "Vegetarian", img: "/assets/current/veg.jpg",
+          desc: "Marinated tofu with a thai coconut curry sauce and roasted bell peppers and broccoli and shredded cabbage over jasmine rice.",
+          cal: 692, protein: 44, fat: 35, fiber: 7, carbs: 44,
           diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]
@@ -112,16 +112,16 @@
       label: "Salads",
       items: [
         {
-          id: "salad", name: "Chicken Caesar Crunch Salad", tag: "Salad", img: "/assets/current/salad.jpg",
-          desc: "Diced lemon herb chicken over shredded kale with roasted chickpeas, shaved celery, pickled cucumber, blueberries, and hemp seeds, with an eggless caper Caesar dressing on the side.",
-          cal: 419, protein: 48, fat: 17, fiber: 8, carbs: 19,
-          diet: [["Dairy (yogurt)", "allergen"], ["Gluten free", "safe"]]
+          id: "salad", name: "Green Goddess Salad", tag: "Salad", img: "/assets/current/salad.jpg",
+          desc: "Diced lemon herb chicken over shredded purple cabbage and kale with pickled red onion, cucumber, roasted chickpeas, red grapes, toasted pumpkin seeds and dried apricots, with tahini green goddess on the side.",
+          cal: 479, protein: 45, fat: 20, fiber: 10, carbs: 31,
+          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         },
         {
-          id: "salad_2", name: "Buffalo Chicken Ranch Kale Salad", tag: "Salad", img: "/assets/current/salad_2.jpg",
-          desc: "Diced buffalo chicken over shredded purple cabbage and kale with celery, carrots, whole grape tomatoes, pickled red onions, sharp cheddar and roasted chickpeas, with a creamy ranch on the side.",
-          cal: 500, protein: 50, fat: 21, fiber: 9, carbs: 23,
-          diet: [["Dairy (cheddar, yogurt)", "allergen"], ["Gluten free", "safe"]]
+          id: "salad_2", name: "Chinese Chicken Salad", tag: "Salad", img: "/assets/current/salad_2.jpg",
+          desc: "Sesame chicken over kale and purple cabbage with edamame, carrots, roasted red pepper, dried mango, scallions, and pumpkin seeds, with ginger sesame tamari dressing on the side.",
+          cal: 555, protein: 49, fat: 25, fiber: 9, carbs: 28,
+          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -131,22 +131,22 @@
       side: true,
       items: [
         {
-          id: "oats", name: "Apple Pie Overnight Oats", tag: "Oats", side: true,
-          desc: "Creamy overnight oats with a cinnamon apple topping and a graham oat crumble.",
-          cal: 324, protein: 18, fat: 8, fiber: 4, carbs: 43,
-          diet: [["Dairy (yogurt, milk, butter)", "allergen"], ["Gluten (graham crackers)", "allergen"]]
+          id: "oats", name: "Strawberry Overnight Oats", tag: "Oats", side: true,
+          desc: "Premium rolled oats in organic milk, lightly sweetened with maple and vanilla, finished with fresh strawberries.",
+          cal: 225, protein: 17, fat: 3, fiber: 4, carbs: 30,
+          diet: [["Dairy (milk)", "allergen"], ["Gluten free", "safe"]]
         },
         {
-          id: "chia", name: "Strawberry Chia Pudding", tag: "Chia", side: true,
-          desc: "Strawberry chia pudding with house granola and fresh strawberries.",
-          cal: 304, protein: 18, fat: 13, fiber: 9, carbs: 22,
+          id: "chia", name: "Mango Chia Pudding", tag: "Chia", side: true,
+          desc: "Mango chia pudding with a coconut mascarpone cream and fresh mango.",
+          cal: 393, protein: 22, fat: 16, fiber: 10, carbs: 30,
+          diet: [["Dairy (mascarpone)", "allergen"], ["Gluten free", "safe"]]
+        },
+        {
+          id: "chia_2", name: "Chai Apple Crisp Chia Pudding", tag: "Chia", side: true,
+          desc: "Chai spiced chia pudding with cinnamon apples and a toasted oat crisp.",
+          cal: 400, protein: 22, fat: 15, fiber: 13, carbs: 34,
           diet: [["Dairy (yogurt)", "allergen"], ["Gluten free", "safe"]]
-        },
-        {
-          id: "chia_2", name: "Biscoff Cookie Butter Chia", tag: "Chia", side: true,
-          desc: "Vanilla yogurt chia pudding with Biscoff cookie butter and crushed Biscoff cookies.",
-          cal: 379, protein: 23, fat: 15, fiber: 9, carbs: 29,
-          diet: [["Dairy (yogurt)", "allergen"], ["Gluten (biscoff)", "allergen"]]
         }
       ]
     },
@@ -156,9 +156,9 @@
       side: true,
       items: [
         {
-          id: "broth", name: "Golden Broth", tag: "Broth", side: true,
-          desc: "Our golden high protein and collagen rich turmeric and coconut milk bone broth slow simmered for 24 hours.",
-          cal: 394, protein: 32, fat: 28, fiber: 0, carbs: 6,
+          id: "broth", name: "Classic Bone Broth", tag: "Broth", side: true,
+          desc: "Our classic high protein and collagen rich chicken bone broth slow simmered for 24 hours.",
+          cal: 420, protein: 41, fat: 26, fiber: 0, carbs: 6,
           diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]
@@ -176,6 +176,15 @@
     }
   ];
   /* ── END GENERATED: SECTIONS ─────────────────────────────────── */
+
+  /* A partner that is still selling the last published week keeps exactly
+     that approved snapshot. A kitchen preview alone can never select it. */
+  var nativeWeek = (window.HAVN_CONFIG || {}).PUBLISHED_CATALOG_WEEK;
+  if (nativeWeek && nativeWeek !== DELIVERY_WEEK && nativeWeek === window.DELIVERY_WEEK &&
+      window.HAVN_PREVIOUS_MENU_SECTIONS) {
+    DELIVERY_WEEK = nativeWeek;
+    SECTIONS = window.HAVN_PREVIOUS_MENU_SECTIONS;
+  }
 
   /* Phoenix alone delivers on Dec 27, repeating the Dec 6 menu. Pin its
      photos to the original release and retire this override automatically
@@ -1271,6 +1280,18 @@
   var rTotal = document.getElementById("m-r-total");
   var gate = document.getElementById("m-gate");
   var sendBtn = document.getElementById("m-send");
+  var defaultSendText = sendBtn.textContent;
+  var verifiedUntil = 0;
+  function canOrder() { return !pendingMode && Date.now() < verifiedUntil; }
+  // The main order, tasting sheet and retention registration share one hold.
+  ["click", "pointerdown", "auxclick"].forEach(function (evt) {
+    document.addEventListener(evt, function (event) {
+      if (!canOrder() && event.target.closest && event.target.closest("#m-send, #m-taste-send")) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
+  });
   /* Existing members are already opted in. No acquisition token is minted or
      registered from this ordering surface. The one exception is a paid
      retention URL: it gets a dedicated attribution-only token that does not
@@ -1427,10 +1448,11 @@
     }
 
     if (SIMPLE) renderSimpleGate(c);
+    else if (!DINNER) sendBtn.textContent = defaultSendText;
 
     /* Pending-menu mode wins over everything above: drafting stays live,
        the send itself is paused until the new menu is published. */
-    if (pendingMode) {
+    if (!canOrder()) {
       sendBtn.classList.add("m-send-off");
       sendBtn.removeAttribute("href");
       sendBtn.textContent = closedMenuMode ? "Ordering is currently closed" : "Ordering opens when the new menu drops";
@@ -1494,19 +1516,21 @@
     if (c.tasting) sendBtn.href = "sms:" + smsNumber + "?&body=" + encodeURIComponent(tastingBody());
   }
 
-  var dinnerSheetReturnFocus = null;
+  var dinnerSheetReturnFocus = null, sheetTimer = null;
   function openSheet() {
     if (FOCUS_SHEET && sheet.hidden) dinnerSheetReturnFocus = document.activeElement;
     sheet.hidden = false;
     backdrop.hidden = false;
-    setTimeout(function () { sheet.classList.add("open"); backdrop.classList.add("open"); if (FOCUS_SHEET) document.getElementById("m-sheet-close").focus(); }, 20);
+    clearTimeout(sheetTimer);
+    sheetTimer = setTimeout(function () { sheet.classList.add("open"); backdrop.classList.add("open"); if (FOCUS_SHEET) document.getElementById("m-sheet-close").focus(); }, 20);
     document.body.style.overflow = "hidden";
   }
   function closeSheet() {
     sheet.classList.remove("open");
     backdrop.classList.remove("open");
     document.body.style.overflow = "";
-    setTimeout(function () { sheet.hidden = true; backdrop.hidden = true; if (FOCUS_SHEET && dinnerSheetReturnFocus) dinnerSheetReturnFocus.focus(); }, 380);
+    clearTimeout(sheetTimer);
+    sheetTimer = setTimeout(function () { sheet.hidden = true; backdrop.hidden = true; if (FOCUS_SHEET && dinnerSheetReturnFocus) dinnerSheetReturnFocus.focus(); }, 380);
   }
 
   reviewBtn.addEventListener("click", openSheet);
@@ -1611,7 +1635,11 @@
     var bub = document.getElementById("m-taste-bubble");
     if (bub) bub.textContent = "Tasting Menu\n" + tastingLines().join("\n") + "\n\n" + container + " containers";
     var send = document.getElementById("m-taste-send");
-    if (send) send.href = "sms:" + smsNumber + "?&body=" + encodeURIComponent(tastingBody());
+    if (send) {
+      if (canOrder()) send.href = "sms:" + smsNumber + "?&body=" + encodeURIComponent(tastingBody());
+      else send.removeAttribute("href");
+      send.classList.toggle("m-send-off", !canOrder());
+    }
   }
   function tasteTab(which) {
     Array.prototype.forEach.call(taste.querySelectorAll("[data-taste-tab]"), function (b) {
@@ -2019,15 +2047,46 @@
   /* ── pending-menu mode ──────────────────────────────────────────
      Driven by the operator "Pending Menu Mode" toggle on the comms
      dashboard (public read: api.havnclub.com/intake/menu-status), with
-     ?pending=1 as a QA override. Fail-open: if the status call errors or
-     times out, the page behaves exactly as it does today. */
-  var defaultSendText = sendBtn.textContent;
+     ?pending=1 as a QA override. Ordering requires a fresh, matching
+     published menu. Failed checks leave the page browse-only. */
   var pendingMode = false;
   var closedMenuMode = false;
   var publishedSections = SECTIONS;
   var pendingCleanup = null;
+  var pendingCopy = ["#m-pend-banner", "#m-pend-title", "#m-pend .m-pend-body", "#m-pend-ok"]
+    .map(function (selector) {
+      var element = document.querySelector(selector);
+      return element ? { element: element, html: element.innerHTML } : null;
+    }).filter(Boolean);
   var pendingIntro = document.querySelector(".m-intro-label");
   var originalIntro = pendingIntro ? pendingIntro.innerHTML : "";
+
+  function replaceCatalog(sections) {
+    // Slot IDs repeat every week. Retire every control that can still write
+    // through one of those IDs, including the tasting upgrade's undo state.
+    var hadFocus = !detail.hidden || !sheet.hidden || (taste && !taste.hidden) ||
+      mount.contains(document.activeElement);
+    if (!detail.hidden) closeDetail();
+    hideModNote();
+    closeTaste(false);
+    clearTimeout(sheetTimer);
+    dinnerSheetReturnFocus = null;
+    [sheet, backdrop].forEach(function (el) { el.classList.remove("open"); el.hidden = true; });
+    document.body.style.overflow = "";
+    clearTimeout(toastTimer);
+    var toast = document.getElementById("g-toast");
+    if (toast) { toast.hidden = true; toast._undo = null; }
+    tastingGifts = tastingOrder = detailTasting = false;
+    tastingPrev = null;
+    var list = document.getElementById("m-taste-items");
+    if (list) list.replaceChildren();
+    qty = {}; mods = {}; notes = {};
+    SECTIONS = sections;
+    ITEMS = indexItems(SECTIONS);
+    renderMenuSections();
+    refresh();
+    if (hadFocus && buildBtn) buildBtn.focus({ preventScroll: true });
+  }
 
   function exitPendingMode() {
     if (!pendingMode) return;
@@ -2042,10 +2101,7 @@
       if (el) { el.classList.remove("open"); el.hidden = true; }
     });
     if (SECTIONS !== publishedSections) {
-      SECTIONS = publishedSections;
-      ITEMS = indexItems(SECTIONS);
-      qty = {}; mods = {}; notes = {};
-      renderMenuSections();
+      replaceCatalog(publishedSections);
     }
     if (pendingIntro) pendingIntro.innerHTML = originalIntro;
     sendBtn.textContent = defaultSendText;
@@ -2067,14 +2123,21 @@
     try { return new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }); }
     catch (e) { return new Date().toISOString().slice(0, 10); }
   }
-  function holidayBreakActive() { return !phoenixHolidayMenu && todayEastern() <= HOLIDAY_BREAK.until; }
+  function holidayBreakActive() { return DELIVERY_WEEK < HOLIDAY_BREAK.offWeek && !phoenixHolidayMenu && todayEastern() <= HOLIDAY_BREAK.until; }
   /* menu.js holds the ready-to-launch week until its delivery Sunday; from
      then on it IS last week's menu, and the preserved
      snapshot is two weeks old (Dec 21 2026: Dec 13 dishes shown as last week). */
   function publishedWeekDelivered() { return todayEastern() >= DELIVERY_WEEK; }
 
   function enterPendingMode(showCurrentMenu) {
-    if (pendingMode) return;
+    verifiedUntil = 0;
+    if (tastingSend) {
+      tastingSend.classList.add("m-send-off");
+      tastingSend.removeAttribute("href");
+    }
+    if (pendingMode && closedMenuMode === !!showCurrentMenu) return;
+    if (pendingMode) exitPendingMode();
+    pendingCopy.forEach(function (copy) { copy.element.innerHTML = copy.html; });
     pendingMode = true;
     closedMenuMode = !!showCurrentMenu;
     var holiday = holidayBreakActive();
@@ -2086,12 +2149,7 @@
        in the preserved prior-week snapshot before the hidden menu is revealed,
        so the operator toggle controls the first customer reveal by itself. */
     if (!closedMenuMode && !publishedWeekDelivered() && window.HAVN_PREVIOUS_MENU_SECTIONS) {
-      SECTIONS = visibleSections(window.HAVN_PREVIOUS_MENU_SECTIONS);
-      ITEMS = indexItems(SECTIONS);
-      qty = {};
-      mods = {};
-      notes = {};
-      renderMenuSections();
+      replaceCatalog(visibleSections(window.HAVN_PREVIOUS_MENU_SECTIONS));
     }
 
     /* The intro line must stop claiming "This week's menu" with a computed
@@ -2136,7 +2194,7 @@
     if (pop && popBackdrop && okBtn) {
       pop.hidden = false;
       popBackdrop.hidden = false;
-      setTimeout(function () {
+      var hidePending, openPending = setTimeout(function () {
         pop.classList.add("open");
         popBackdrop.classList.add("open");
         okBtn.focus();
@@ -2145,7 +2203,7 @@
         pop.classList.remove("open");
         popBackdrop.classList.remove("open");
         document.removeEventListener("keydown", handlePendKeydown);
-        setTimeout(function () { pop.hidden = true; popBackdrop.hidden = true; }, 380);
+        hidePending = setTimeout(function () { pop.hidden = true; popBackdrop.hidden = true; }, 380);
       };
       var handlePendKeydown = function (e) {
         if (e.key === "Escape") {
@@ -2159,6 +2217,8 @@
         }
       };
       pendingCleanup = function () {
+        clearTimeout(openPending);
+        clearTimeout(hidePending);
         document.removeEventListener("keydown", handlePendKeydown);
         okBtn.removeEventListener("click", closePend);
         popBackdrop.removeEventListener("click", closePend);
@@ -2181,42 +2241,73 @@
     }
     /* An archive route is intentionally fixed and must not inherit the live
        operator pending state or its "new menu dropping soon" messaging. */
-    if (ARCHIVED_DELIVERY_DATE) { revealResolvedMenu(); return; }
+    if (ARCHIVED_DELIVERY_DATE) { enterPendingMode(true); return; }
     var qs;
     try { qs = new URLSearchParams(window.location.search || ""); }
     catch (e) { qs = null; }
     if (qs && qs.has("pending")) { enterPendingMode(); return; }
     var url = (window.HAVN_CONFIG && window.HAVN_CONFIG.MENU_STATUS_URL) ||
       "https://api.havnclub.com/intake/menu-status";
+    var isCore = market === "DC" || market === "SD";
+    if (isCore) url += (url.indexOf("?") < 0 ? "?" : "&") + "city=" + market;
+    function coreStatus(raw) {
+      var release = window.HAVN_ACQUISITION_MANIFEST;
+      var menu = release && release.menu;
+      var catalog = menu && menu.catalog;
+      var local = window.HAVN_MENU_CATALOG;
+      var mismatch = !menu || raw.city !== market || !raw.release_digest ||
+        raw.release_digest !== release.releaseDigest || raw.menu_id !== menu.id ||
+        raw.menu_version !== menu.version || menu.id !== "delivery-" + DELIVERY_WEEK ||
+        !Array.isArray(catalog) || catalog.length !== local.items.length ||
+        local.items.some(function (dish) {
+          return !catalog.some(function (item) { // The acquisition bundle and its printed pack have two approved labels.
+            return item.id === dish.slot && (item.name === dish.name ||
+              (dish.slot === "wellness_shots" && dish.name === "Wellness Shots" &&
+               item.name === "Wellness Shots Collection")); });
+        });
+      var week = raw.delivery_dates && raw.delivery_dates[0];
+      var open = raw.ordering_allowed === true && raw.operations_state === "open" &&
+        (raw.status === "open" || raw.status === "late") && week === DELIVERY_WEEK;
+      return { ordering: raw.pending ? "pending" : open ? "open" : "closed",
+        menuId: raw.menu_version, catalogWeek: week, catalogMismatch: mismatch };
+    }
     var checking = false;
+    var generation = 0;
     function checkAvailability() {
       if (checking || document.hidden) return;
       checking = true;
+      var current = ++generation;
       var ctrl = ("AbortController" in window) ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 4000) : null;
+      var timer = setTimeout(function () {
+        if (generation !== current) return;
+        generation++;
+        checking = false;
+        if (ctrl) ctrl.abort();
+        enterPendingMode(true);
+      }, 6500);
       fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: "no-store" })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (data) {
+        .then(function (r) { if (!r.ok) throw new Error("Menu status unavailable"); return r.json(); })
+        .then(function (raw) {
+          if (generation !== current) return;
           var adapter = window.HAVN_CONFIG && window.HAVN_CONFIG.MENU_STATUS_ADAPTER;
-          if (data && adapter) data = adapter(data);
-          if (!data) { revealResolvedMenu(); return; }
-          /* Catalog identity and fulfillment date are separate. A lock advances only
-             the date; explicit publication changes the catalog. Never reuse stale slots. */
-          var catalog = data.catalogWeek || data.deliveryDate;
-          if ((catalog && catalog !== DELIVERY_WEEK) || data.catalogMismatch) {
+          var data = isCore ? coreStatus(raw) : adapter(raw);
+          if (!data) throw new Error("No menu status");
+          if ((data.catalogWeek && data.catalogWeek !== DELIVERY_WEEK) || data.catalogMismatch) {
             enterPendingMode();
-            // A tab showing an older catalog needs fresh assets. One reload per
-            // publication avoids loops while the static deploy is still propagating.
-            if (data.catalogWeek && (data.catalogWeek > DELIVERY_WEEK || data.catalogMismatch) && data.menuId) {
-              var key = "havn-menu-refresh:" + data.menuId;
+            if (data.menuId && (data.catalogWeek > DELIVERY_WEEK || data.catalogMismatch)) {
+              var key = "havn-menu-refresh:" + market + ":" + data.menuId;
               try { if (!sessionStorage.getItem(key)) { sessionStorage.setItem(key, "1"); location.reload(); } } catch (e) { /* retry on next focus */ }
             }
-          } else if (data.ordering === "closed") enterPendingMode(true);
-          else if (data.ordering === "pending") enterPendingMode();
+          } else if (data.ordering === "pending") enterPendingMode();
+          else if (data.ordering !== "open" || data.catalogWeek !== DELIVERY_WEEK || !data.menuId) enterPendingMode(true);
           else {
+            var needsRefresh = !canOrder() || data.identityChanged;
+            verifiedUntil = Date.now() + 45000;
             exitPendingMode();
-            // Rebuild a same-catalog cart draft when its fulfillment date advances.
-            if (data.identityChanged) refresh();
+            if (needsRefresh) {
+              refresh();
+              if (tastingSend) renderTaste();
+            }
             if (data.deliveryDate && /^\d{4}-\d{2}-\d{2}$/.test(data.deliveryDate)) {
               var label = document.getElementById("m-menu-date");
               if (label) { label.dateTime = data.deliveryDate; label.textContent = new Date(data.deliveryDate + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }); }
@@ -2225,13 +2316,22 @@
             revealResolvedMenu();
           }
         })
-        .catch(function () { revealResolvedMenu(); })
-        .then(function () { checking = false; if (timer) clearTimeout(timer); });
+        .catch(function () { if (generation === current) enterPendingMode(true); })
+        .then(function () { if (generation === current) checking = false; clearTimeout(timer); });
     }
+    function invalidate() {
+      generation++;
+      checking = false;
+      verifiedUntil = 0;
+      sendBtn.removeAttribute("href");
+      if (tastingSend) tastingSend.removeAttribute("href");
+    }
+    window.addEventListener("pagehide", invalidate);
+    window.addEventListener("pageshow", function (e) { if (e.persisted) checkAvailability(); });
     checkAvailability();
     setInterval(checkAvailability, 30000);
     window.addEventListener("focus", checkAvailability);
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) checkAvailability(); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) invalidate(); else checkAvailability(); });
   })();
 
   /* Tasting Menu A/B (HQ docs/reference/tasting-welcome.md): the same Meta

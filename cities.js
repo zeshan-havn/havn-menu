@@ -93,10 +93,11 @@
     var eligible = Array.isArray(data.items) ? data.items.filter(function (item) {
       return cfg.EXCLUDED_MENU_ITEM_IDS.indexOf(item.slot) === -1;
     }) : null;
-    var mismatch = !!(local && eligible && (eligible.length !== local.items.length || local.items.some(function (item) {
+    var mismatch = data.open === true && (!data.menuId || !data.catalogWeek || data.catalogWeek !== data.deliveryDate ||
+      !local || !eligible || eligible.length !== data.items.length || eligible.length !== local.items.length || local.items.some(function (item) {
       return !eligible.some(function (remote) { return remote.slot === item.slot && normalized(remote.name) === normalized(item.name); });
-    })));
-    return { ordering: data.open ? "open" : data.menuId ? "closed" : "pending",
+    }));
+    return { ordering: data.open === true ? "open" : data.menuId ? "closed" : "pending",
       identityChanged: identityChanged, catalogMismatch: mismatch, catalogWeek: data.catalogWeek, deliveryDate: data.deliveryDate, menuId: data.menuId };
   };
 
@@ -249,6 +250,7 @@
     root.HAVN_MENU_VARIANT = mode === "welcome" ? variant : "";
     root.HAVN_MENU_CITY = slug;
     var s = document.createElement("script");
+    cfg.PUBLISHED_CATALOG_WEEK = osStatus && osStatus.catalogWeek;
     s.src = "/menu.js";
     s.async = false;
     s.onload = function () { afterMenu(mode, tiers); };
@@ -383,7 +385,12 @@
     function apply() {
       if (writing) return;
       var parts = hrefParts(send.getAttribute("href"));
-      if (!parts) return; /* no href: pending-menu mode or nothing selected */
+      if (!parts || !osStatus || !osStatus.open || !osStatus.menuId) {
+        if (timer) clearTimeout(timer);
+        inflight++;
+        lastHref = "";
+        return;
+      }
       /* Skip only our own write, recognised by its exact value. Never by what the text ends with: a
          customer's note can end in "(anything)" and must still get the greeting and the tag. */
       if (send.getAttribute("href") === lastHref) return;
