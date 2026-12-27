@@ -1,74 +1,74 @@
 {
   "schema": 1,
   "week": {
-    "start": "2026-12-20",
-    "end": "2026-12-26"
+    "start": "2027-01-03",
+    "end": "2027-01-09"
   },
   "menu_source": {
-    "path": "CulinaryOps/Dec 20th Menu File/finalized-menu.json",
-    "sha256": "6f589a67cd93d19f7c533699a56987587c337aebde900e4d6f49d3d0a881c76d"
+    "path": "CulinaryOps/Jan 3rd Menu File/finalized-menu.json",
+    "sha256": "b90420fdc787fc0dac949a860b93c3531d013e0aede711ea742774ea27773939"
   },
   "transform": "sips -Z min(1600, source-long-edge) -s format jpeg -s formatOptions 90",
   "items": {
     "special": {
-      "source": "CulinaryOps/Dec 20th Menu File/meal-images/cheat-smash-burger-bowl.png",
+      "source": "CulinaryOps/Jan 3rd Menu File/meal-images/cheat-smash-burger-bowl.png",
       "source_sha256": "97ac373d14edc4c635bc3a908c33f79aa8b10982d6d1ab5764f7c6c2491f8377",
       "output": "assets/current/special.jpg",
       "output_sha256": "0a379aac79ad636297bc21acd91f395eb2fee43a1bb2a99a0877d100cbdc81ab"
     },
     "chicken": {
-      "source": "CulinaryOps/Dec 20th Menu File/meal-images/chicken-smoky-apple-cider-bbq-chicken.png",
-      "source_sha256": "fce70f645dd55128437f25d8a6494a4cb6a803342b7ccad1d3d0ef1136c1ab78",
+      "source": "CulinaryOps/Jan 3rd Menu File/meal-images/chicken-honey-sriracha-chicken-bowl.png",
+      "source_sha256": "c54ecea84dcc199413dda4ea29026261b754524abc4044e0bd81c08d950e2877",
       "output": "assets/current/chicken.jpg",
-      "output_sha256": "16bfdb9b5dcc76b7547ab3ef901bcbd5421bba1b8c8c35da17fda07c45524b42"
+      "output_sha256": "dd72bc29bfa76c8e11ec2dcb810a12020ae191a9a52b4cfccea7b633918aee97"
     },
     "chicken_2": {
-      "source": "CulinaryOps/Dec 20th Menu File/meal-images/chicken_2-mediterranean-chickpea-chicken-bowl-with-green-tahini.png",
-      "source_sha256": "87e7531300110fc1a75efc2bbd53ef52cc916b3cf643b7582c113a92af9445c7",
+      "source": "CulinaryOps/Jan 3rd Menu File/meal-images/chicken_2-lemon-herb-chicken-with-whipped-feta-v2.png",
+      "source_sha256": "8855313f4e91c2af517f07848c1ae58fe96bd2469b8f2f5e87a1c943a290daa2",
       "output": "assets/current/chicken_2.jpg",
-      "output_sha256": "87a85e845995c51e67e65681ee606e25527d22bedd0fc1485e675d9758ba7828"
+      "output_sha256": "56fd312b51886ae959bce927a12c8a56d2e9e9834d2f3243b29e066bfb14caef"
     },
     "beef": {
-      "source": "CulinaryOps/Dec 20th Menu File/meal-images/beef-rosemary-thyme-steak.png",
-      "source_sha256": "58e5f7a4539e8ecabc12e4d04dfe5ae854d41b82d4b5b39722385916a1adba81",
+      "source": "CulinaryOps/Jan 3rd Menu File/meal-images/beef-texas-steakhouse-steak.png",
+      "source_sha256": "c47429092de0311522dee4c29662168f7e9083b707c7445267121f52edd4823b",
       "output": "assets/current/beef.jpg",
-      "output_sha256": "be564618ba068de1da6b028c7061a3038769ca896fb911d43ae671c6e1dba3fc"
+      "output_sha256": "d3f2f246dd4946951677bc41e42728376926fbe6cadd93e061d0a63560c184be"
     },
     "seafood": {
-      "source": "CulinaryOps/Dec 20th Menu File/meal-images/seafood-hibachi-shrimp-fried-rice.png",
-      "source_sha256": "20e6b167b7d7c02f77ae5b5b96ef0fc65befef6064b49da6cb0790424084387f",
+      "source": "CulinaryOps/Jan 3rd Menu File/meal-images/seafood-gochujang-honey-butter-salmon.png",
+      "source_sha256": "57f4a96a32c761528ad497b2a80621b1d35229fbc6130a5dcc661b9d375640d9",
       "output": "assets/current/seafood.jpg",
-      "output_sha256": "6bcd636aa14d5f3948e9caf69ea24b5d5a678fb53f4ee43e00fae7337ba64346"
+      "output_sha256": "cb81ba9b4a8a940cdf80441eccf352eae70e0dec10d3e504183785ed8f34abfb"
     },
     "seafood_2": {
-      "source": "CulinaryOps/Dec 20th Menu File/meal-images/seafood_2-marry-me-salmon.png",
-      "source_sha256": "51235a8285dd881da9b8f642890ab60fc86b7d7fdb8b9593f3352c3e976da922",
+      "source": "CulinaryOps/Jan 3rd Menu File/meal-images/seafood_2-bang-bang-shrimp-bowl.png",
+      "source_sha256": "9ee7194fa4c8dcb0d1a22485f020cee434d681a791915d4a04260cfdfa4ee7eb",
       "output": "assets/current/seafood_2.jpg",
-      "output_sha256": "2122eed3343115cf1b14580ce34ce54f144b0cfe415bf724227b5462073cbe80"
+      "output_sha256": "384b79248c46eac3e9d02d475c9288d6a35f12bfdee86b450dbbc07fa3844a77"
     },
     "pasta": {
-      "source": "CulinaryOps/Dec 20th Menu File/meal-images/pasta-hot-honey-mac-and-cheese.png",
-      "source_sha256": "815c2f4d30ce69a217d63e8ab38d658f08cd2ab039fb66ee4e1cdcc52e50433c",
+      "source": "CulinaryOps/Jan 3rd Menu File/meal-images/pasta-marry-me-chicken-pasta.png",
+      "source_sha256": "0a9e55a38b13b66720745e064a29b2745f44de5277df45d7b836a5ae3eb5aa75",
       "output": "assets/current/pasta.jpg",
-      "output_sha256": "c488923b4bac1a9a621d3f4e27c2a8fc87be3b656a81e59d997957e632cbb6ae"
+      "output_sha256": "865b5d0848176b5777736b857ddd835b200adeb26ac0f03a40a7f3080b9c70e8"
     },
     "veg": {
-      "source": "CulinaryOps/Dec 20th Menu File/meal-images/vegetarian-chickpea-tikka-masala.png",
-      "source_sha256": "8d3c4f851e4ad4bc65157e7a36df8c5fa358da980fb35a8aad4e1105a3490d7a",
+      "source": "CulinaryOps/Jan 3rd Menu File/meal-images/vegetarian-thai-coconut-curry-bowl.png",
+      "source_sha256": "4ba0a642f1e6f5a395e91d90b3776dfda24e4467c857fa47c0cec039f82b7d52",
       "output": "assets/current/veg.jpg",
-      "output_sha256": "e042817bde1cc402cf33e5cb55252641869a1e8d11fdd6ac0ae6ec650c379ac1"
+      "output_sha256": "731ec3800ce43c28c8fa25d81d72996294506060f53dbc5bf51bb283d2903868"
     },
     "salad": {
-      "source": "CulinaryOps/Dec 20th Menu File/meal-images/salad-chicken-caesar-crunch-salad.png",
-      "source_sha256": "1693c82de05f02bbb8a5324628ec8e7bc492e053002553e1bc1176ce0efedfb9",
+      "source": "CulinaryOps/Jan 3rd Menu File/meal-images/salad-green-goddess-salad.png",
+      "source_sha256": "485a66ed531786b162a77ea513857443a08f3a511dc10c0f39fcb874368ccf59",
       "output": "assets/current/salad.jpg",
-      "output_sha256": "58a03c914eb456ec20ddcfaa60fdffdf7da11606ad0947795985f68c5c13e795"
+      "output_sha256": "4de7ce2808062fcb514334eaccf86da3573f85ff40696614c362daa6466fe933"
     },
     "salad_2": {
-      "source": "CulinaryOps/Dec 20th Menu File/meal-images/salad_2-buffalo-chicken-ranch-kale-salad.png",
-      "source_sha256": "980e3522d88c8d4d1178d22cd0fa554e398634de97529c2b035df353aa5fd069",
+      "source": "CulinaryOps/Jan 3rd Menu File/meal-images/salad_2-chinese-chicken-salad.png",
+      "source_sha256": "62834c80721394c7c0424f117ae125490c17ac99492461ddcf11956006db8f2f",
       "output": "assets/current/salad_2.jpg",
-      "output_sha256": "97ea2aa2ccaa5d7cda9a9770f980f0a82b0694ba4e3d4569128c66afd5d5434c"
+      "output_sha256": "b759fa18144c3526e803769675b557f61c74da30df66b1e6ceadbde7c5a32711"
     }
   }
 }
