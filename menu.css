@@ -200,16 +200,16 @@ body.choosing-city #havn-city-picker ~ * { display: none; }
   letter-spacing: -.025em;
 }
 .m-city-picker em { color: var(--brass-ink); }
-.m-city-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.m-city-links { display: grid; gap: 10px; }
 .m-city-links a {
-  display: flex; align-items: center; justify-content: space-between; gap: 4px;
-  padding: 10px clamp(9px, 3vw, 16px); min-height: 54px;
-  font-size: clamp(13px, 3.6vw, 15px); font-weight: 600;
-  border: 1px solid var(--hairline-light); border-radius: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 15px 18px; border: 1px solid var(--hairline-light); border-radius: 12px;
   background: var(--paper); color: var(--forest); text-decoration: none;
 }
+.m-city-links strong { display: block; font: 600 18px/1.2 var(--sans); letter-spacing: -.025em; }
+.m-city-links small { display: block; margin-top: 5px; font: 400 14px/1.42 var(--sans); color: var(--ink-soft); }
 .m-city-links a::after {
-  content: ""; width: 6px; height: 6px; flex: none; transform: rotate(45deg);
+  content: ""; width: 8px; height: 8px; flex: none; transform: rotate(45deg);
   border: solid var(--brass-ink); border-width: 1.5px 1.5px 0 0;
 }
 .m-city-links a:hover { border-color: var(--brass-ink); }

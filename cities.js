@@ -57,11 +57,13 @@
 
   var path = root.location.pathname || "/";
   var match = path.match(
-    /^\/(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\d{1,2}\/)?(miami|phoenix|chicago|boston|ny|dallas|cincinnati|indianapolis|louisville)((?:\/[^/]*)*)$/i
+    /^\/(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\d{1,2}\/)?(miami|phoenix|chicago|boston|ny|new-jersey|long-island|dallas|cincinnati|indianapolis|louisville)((?:\/[^/]*)*)$/i
   );
   if (!match) return;
   var slug = match[1].toLowerCase();
-  var city = CITIES[slug];
+  var locality = { "new-jersey": "New Jersey", "long-island": "Long Island" }[slug];
+  if (locality) slug = "ny";
+  var city = locality ? { label: locality } : CITIES[slug];
   var rest = match[2].split("/").filter(Boolean).map(function (p) { return p.toLowerCase(); });
   /* /:slug/welcome/quiz (quiz signups), /:slug/welcome/sms[/…] and /:slug/welcome
      are the first-order pages; everything else is the regular menu. */
@@ -73,7 +75,7 @@
 
   /* ── 1. config, before menu.js reads it ─────────────────────────────── */
   root.HAVN_CITY_SLUG = slug;
-  /* menu.havnclub.com/ and /<week> send this visitor back here (city-route.js). */
+
   setCookie("havn_os_city", slug, 60 * 60 * 24 * 365);
   root.HAVN_MENU_CITY = slug;
   var cfg = root.HAVN_CONFIG || (root.HAVN_CONFIG = {});

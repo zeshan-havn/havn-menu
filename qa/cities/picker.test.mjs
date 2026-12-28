@@ -5,11 +5,15 @@ import { runInNewContext } from 'node:vm';
 const read = name => readFileSync(new URL('../../' + name, import.meta.url), 'utf8');
 const route = read('city-route.js');
 const html = read('index.html').split('id="havn-city-picker"')[1].split('</nav>')[0];
-const links = Array.from(html.matchAll(/<a href="(.*?)">(.*?)<\/a>/g), ([, pathname, textContent]) => ({pathname, textContent}));
+const links = Array.from(html.matchAll(/<a href="(.*?)"><span><strong>(.*?)<\/strong><small>(.*?)<\/small><\/span><\/a>/g), ([, pathname, textContent, area]) => ({pathname, textContent, area}));
 const markets = {
-  dc: ['DMV', 'Washington DC', 'Northern Virginia', 'Maryland', 'Baltimore', 'Annapolis'],
-  sd: ['SoCal', 'Los Angeles', 'Orange County', 'San Diego'],
-  miami: ['Miami', 'Fort Lauderdale'], phoenix: ['Phoenix'], chicago: ['Chicago'],
+  dc: ['DMV'], sd: ['SoCal'], miami: ['South Florida'], phoenix: ['Greater Phoenix'], chicago: ['Chicagoland'],
+  'ny': ['NYC / NJ'],
+  'boston': ['Greater Boston'],
+  'dallas': ['Greater Dallas'],
+  'cincinnati': ['Greater Cincinnati'],
+  'indianapolis': ['Greater Indianapolis'],
+  'louisville': ['Greater Louisville'],
 };
 function load(path) {
   const picker = { hidden: true, querySelectorAll: () => links };
@@ -30,6 +34,16 @@ for (const path of ['/', '/index.html', '/jan03', '/jan03/']) {
 for (const path of ['/dc', '/sd', '/jan03/chicago', '/miami', '/phoenix', '/welcome/quiz', '/jan03/sms', '/c/example', '/?sd', '/?city=dcsd']) {
   assert.equal(load(path).hidden, true, path);
 }
+assert.match(links.find(a => a.pathname === '/dc').area, /Baltimore, Annapolis/);
+assert.match(links.find(a => a.pathname === '/miami').area, /Miami &amp; Fort Lauderdale/);
 assert.equal(load('/?city=fort-lauderdale&utm_content=chef').target, '/miami?utm_content=chef');
 assert.equal(load('/jan03?city=annapolis').target, '/jan03/dc');
-console.log('PASS anonymous menu, weekly links, 14 choices and campaign routes');
+for (const slug of ['ny','boston','dallas','cincinnati','indianapolis','louisville','new-jersey','long-island']) {
+  assert.equal(load('/jan03?city=' + slug).target, '/jan03/' + slug);
+  assert.equal(load('/' + slug + '/').hidden, true);
+  assert.ok(read('_redirects').includes('/' + slug + ' '));
+  assert.ok(read('_redirects').includes('/:week/' + slug + '/*'));
+}
+assert.equal(load('/?city=NYC%20%2F%20NJ').target, '/ny');
+assert.equal(load('/?city=NJ').target, '/new-jersey');
+console.log('PASS anonymous menu, weekly links, 11 regions and campaign routes');

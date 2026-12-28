@@ -73,6 +73,15 @@
 /:week/indianapolis/* /cities.html  200
 /:week/louisville   /cities.html  200
 /:week/louisville/* /cities.html  200
+# Local NYC/NJ links use the same NY menu and order team.
+/new-jersey  /cities.html  200
+/new-jersey/*  /cities.html  200
+/long-island  /cities.html  200
+/long-island/*  /cities.html  200
+/:week/new-jersey  /cities.html  200
+/:week/new-jersey/*  /cities.html  200
+/:week/long-island  /cities.html  200
+/:week/long-island/*  /cities.html  200
 /c/*               /index.html  200
 /:week/welcome/*    /index.html  200
 /:week/welcome      /index.html  200

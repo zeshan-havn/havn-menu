@@ -7,17 +7,30 @@
   if (path && path !== '/index.html' && !week) return;
   var params = new URLSearchParams(root.location.search);
   if (['sd', 'dc', 'welcome', 'in', 'ws', 'db'].some(function (key) { return params.has(key); })) return;
-  var city = (params.get('city') || '').toLowerCase();
+  var city = (params.get('city') || '').trim().toLowerCase().replace(/\s*\/\s*/g, '/').replace(/\s+/g, '-');
   if (city === 'dcsd') return;
   var picker = document.getElementById('havn-city-picker');
-  var routes = { dmv: 'dc', socal: 'sd' };
+  var routes = {
+    dmv: 'dc', 'washington-dc': 'dc', annapolis: 'dc', baltimore: 'dc', maryland: 'dc', 'northern-virginia': 'dc',
+    socal: 'sd', 'los-angeles': 'sd', 'san-diego': 'sd', 'orange-county': 'sd',
+    'south-florida': 'miami', 'fort-lauderdale': 'miami', 'greater-phoenix': 'phoenix', chicagoland: 'chicago',
+    nyc: 'ny', 'new-york': 'ny', 'new-york-city': 'ny', 'nyc/nj': 'ny', nj: 'new-jersey',
+    'greater-boston': 'boston', 'greater-dallas': 'dallas', 'greater-cincinnati': 'cincinnati',
+    'greater-indianapolis': 'indianapolis', 'greater-louisville': 'louisville'
+  };
   var slug = Object.prototype.hasOwnProperty.call(routes, city) ? routes[city] : city;
   params.delete('city');
   var query = params.toString();
+  var suffix = (query ? '?' + query : '') + root.location.hash;
+  var prefix = week ? path : '';
+  if (slug === 'new-jersey' || slug === 'long-island') {
+    root.location.replace(prefix + '/' + slug + suffix);
+    return;
+  }
   picker.querySelectorAll('a').forEach(function (link) {
     var market = link.pathname.slice(1);
-    link.href = (week ? path : '') + link.pathname + (query ? '?' + query : '') + root.location.hash;
-    if (slug && (slug === market || slug === link.textContent.toLowerCase().replace(/\s+/g, '-'))) {
+    link.href = prefix + link.pathname + suffix;
+    if (slug === market) {
       root.location.replace(link.href);
       slug = '';
     }
