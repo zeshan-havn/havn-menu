@@ -28,7 +28,6 @@ if (/^\/nov29\/(dc|sd|miami|phoenix|chicago)\/?$/i.test(location.pathname)) {
   document.documentElement.classList.add("harvest-opening");
 }
 </script>
-<script src="/city-route.js" defer></script>
 <script defer src="https://havnclub.com/hybrid/tracking.js"></script>
 </head>
 <body class="menu-page m-menu-checking">
@@ -42,6 +41,28 @@ if (/^\/nov29\/(dc|sd|miami|phoenix|chicago)\/?$/i.test(location.pathname)) {
   <span class="topbar-name">Havn Club</span>
   <img class="topbar-logo" id="topbar-logo" src="/assets/brand/havn-club-logo-cream.png" alt="Havn Club" width="56" height="34" hidden>
 </header>
+
+<nav class="m-city-picker" id="havn-city-picker" aria-labelledby="m-city-picker-label" hidden>
+  <p>This week&rsquo;s menu</p>
+  <h1 id="m-city-picker-label">Choose your <em>city</em></h1>
+  <div class="m-city-links">
+    <a href="/dc">DMV</a>
+    <a href="/sd">SoCal</a>
+    <a href="/dc">Annapolis</a>
+    <a href="/dc">Baltimore</a>
+    <a href="/chicago">Chicago</a>
+    <a href="/miami">Fort Lauderdale</a>
+    <a href="/sd">Los Angeles</a>
+    <a href="/dc">Maryland</a>
+    <a href="/miami">Miami</a>
+    <a href="/dc">Northern Virginia</a>
+    <a href="/sd">Orange County</a>
+    <a href="/phoenix">Phoenix</a>
+    <a href="/sd">San Diego</a>
+    <a href="/dc">Washington DC</a>
+  </div>
+</nav>
+<script src="/city-route.js"></script>
 
 <!-- masthead -->
 <section class="m-head">
@@ -74,16 +95,6 @@ if (/^\/nov29\/(dc|sd|miami|phoenix|chicago)\/?$/i.test(location.pathname)) {
 <!-- the opening line of the menu body: cream field, forest label,
      the instruction set as type -->
 <section class="m-intro">
-  <nav class="m-city-picker" id="havn-city-picker" aria-labelledby="m-city-picker-label" hidden>
-    <p id="m-city-picker-label">Choose your city</p>
-    <div class="m-city-links">
-      <a href="/dc">DMV</a>
-      <a href="/sd">SoCal</a>
-      <a href="/miami">Miami</a>
-      <a href="/phoenix">Phoenix</a>
-      <a href="/chicago">Chicago</a>
-    </div>
-  </nav>
   <p class="m-intro-label"><i aria-hidden="true"></i><span id="menu-week-label">This week&rsquo;s menu</span> <span aria-hidden="true">&middot;</span> <time id="m-menu-date"></time></p>
   <h2 class="m-intro-title">Tap a meal<br>for <em>details</em></h2>
   <svg class="m-rule" viewBox="0 0 340 9" preserveAspectRatio="none" aria-hidden="true" focusable="false">

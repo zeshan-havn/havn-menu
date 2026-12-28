@@ -187,14 +187,30 @@ body.quiz-welcome .m-ribbon { margin-top: 20px; }
 .m-intro { padding: 42px 22px 6px; }
 body.active-menu .m-head { display: none; }
 body.active-menu .m-intro { padding-top: 88px; }
-.m-city-picker { margin-bottom: 22px; color: var(--forest); font-size: 13px; font-weight: 700; }
-.m-city-picker p { margin-bottom: 8px; }
-.m-city-links { display: flex; flex-wrap: wrap; gap: 6px; }
+body.choosing-city #havn-city-picker ~ * { display: none; }
+.m-city-picker { padding: 96px 20px 32px; color: var(--forest); }
+.m-city-picker p {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: #1B5E40;
+}
+.m-city-picker p::after { content: ""; flex: 1; height: 1px; background: var(--hairline-light); }
+.m-city-picker h1 {
+  margin: 10px 0 26px; font: 500 clamp(38px, 11vw, 52px)/1.08 var(--serif);
+  letter-spacing: -.025em;
+}
+.m-city-picker em { color: var(--brass-ink); }
+.m-city-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .m-city-links a {
-  display: inline-flex; flex: 1 1 auto; align-items: center; justify-content: center;
-  min-width: 44px; min-height: 44px; padding: 0 4px;
-  border: 1px solid var(--hairline-light); border-radius: 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  padding: 10px clamp(9px, 3vw, 16px); min-height: 54px;
+  font-size: clamp(13px, 3.6vw, 15px); font-weight: 600;
+  border: 1px solid var(--hairline-light); border-radius: 10px;
   background: var(--paper); color: var(--forest); text-decoration: none;
+}
+.m-city-links a::after {
+  content: ""; width: 6px; height: 6px; flex: none; transform: rotate(45deg);
+  border: solid var(--brass-ink); border-width: 1.5px 1.5px 0 0;
 }
 .m-city-links a:hover { border-color: var(--brass-ink); }
 .m-city-links a:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }

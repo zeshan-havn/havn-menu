@@ -9,6 +9,9 @@
 (function () {
   "use strict";
 
+  // Do not show DMV availability or start a DMV order before a city is chosen.
+  if (document.body.classList.contains("choosing-city")) return;
+
   var priceForSlot = window.HAVN_PRICING && window.HAVN_PRICING.priceForSlot;
   if (!priceForSlot) throw new Error("Havn acquisition pricing did not load");
   var MODE = window.HAVN_MENU_MODE || "active";
