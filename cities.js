@@ -34,7 +34,13 @@
   var CITIES = {
     miami: { label: "Miami" },
     phoenix: { label: "Phoenix" },
-    chicago: { label: "Chicago" }
+    chicago: { label: "Chicago" },
+    boston: { label: "Boston" },
+    ny: { label: "New York" },
+    dallas: { label: "Dallas" },
+    cincinnati: { label: "Cincinnati" },
+    indianapolis: { label: "Indianapolis" },
+    louisville: { label: "Louisville" }
   };
   /* Partner welcome amounts come from Havn OS; the menu supports 5/7 meal tiers. */
   var GREETING = "Hi Chef, Here's my order:";
@@ -51,7 +57,7 @@
 
   var path = root.location.pathname || "/";
   var match = path.match(
-    /^\/(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\d{1,2}\/)?(miami|phoenix|chicago)((?:\/[^/]*)*)$/i
+    /^\/(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\d{1,2}\/)?(miami|phoenix|chicago|boston|ny|dallas|cincinnati|indianapolis|louisville)((?:\/[^/]*)*)$/i
   );
   if (!match) return;
   var slug = match[1].toLowerCase();
@@ -77,8 +83,9 @@
   cfg.CITY = city.label;
   cfg.CITY_LABEL = city.label;
   cfg.CITY_SHORT = city.label;
-  cfg.EXCLUDED_MENU_ITEM_IDS = slug === "phoenix" ? [] : ["oats", "salad", "salad_2"];
-  if (slug === "miami" || slug === "phoenix" || slug === "chicago") cfg.EXCLUDED_MENU_ITEM_IDS.push("wellness_shots");
+  /* Miami and Chicago have no oats or salads; Phoenix and the Dec 28 cities carry the full menu. No OS city sells shots. */
+  cfg.EXCLUDED_MENU_ITEM_IDS = slug === "miami" || slug === "chicago" ? ["oats", "salad", "salad_2"] : [];
+  cfg.EXCLUDED_MENU_ITEM_IDS.push("wellness_shots");
   cfg.LANDING_VARIANT = "os-" + slug;
   cfg.QR = Object.assign({}, cfg.QR, { numberLabel: SMS_LABEL });
   /* Shared menu code rechecks the live OS endpoint on focus and every 30 seconds. */
