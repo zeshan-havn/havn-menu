@@ -34,8 +34,9 @@ for (const path of ['/', '/index.html', '/jan03', '/jan03/']) {
 for (const path of ['/dc', '/sd', '/jan03/chicago', '/miami', '/phoenix', '/welcome/quiz', '/jan03/sms', '/c/example', '/?sd', '/?city=dcsd']) {
   assert.equal(load(path).hidden, true, path);
 }
-assert.equal(links.find(a => a.pathname === '/dallas').area, 'Dallas &amp; Fresno');
-assert.equal(load('/jan03?city=fresno&utm_source=site').target, '/jan03/dallas?utm_source=site');
+assert.equal(links.find(a => a.pathname === '/dallas').area, 'Dallas &amp; Frisco');
+assert.equal(load('/jan03?city=frisco&utm_source=site').target, '/jan03/dallas?utm_source=site');
+assert.equal(load('/?city=fresno').target, undefined);
 assert.equal(load('/?city=greater-dallas').target, '/dallas');
 assert.match(links.find(a => a.pathname === '/dc').area, /Baltimore, Annapolis/);
 assert.match(links.find(a => a.pathname === '/miami').area, /Miami &amp; Fort Lauderdale/);
