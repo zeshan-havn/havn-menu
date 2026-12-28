@@ -56,15 +56,22 @@
   document.head.appendChild(style);
   heading.textContent = locality;
   const em = document.createElement("em");
-  em.textContent = "Sample menu";
+  em.textContent = "January 3 menu";
   heading.append(document.createElement("br"),em);
   await script("pricing");
   window.HAVN_MENU_MODE = "active";
   window.HAVN_MENU_VARIANT = "";
   window.HAVN_MENU_CITY = window.HAVN_CITY_SLUG = market;
   await script("held-jan03-menu");
-  document.querySelector(".m-intro-label").textContent = "Sample menu";
-  document.getElementById("m-pend-banner").textContent = "Preview only · Ordering is closed";
+  document.querySelector(".m-intro-label").textContent = "Sunday, January 3";
+  const banner = document.getElementById("m-pend-banner");
+  banner.textContent = "Online ordering unavailable · ";
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.textContent = "Retry";
+  retry.style.cssText = "color:inherit;font:inherit;text-decoration:underline;cursor:pointer;background:none;border:0;padding:4px";
+  retry.addEventListener("click", () => location.reload());
+  banner.appendChild(retry);
 })().catch(() => {
   document.body.classList.remove("m-menu-checking");
   document.getElementById("m-head-title").textContent = "Menu unavailable. Please refresh.";
