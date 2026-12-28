@@ -14,6 +14,9 @@
     dmv: 'dc', 'washington-dc': 'dc', annapolis: 'dc', baltimore: 'dc', maryland: 'dc', 'northern-virginia': 'dc',
     socal: 'sd', 'los-angeles': 'sd', 'san-diego': 'sd', 'orange-county': 'sd',
     'south-florida': 'miami', 'fort-lauderdale': 'miami', 'greater-phoenix': 'phoenix', chicagoland: 'chicago',
+    scottsdale: 'phoenix', tempe: 'phoenix', mesa: 'phoenix', chandler: 'phoenix',
+    evanston: 'chicago', 'oak-park': 'chicago', naperville: 'chicago',
+    'ft-lauderdale': 'miami', 'miami-beach': 'miami', indy: 'indianapolis',
     nyc: 'ny', 'new-york': 'ny', 'new-york-city': 'ny', 'nyc/nj': 'ny', nj: 'new-jersey',
     'greater-boston': 'boston', 'greater-dallas': 'dallas', frisco: 'dallas', 'greater-cincinnati': 'cincinnati',
     'greater-indianapolis': 'indianapolis', 'greater-louisville': 'louisville'

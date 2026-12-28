@@ -51,3 +51,16 @@ for (const slug of ['ny','boston','dallas','cincinnati','indianapolis','louisvil
 assert.equal(load('/?city=NYC%20%2F%20NJ').target, '/ny');
 assert.equal(load('/?city=NJ').target, '/new-jersey');
 console.log('PASS anonymous menu, weekly links, 11 regions and campaign routes');
+
+const redirects = read('_redirects');
+for (const [alias, target] of Object.entries({
+  frisco:'dallas', 'fort-lauderdale':'miami', socal:'sd', 'orange-county':'sd',
+  nyc:'ny', nj:'new-jersey', dmv:'dc', baltimore:'dc', annapolis:'dc',
+  scottsdale:'phoenix', evanston:'chicago', 'oak-park':'chicago', indy:'indianapolis'
+})) {
+  assert.equal(load('/?city=' + alias + '&utm_campaign=test#order').target, '/' + target + '?utm_campaign=test#order');
+  for (const week of ['', '/:week']) {
+    assert.ok(redirects.includes(week + '/' + alias + '  ' + week + '/' + target + '  302\n'));
+    assert.ok(redirects.includes(week + '/' + alias + '/*  ' + week + '/' + target + '/:splat  302\n'));
+  }
+}
