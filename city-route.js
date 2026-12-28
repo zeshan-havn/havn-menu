@@ -15,7 +15,7 @@
     socal: 'sd', 'los-angeles': 'sd', 'san-diego': 'sd', 'orange-county': 'sd',
     'south-florida': 'miami', 'fort-lauderdale': 'miami', 'greater-phoenix': 'phoenix', chicagoland: 'chicago',
     nyc: 'ny', 'new-york': 'ny', 'new-york-city': 'ny', 'nyc/nj': 'ny', nj: 'new-jersey',
-    'greater-boston': 'boston', 'greater-dallas': 'dallas', 'greater-cincinnati': 'cincinnati',
+    'greater-boston': 'boston', 'greater-dallas': 'dallas', fresno: 'dallas', 'greater-cincinnati': 'cincinnati',
     'greater-indianapolis': 'indianapolis', 'greater-louisville': 'louisville'
   };
   var slug = Object.prototype.hasOwnProperty.call(routes, city) ? routes[city] : city;

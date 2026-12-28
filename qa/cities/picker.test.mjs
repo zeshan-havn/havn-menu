@@ -7,13 +7,13 @@ const route = read('city-route.js');
 const html = read('index.html').split('id="havn-city-picker"')[1].split('</nav>')[0];
 const links = Array.from(html.matchAll(/<a href="(.*?)"><span><strong>(.*?)<\/strong><small>(.*?)<\/small><\/span><\/a>/g), ([, pathname, textContent, area]) => ({pathname, textContent, area}));
 const markets = {
-  dc: ['DMV'], sd: ['SoCal'], miami: ['South Florida'], phoenix: ['Greater Phoenix'], chicago: ['Chicagoland'],
+  dc: ['DMV'], sd: ['SoCal'], miami: ['South Florida'], phoenix: ['Phoenix'], chicago: ['Chicagoland'],
   'ny': ['NYC / NJ'],
-  'boston': ['Greater Boston'],
-  'dallas': ['Greater Dallas'],
-  'cincinnati': ['Greater Cincinnati'],
-  'indianapolis': ['Greater Indianapolis'],
-  'louisville': ['Greater Louisville'],
+  'boston': ['Boston'],
+  'dallas': ['Dallas'],
+  'cincinnati': ['Cincinnati'],
+  'indianapolis': ['Indianapolis'],
+  'louisville': ['Louisville'],
 };
 function load(path) {
   const picker = { hidden: true, querySelectorAll: () => links };
@@ -34,6 +34,9 @@ for (const path of ['/', '/index.html', '/jan03', '/jan03/']) {
 for (const path of ['/dc', '/sd', '/jan03/chicago', '/miami', '/phoenix', '/welcome/quiz', '/jan03/sms', '/c/example', '/?sd', '/?city=dcsd']) {
   assert.equal(load(path).hidden, true, path);
 }
+assert.equal(links.find(a => a.pathname === '/dallas').area, 'Dallas &amp; Fresno');
+assert.equal(load('/jan03?city=fresno&utm_source=site').target, '/jan03/dallas?utm_source=site');
+assert.equal(load('/?city=greater-dallas').target, '/dallas');
 assert.match(links.find(a => a.pathname === '/dc').area, /Baltimore, Annapolis/);
 assert.match(links.find(a => a.pathname === '/miami').area, /Miami &amp; Fort Lauderdale/);
 assert.equal(load('/?city=fort-lauderdale&utm_content=chef').target, '/miami?utm_content=chef');
