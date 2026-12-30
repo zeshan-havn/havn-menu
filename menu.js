@@ -173,7 +173,14 @@
       items: [
         {
           id: "wellness_shots", name: "Wellness Shots", tag: "Four 2-oz shots", addon: true,
-          desc: "Four 2oz wellness shots: Immunity, Endurance, Purify, Clarity."
+          desc: "Four 2oz wellness shots: Immunity, Endurance, Purify, Clarity.",
+          note: "Cold-pressed in our kitchen, fresh the week of delivery.",
+          flavors: [
+            ["Immunity", "Turmeric, ginger, lemon, black pepper"],
+            ["Endurance", "Beetroot, tart cherry, ginger, lemon"],
+            ["Purify", "Wheatgrass, cucumber, chlorophyll, mint"],
+            ["Clarity", "Blue spirulina, lemon, L-theanine, honey"]
+          ]
         }
       ]
     }
@@ -693,7 +700,7 @@
           card.innerHTML =
             '<span class="m-card-tag">' + item.tag + " &middot; $" + priceForSlot(item.id) + "</span>" +
             '<h3 class="m-card-name">' + item.name + "</h3>" +
-            '<p class="m-card-macros">' + item.note + "</p>" +
+            '<p class="m-card-macros">' + (item.note || item.desc || "") + "</p>" +
             stepperHTML(item.id);
         } else if (item.side) {
           /* breakfast rides imageless text cards */
