@@ -21,6 +21,11 @@
 (function () {
   "use strict";
 
+  // Private prices do not use acquisition cookies, campaign attribution, QR
+  // fallback or external pixels. Also fail closed if their early script failed.
+  if (window.HAVN_ORDER_QUOTE || (document.body && document.body.classList.contains("m-os-city") &&
+      ((window.history.state || {}).havnPrivateMenu || /\/welcome\/follower(?:\/|$)/i.test(location.pathname) ||
+       new URLSearchParams(location.hash.slice(1)).has("pass") || new URLSearchParams(location.search).has("pass")))) return;
   var CFG = window.HAVN_CONFIG || {};
   var STORE_KEY = "havn_attr_v1";
   var REGISTRATION_TIMEOUT_MS = 2500;
