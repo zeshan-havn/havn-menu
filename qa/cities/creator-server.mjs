@@ -46,6 +46,15 @@ export const entries = labels.map((name,index) => {
 // Only the loopback fixture models a completed migration of these aliases.
 export const labMigrations = { dmv: '/dc', socal: '/sd', 'new-york': '/ny' }
 const files = compose(entries, labMigrations)
+if (process.env.REGIONAL_MENU === '1') {
+  for (const [from, slug, name] of [['dmv','washington-dc','Washington DC'],['socal','san-diego','San Diego']]) {
+    const entry = entries.find(row=>row.slug===from)
+    entry.slug = entry.city.slug = slug
+    entry.city.name = name
+    entry.city.menuUrl = 'https://menu.havnclub.com/' + slug
+    entry.status.menuId = 'menu_' + slug
+  }
+}
 const testPass = (flag) => flag.repeat(24)+'.'+flag.repeat(43)
 const token = () => Array.from({length:6},()=> 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[randomInt(31)]).join('')
 const route = files.get('_redirects').split('\n').filter(row=>row.startsWith('/')).map(row=>row.split(/\s+/))

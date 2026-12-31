@@ -129,7 +129,8 @@ try {
     phase='signed-'+slug
     assert.ok(osPublic.city.response.safeParse(city).success)
     assert.ok(osPublic.menuStatus.response.safeParse(status).success)
-    await visit('/qa/creator/'+slug)
+    const path = slug === 'washington-dc' ? 'creator-dc' : slug === 'san-diego' ? 'creator-sd' : slug
+    await visit('/qa/creator/'+path)
     assert.equal(await page.locator('.topbar-city').innerText(),city.name)
     assert.equal(await page.locator('#m-menu .m-card').count(),status.items.length)
     await add(4)
