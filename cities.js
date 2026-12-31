@@ -71,6 +71,10 @@
     /\/welcome\/follower(?:\/|$)/i.test(path);
   // Public locality aliases use the published New York menu. A private
   // pass is always bound to its original OS market and must match by slug.
+  if (slug === "creator-dc" || slug === "creator-sd") {
+    if (!mustQuote) return root.location.replace(slug === "creator-dc" ? "/dc" : "/sd");
+    slug = slug === "creator-dc" ? "washington-dc" : "san-diego";
+  }
   var locality = !mustQuote && (slug === "new-jersey" ? "New Jersey" : slug === "long-island" ? "Long Island" : "");
   if (locality) slug = "ny";
   var legacy = Object.prototype.hasOwnProperty.call(CITIES, slug);

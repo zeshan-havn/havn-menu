@@ -31,6 +31,11 @@
 # These rules MUST stay above the /:week/* asset strip below. Netlify does not
 # re-evaluate a rewrite, so if /:week/* matched first it would read "welcome",
 # "sd", "sms" or "via" as a week slug, rewrite /welcome/via/... to /via/... and 404.
+# Private OS links use separate paths so legacy /dc and /sd keep ordinary ordering.
+/creator-dc  /cities.html  200
+/creator-sd  /cities.html  200
+/creator-dc/welcome/follower  /cities.html  200
+/creator-sd/welcome/follower  /cities.html  200
 # City aliases. Keep weekly and welcome suffixes and incoming query tags.
 /dmv  /dc  302
 /dmv/*  /dc/:splat  302
