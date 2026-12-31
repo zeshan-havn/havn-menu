@@ -1,4 +1,4 @@
-/* Miami, Phoenix and Chicago menu pages (menu.havnclub.com/miami, /phoenix, /chicago and their
+/* Havn OS menu pages, including Miami, Phoenix and Chicago (menu.havnclub.com/miami, /phoenix, /chicago and their
    /welcome/quiz and /welcome/sms pages). These cities run on Havn OS.
 
    Loaded ONLY by cities.html, which qa/cities/build-cities-page.mjs generates
@@ -28,7 +28,8 @@
 (function (root) {
   "use strict";
 
-  var OS_BASE = "https://havn-os-next-production.up.railway.app";
+  var OS_BASE = ["127.0.0.1", "localhost", "[::1]"].indexOf(root.location.hostname) !== -1
+    ? root.location.origin : "https://havnclub.com";
   var SMS_NUMBER = "+18335651133";
   var SMS_LABEL = "(833) 565-1133";
   var CITIES = {
@@ -57,13 +58,30 @@
 
   var path = root.location.pathname || "/";
   var match = path.match(
-    /^\/(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\d{1,2}\/)?(miami|phoenix|chicago|boston|ny|new-jersey|long-island|dallas|cincinnati|indianapolis|louisville)((?:\/[^/]*)*)$/i
+    /^\/(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\d{1,2}\/)?([a-z0-9][a-z0-9-]{0,39})((?:\/[^/]*)*)$/i
   );
   if (!match) return;
   var slug = match[1].toLowerCase();
-  var locality = { "new-jersey": "New Jersey", "long-island": "Long Island" }[slug];
+  if (slug === "dc" || slug === "sd") return;
+  var quote = root.HAVN_ORDER_QUOTE;
+  // A missing private bundle must never silently open the ordinary composer.
+  var mustQuote = !!quote || !!(root.history.state || {}).havnPrivateMenu ||
+    new URLSearchParams(root.location.hash.slice(1)).has("pass") ||
+    new URLSearchParams(root.location.search).has("pass") ||
+    /\/welcome\/follower(?:\/|$)/i.test(path);
+  // Public locality aliases use the published New York menu. A private
+  // pass is always bound to its original OS market and must match by slug.
+  var locality = !mustQuote && (slug === "new-jersey" ? "New Jersey" : slug === "long-island" ? "Long Island" : "");
   if (locality) slug = "ny";
-  var city = locality ? { label: locality } : CITIES[slug];
+  var legacy = Object.prototype.hasOwnProperty.call(CITIES, slug);
+  var city = locality ? { label: locality } : legacy ? CITIES[slug] : { label: "" };
+  var configured = mustQuote || !legacy;
+  // Existing meal routes continue to use the current public OS service.
+  // The separate private quote proxy is only for protected menus.
+  if (!configured && OS_BASE === "https://havnclub.com") {
+    OS_BASE = "https://havn-os-next-production.up.railway.app";
+  }
+  var verified = false;
   var rest = match[2].split("/").filter(Boolean).map(function (p) { return p.toLowerCase(); });
   /* /:slug/welcome/quiz (quiz signups), /:slug/welcome/sms[/…] and /:slug/welcome
      are the first-order pages; everything else is the regular menu. */
@@ -76,7 +94,7 @@
   /* ── 1. config, before menu.js reads it ─────────────────────────────── */
   root.HAVN_CITY_SLUG = slug;
 
-  setCookie("havn_os_city", slug, 60 * 60 * 24 * 365);
+  if (!configured) setCookie("havn_os_city", slug, 60 * 60 * 24 * 365);
   root.HAVN_MENU_CITY = slug;
   var cfg = root.HAVN_CONFIG || (root.HAVN_CONFIG = {});
   cfg.SMS_NUMBER = SMS_NUMBER;
@@ -94,18 +112,39 @@
   cfg.MENU_STATUS_URL = OS_BASE + "/api/public/cities/" + slug + "/menu-status";
   cfg.MENU_STATUS_ADAPTER = function (data) {
     var identity = String(data.menuId || "") + "|" + String(data.deliveryDate || "");
+    if (configured) {
+      if (!validStatus(data)) {
+        cfg.MENU_STATUS_UNAVAILABLE();
+        return { ordering: "closed" };
+      }
+      identity += "|" + JSON.stringify([data.catalogWeek, data.items, data.prices]);
+    }
     var identityChanged = identity !== appliedStatusIdentity;
     appliedStatusIdentity = identity;
     osStatus = data;
     var local = root.HAVN_MENU_CATALOG;
     function normalized(name) { return String(name).toLowerCase().replace(/[^a-z0-9]/g, ""); }
     var eligible = Array.isArray(data.items) ? data.items.filter(function (item) {
-      return cfg.EXCLUDED_MENU_ITEM_IDS.indexOf(item.slot) === -1;
+      return configured ? item.available : cfg.EXCLUDED_MENU_ITEM_IDS.indexOf(item.slot) === -1;
     }) : null;
-    var mismatch = data.open === true && (!data.menuId || !data.catalogWeek || data.catalogWeek !== data.deliveryDate ||
-      !local || !eligible || eligible.length !== data.items.length || eligible.length !== local.items.length || local.items.some(function (item) {
+    var mismatch = data.open === true && (!data.menuId || !data.catalogWeek ||
+      (!configured && data.catalogWeek !== data.deliveryDate) ||
+      !local || !eligible || (!configured && eligible.length !== data.items.length) ||
+      eligible.length !== local.items.length || local.items.some(function (item) {
       return !eligible.some(function (remote) { return remote.slot === item.slot && normalized(remote.name) === normalized(item.name); });
     }));
+    if (configured) {
+      // A changed price, slot or recipe needs a newly matched catalog before
+      // accepting any more quotes. Never identify a meal by its photo or index.
+      mismatch = mismatch || !local || local.week !== data.catalogWeek ||
+        !eligible.length || eligible.some(function (item) {
+          return !cfg.OS_ITEMS.some(function (first) {
+            return first.slot === item.slot && first.name === item.name &&
+              first.category === item.category && first.unitCents === item.unitCents;
+          });
+        }) || cfg.MINIMUM_MEALS !== data.prices.minimumMealEquiv;
+      verified = !mismatch && data.open && !!data.deliveryDate;
+    }
     return { ordering: data.open === true ? "open" : data.menuId ? "closed" : "pending",
       identityChanged: identityChanged, catalogMismatch: mismatch, catalogWeek: data.catalogWeek, deliveryDate: data.deliveryDate, menuId: data.menuId };
   };
@@ -203,7 +242,7 @@
   }
 
   function beacon(name) {
-    if (test) return;
+    if (test || mustQuote) return;
     try {
       root.fetch(OS_BASE + "/api/public/events", {
         method: "POST",
@@ -218,7 +257,7 @@
 
   /* ── 3. Havn OS: the city and its menu status ───────────────────────── */
   function getJSON(url) {
-    return root.fetch(url, { cache: "no-cache", credentials: "omit" }).then(function (r) {
+    return root.fetch(url, { cache: "no-store", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer" }).then(function (r) {
       if (!r.ok) throw new Error(url + " " + r.status);
       return r.json();
     });
@@ -243,12 +282,120 @@
 
   var osCity = null, osStatus = null, started = false, appliedStatusIdentity = null;
 
+  var loading = 0, nextAttempt;
+  function validStatus(data) {
+    return !!data && typeof data.open === "boolean" && data.open === (data.closedReason === null) &&
+      (!data.open || !!(data.menuId && data.catalogWeek && data.deliveryDate)) &&
+      data.prices && Number.isFinite(data.prices.minimumMealEquiv) && data.prices.minimumMealEquiv >= 0 &&
+      Array.isArray(data.items) && data.items.every(function (item) {
+        return item && item.id && item.slot && item.name && typeof item.available === "boolean" &&
+          ["meal", "side", "add_on"].indexOf(item.category) !== -1 &&
+          Number.isSafeInteger(item.unitCents) && item.unitCents >= 0;
+      });
+  }
+  function message(text, retry) {
+    var panel = document.getElementById("m-city-error");
+    if (!panel) {
+      panel = document.createElement("section");
+      panel.id = "m-city-error";
+      panel.className = "m-head";
+      panel.setAttribute("role", "alert");
+      document.getElementById("topbar").after(panel);
+    }
+    panel.textContent = text;
+    if (!retry) return;
+    clearTimeout(nextAttempt);
+    nextAttempt = setTimeout(function () { if (!document.hidden && !started) load(); }, 30000);
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "m-send";
+    button.textContent = "Try again";
+    button.onclick = function () { button.disabled = true; load(); };
+    panel.appendChild(button);
+  }
+  function containerLabel(value) { return value === "glass" ? "Glass" : "BPA-free"; }
+  function choices(id, rows, option) {
+    var parent = document.getElementById("m-pick-" + id);
+    if (mustQuote) {
+      parent.setAttribute("role", "group");
+      parent.setAttribute("aria-label", id === "window" ? "Delivery window" : "Container");
+    }
+    parent.replaceChildren();
+    rows.forEach(function (row, idx) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "m-chip" + (idx ? "" : " on");
+      if (mustQuote) chip.setAttribute("aria-pressed", String(idx === 0));
+      option(chip, row);
+      parent.appendChild(chip);
+    });
+  }
+  function configure() {
+    var c = osCity;
+    if (mustQuote && (!quote || !quote.valid)) {
+      message("This private menu link is no longer available. Open the original link from Havn or request a new one.");
+      return false;
+    }
+    if (!c || c.slug !== slug || !c.name || !/^\+1\d{10}$/.test(c.smsNumber) ||
+        !Array.isArray(c.windows) || !c.windows.length ||
+        !c.windows.every(function (w) { return w && w.id && w.label; }) ||
+        !Array.isArray(c.containers) || !c.containers.length ||
+        !c.containers.every(function (v) { return v === "glass" || v === "plastic"; }) ||
+        !validStatus(osStatus)) {
+      message("We couldn’t load this menu. Check your connection and try again.", true);
+      return false;
+    }
+    if (c.open !== true || !osStatus.open || !osStatus.items.some(function (i) { return i.available; })) {
+      message(osStatus.closedReason === "full" ? "This week is full. Check back for the next menu." :
+        "Ordering is currently closed. Check back for the next menu.", true);
+      return false;
+    }
+    var warning = document.getElementById("m-city-error");
+    if (warning) warning.remove();
+    cfg.CITY = cfg.CITY_LABEL = cfg.CITY_SHORT = city.label = c.name;
+    cfg.SMS_NUMBER = c.smsNumber;
+    cfg.QR.numberLabel = c.smsNumber;
+    cfg.OS_ITEMS = osStatus.items.filter(function (row) { return row.available; });
+    cfg.MINIMUM_MEALS = osStatus.prices.minimumMealEquiv;
+    cfg.EXCLUDED_MENU_ITEM_IDS = [];
+    cfg.FIRST_WINDOW = c.windows[0].label;
+    cfg.FIRST_CONTAINER = containerLabel(c.containers[0]);
+    choices("window", c.windows, function (el, w) {
+      el.dataset.windowId = w.id;
+      el.dataset.window = el.textContent = w.label;
+    });
+    choices("container", c.containers, function (el, value) {
+      el.dataset.container = containerLabel(value);
+      el.textContent = value === "glass" ? "Reusable Glass" : "BPA free plastic";
+    });
+    cfg.MENU_STATUS_UNAVAILABLE = function () {
+      verified = false;
+      appliedStatusIdentity = null;
+      osStatus = null;
+    };
+    if (!mustQuote) {
+      setCookie("havn_os_city", slug, 60 * 60 * 24 * 365);
+      return true;
+    }
+    document.body.classList.add("m-order-quote");
+    document.getElementById("m-custom-input").setAttribute("aria-label", "Customizations for this dish");
+    var pills = document.getElementById("m-mod-pills");
+    pills.setAttribute("role", "group");
+    pills.setAttribute("aria-label", "Dietary changes");
+    cfg.PROTECTED_UPDATE = quote.controller(slug, function () { return verified ? osStatus : null; },
+      function (delivery, container) {
+        var w = c.windows.find(function (row) { return row.label === delivery; });
+        var type = c.containers.find(function (v) { return containerLabel(v) === container; });
+        return w && type ? { number: c.smsNumber, windowId: w.id, container: type } : null;
+      });
+    return true;
+  }
   function start() {
-    if (started) return;
+    if (started || (configured && !configure())) return;
     started = true;
     var tiers = tiersOf(osCity);
     var mode = "active";
-    if (welcome) {
+    if (welcome && !mustQuote) {
       if (supportedLadder(tiers)) {
         mode = "welcome";
         cfg.WELCOME_OFFER_TIERS = tiers;
@@ -263,14 +410,38 @@
     s.src = "/menu.js";
     s.async = false;
     s.onload = function () { afterMenu(mode, tiers); };
+    if (configured) s.onerror = function () {
+      message("We couldn’t load the menu. Reopen the original menu link to try again.");
+    };
     document.body.appendChild(s);
   }
 
-  Promise.all([
-    settle(getJSON(OS_BASE + "/api/public/cities/" + slug)),
-    settle(getJSON(OS_BASE + "/api/public/cities/" + slug + "/menu-status"))
-  ]).then(function (r) { osCity = r[0]; if (!started) osStatus = r[1]; start(); });
-  setTimeout(start, OS_WAIT_MS);
+  function load() {
+    clearTimeout(nextAttempt);
+    var attempt = ++loading;
+    if (mustQuote && (!quote || !quote.valid)) return start();
+    var timeout = setTimeout(function () {
+      if (attempt === loading && !started) start();
+    }, OS_WAIT_MS);
+    Promise.all([
+      settle(getJSON(OS_BASE + "/api/public/cities/" + slug)),
+      settle(getJSON(OS_BASE + "/api/public/cities/" + slug + "/menu-status"))
+    ]).then(function (r) {
+      clearTimeout(timeout);
+      if (attempt !== loading) return;
+      osCity = r[0];
+      if (!started) osStatus = r[1];
+      start();
+    });
+  }
+  if (configured) {
+    var retryClosed = function () {
+      if (!started && !document.hidden && document.getElementById("m-city-error")) load();
+    };
+    root.addEventListener("focus", retryClosed);
+    document.addEventListener("visibilitychange", retryClosed);
+  }
+  load();
 
   /* ── 4. after menu.js: cutoff, offer, order text, beacons ───────────── */
   function afterMenu(mode, tiers) {
@@ -286,7 +457,21 @@
     var cutoff = document.getElementById("m-howto-cutoff");
     if (cutoff) cutoff.textContent = cutoffLabel ? "Order by " + cutoffText(cutoffLabel) + "." : "";
     if (mode === "welcome" && tiers) ribbon(tiers);
+    if (configured) {
+      var intro = document.querySelector("#m-howto li span");
+      if (intro) intro.textContent = "Tap Add on anything that looks good. The minimum is " + cfg.MINIMUM_MEALS + " meals.";
+    }
     var send = document.getElementById("m-send");
+    if (mustQuote) {
+      if (quote.follower) {
+        var hero = document.querySelector(".m-ribbon");
+        hero.setAttribute("aria-label", "$25 off your first order of 7 meals or more if eligible");
+        hero.innerHTML = '<div class="m-ribbon-amts"><span class="m-ribbon-amt">$25 off <i>7+ meals</i></span></div>' +
+          '<p class="m-ribbon-note">First order only. Eligibility confirmed by text.</p>';
+        document.body.classList.remove("active-menu");
+      }
+      return;
+    }
     if (send) bind(send, mode === "welcome" ? WELCOME_GREETING : GREETING);
     beacon("menu_view");
     document.addEventListener("click", function (e) {
@@ -330,6 +515,7 @@
   }
 
   function windowId() {
+    if (configured) return selected("data-window-id");
     var name = selected("data-window").split("(")[0].trim().toLowerCase();
     if (WINDOW_IDS[name]) return WINDOW_IDS[name];
     var w = osCity && Array.isArray(osCity.windows) ? osCity.windows : [];
@@ -419,6 +605,8 @@
         menuId: osStatus && osStatus.menuId || undefined,
         lines: cartLines().map(function (line) {
           var item = osStatus && osStatus.items && osStatus.items.find(function (i) { return i.slot === line.slot; });
+          var selected = cfg.DRAFT_LINES && cfg.DRAFT_LINES.find(function (row) { return row.slot === line.slot; });
+          if (selected && selected.note && item) return { itemId: item.id, qty: line.qty, note: selected.note };
           return item ? { itemId: item.id, qty: line.qty } : line;
         }),
         windowId: windowId(),

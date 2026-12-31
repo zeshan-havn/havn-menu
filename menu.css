@@ -1363,3 +1363,27 @@ body.m-holiday .m-detail-foot,
 body.m-holiday .m-detail-stepper,
 body.m-holiday .m-detail-mods,
 body.m-holiday #m-bar { display: none !important; }
+
+/* One active action in a quoted cart. Hidden estimates never override prices. */
+.m-order-quote .m-send[hidden],
+.m-order-quote .m-receipt li[hidden],
+.m-order-quote .m-gate[hidden] { display: none; }
+.m-order-quote button.m-send { width: 100%; border: 0; cursor: pointer; font-family: inherit; }
+.m-order-quote .m-send:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+.m-order-quote .m-chip[data-window] { white-space: normal; }
+.m-order-quote .m-pick-window-row { flex-wrap: wrap; }
+.m-order-quote .m-pick-window-row .m-chip { min-height: 44px; }
+/* Hide the template welcome pricing until the correct city mode has loaded. */
+.m-os-city.m-menu-checking .m-head:not(#m-city-error) { display: none; }
+.m-os-city #m-city-error { color: var(--cream); padding-inline: 28px; }
+.m-os-city #m-city-error button { width: 100%; margin-top: 20px; border: 0; cursor: pointer; }
+.m-order-quote .m-ribbon-note { white-space: normal; line-height: 1.5; }
+.m-order-quote .m-bar-total { white-space: normal; overflow-wrap: anywhere; }
+.m-order-quote .m-send { text-align: center; line-height: 1.25; }
+.m-order-quote .m-sheet { max-height: 94dvh; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+.m-order-quote .m-receipt { margin-top: 13px; }
+.m-order-quote .m-receipt li { padding-block: 6px; }
+.m-order-quote .m-pick { margin-top: 13px; }
+.m-order-quote .m-r-total span:last-child { text-align: right; }
+.m-order-quote .m-gate { padding: 8px 11px; margin-top: 8px; }
+.m-order-quote .m-sheet-skip { margin-top: 8px; }

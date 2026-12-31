@@ -14,9 +14,19 @@
 
   var priceForSlot = window.HAVN_PRICING && window.HAVN_PRICING.priceForSlot;
   if (!priceForSlot) throw new Error("Havn acquisition pricing did not load");
+  var cfg = window.HAVN_CONFIG || {};
+  var minimum = cfg.OS_ITEMS ? cfg.MINIMUM_MEALS : 4;
+  if (cfg.OS_ITEMS) {
+    priceForSlot = function (slot) {
+      var exact = cfg.OS_ITEMS.find(function (item) { return item.slot === slot; });
+      var item = exact || cfg.OS_ITEMS.find(function (row) {
+        return row.category === (slot === "chia" ? "side" : "meal");
+      });
+      return item ? item.unitCents / 100 : 0;
+    };
+  }
   var MODE = window.HAVN_MENU_MODE || "active";
   var DINNER = window.HAVN_DINNER || null;
-  var FOCUS_SHEET = DINNER || window.HAVN_FOUR_WEEK;
   var ARCHIVED_DELIVERY_DATE = /^\/sep13(?:\/|$)/i.test(window.location.pathname || "")
     ? new Date("2026-09-13T12:00:00")
     : null;
@@ -351,9 +361,19 @@
   var excludedItems = (window.HAVN_CONFIG || {}).EXCLUDED_MENU_ITEM_IDS || [];
   function visibleSections(sections) {
     return sections.map(function (section) {
-      return Object.assign({}, section, { items: section.items.filter(function (item) {
-        return excludedItems.indexOf(item.id) === -1;
-      }) });
+      var visible = section.items.filter(function (item) {
+        return excludedItems.indexOf(item.id) === -1 && (!cfg.OS_ITEMS || cfg.OS_ITEMS.some(function (row) {
+          return row.slot === item.id && row.name === item.name;
+        }));
+      });
+      var label = section.label;
+      if (cfg.OS_ITEMS && visible.length && /\$[0-9]/.test(label)) {
+        var prices = visible.map(function (item) { return priceForSlot(item.id); });
+        label = label.replace(/\$[\d.]+/, function () {
+          return prices.every(function (p) { return p === prices[0]; }) ? "$" + prices[0] : "See details";
+        });
+      }
+      return Object.assign({}, section, { items: visible, label: label });
     }).filter(function (section) { return section.items.length > 0; });
   }
   SECTIONS = visibleSections(SECTIONS);
@@ -366,8 +386,8 @@
   /* Spread DMV/SoCal defaults evenly across Sunday; OS cities keep their
      existing default. Choose once per page so both order sheets agree. */
   var splitSundayDefault = window.HAVN_MENU_CITY === "DC" || window.HAVN_MENU_CITY === "SD";
-  var delWindow = splitSundayDefault && Math.random() >= 0.5 ? "Sunday evening" : "Sunday morning";
-  var container = "Glass";
+  var delWindow = cfg.FIRST_WINDOW || (splitSundayDefault && Math.random() >= 0.5 ? "Sunday evening" : "Sunday morning");
+  var container = cfg.FIRST_CONTAINER || "Glass";
 
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -434,7 +454,7 @@
 
   function partnerWelcomeTiers() {
     var t = window.HAVN_CONFIG && window.HAVN_CONFIG.WELCOME_OFFER_TIERS;
-    return !!window.HAVN_CITY_SLUG &&
+    return (!!cfg.OS_ITEMS || !!window.HAVN_CITY_SLUG) &&
       Array.isArray(t) && t.length === 2 ? t : null;
   }
 
@@ -994,6 +1014,7 @@
         b.type = "button";
         var blocked = modBlock(it, m);
         b.className = "m-mod-pill" + (active.indexOf(m) !== -1 ? " on" : "") + (blocked ? " m-mod-off" : "");
+        if (cfg.PROTECTED_UPDATE) b.setAttribute("aria-pressed", String(active.indexOf(m) !== -1));
         b.textContent = m;
         if (blocked) b.setAttribute("aria-disabled", "true");
         b.addEventListener("click", function () {
@@ -1002,6 +1023,7 @@
           var i = list.indexOf(m);
           if (i === -1) list.push(m); else list.splice(i, 1);
           b.classList.toggle("on", i === -1);
+          if (cfg.PROTECTED_UPDATE) b.setAttribute("aria-pressed", String(i === -1));
           refresh();
         });
         dPills.appendChild(b);
@@ -1157,7 +1179,7 @@
       if (c.sides) bits.push(c.sides + (c.sides === 1 ? " side" : " sides"));
       if (c.addons) bits.push(c.addons + (c.addons === 1 ? " collection" : " collections"));
       barCount.textContent = bits.join(" · ");
-      var ready = DINNER ? DINNER.ready(c) : c.equivalents >= 4 - 1e-9;
+      var ready = DINNER ? DINNER.ready(c) : c.equivalents >= minimum - 1e-9;
       var hint = "";
       if (DINNER) {
         hint = promoHint(c) + (DINNER.eligible(c) ? " · $25 credit next order" : "");
@@ -1166,7 +1188,7 @@
       } else if (tastingGifts && c.meals < 5) {
         hint = " · add " + (5 - c.meals) + " for $15 off";
       } else if (!ready) {
-        var needMeals = Math.ceil(4 - c.equivalents - 1e-9);
+        var needMeals = Math.ceil(minimum - c.equivalents - 1e-9);
         hint = " · add " + needMeals + " more";
       } else if (c.gifts) {
         hint = " · chia & shots free";
@@ -1326,15 +1348,20 @@
   }
 
   /* dietary pills + free text per picked dish, menu.havnclub.com style */
-  function noteLines() {
+  function noteLines(cart) {
     var out = [];
     SECTIONS.forEach(function (s) {
       s.items.forEach(function (it) {
-        if (!(qty[it.id] > 0) || noCustom(it)) return;
-        var parts = (mods[it.id] || []).filter(function (m) { return !modBlock(it, m); });
-        var free = (notes[it.id] || "").trim();
-        if (free) parts.push(free);
-        if (parts.length) out.push(it.name + ": " + parts.join(", ").toLowerCase());
+        if (!(qty[it.id] > 0)) return;
+        var parts = [];
+        if (!noCustom(it)) {
+          parts = (mods[it.id] || []).filter(function (m) { return !modBlock(it, m); });
+          var free = (notes[it.id] || "").trim();
+          if (free) parts.push(free);
+        }
+        var note = parts.join(", ").toLowerCase();
+        if (note) out.push(it.name + ": " + note);
+        if (cart) cart.push({ slot: it.id, name: it.name, qty: qty[it.id], note: note });
       });
     });
     return out;
@@ -1343,7 +1370,8 @@
   function renderSheet(c) {
     c = c || counts();
     var lines = orderLines();
-    var extra = noteLines();
+    var cart = [];
+    var extra = noteLines(cart);
 
     /* Compose the body FIRST. This used to happen at the end of the
        function, after the bubble had already been drawn, so the preview
@@ -1382,7 +1410,7 @@
       );
     }
     if (window.HAVN_MAIN_TASTING && window.HAVN_MAIN_TASTING.body) outgoingOrder = window.HAVN_MAIN_TASTING.body(outgoingOrder);
-    sendBtn.href = "sms:" + smsNumber + "?&body=" + encodeURIComponent(outgoingOrder);
+    if (!cfg.PROTECTED_UPDATE) sendBtn.href = "sms:" + smsNumber + "?&body=" + encodeURIComponent(outgoingOrder);
 
     /* The preview is a SUMMARY of what they picked — the meals and the
        container type — not a mirror of the outgoing text (Zeshan's call).
@@ -1419,7 +1447,7 @@
     var delivAmt = document.getElementById("m-r-deliv");
     if (delivAmt) delivAmt.textContent = c.delivery ? money(c.delivery) : "Free";
 
-    var short = 4 - c.equivalents;
+    var short = minimum - c.equivalents;
     gate.classList.remove("m-gate-info");
     if (DINNER) {
       gate.hidden = !lines.length;
@@ -1437,7 +1465,7 @@
     } else if (c.meals + c.sides + c.addons > 0 && short > 1e-9) {
       var needMeals = Math.ceil(short - 1e-9);
       gate.hidden = false;
-      gate.innerHTML = "Almost there! The minimum is four meals. Add <b>" +
+      gate.innerHTML = "Almost there! The minimum is " + (minimum === 4 ? "four" : minimum) + " meals. Add <b>" +
         needMeals + " more " + (needMeals === 1 ? "meal" : "meals") + "</b> (or 3 sides = 1 meal).";
       if (TASTING) {
         gate.innerHTML = "The weekly minimum is 4 meals. Add <b>" + needMeals + " more</b>, " +
@@ -1460,7 +1488,12 @@
       sendBtn.removeAttribute("href");
       sendBtn.textContent = closedMenuMode ? "Ordering is currently closed" : "Ordering opens when the new menu drops";
     }
-
+    if (cfg.PROTECTED_UPDATE) {
+      cfg.PROTECTED_UPDATE({ lines: cart, text: orderBody, window: delWindow,
+        container: container, available: canOrder() });
+    } else if (cfg.OS_ITEMS) {
+      cfg.DRAFT_LINES = cart;
+    }
   }
 
   /* g: the review sheet is the one checkout. Its note says one thing: what
@@ -1519,27 +1552,49 @@
     if (c.tasting) sendBtn.href = "sms:" + smsNumber + "?&body=" + encodeURIComponent(tastingBody());
   }
 
-  var dinnerSheetReturnFocus = null, sheetTimer = null;
-  function openSheet() {
-    if (FOCUS_SHEET && sheet.hidden) dinnerSheetReturnFocus = document.activeElement;
+  // Reuse the menu's existing sheet and focus trap for every order path.
+  var sheetReturnFocus = null;
+  var sheetTimer = null;
+  var sheetClose = document.getElementById("m-sheet-close");
+  var pendingNotice = document.getElementById("m-pend");
+  function openSheet(event) {
+    clearTimeout(sheetTimer);
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-modal", "true");
+    sheetReturnFocus = event && event.currentTarget === reviewBtn ? reviewBtn : document.activeElement;
     sheet.hidden = false;
     backdrop.hidden = false;
-    clearTimeout(sheetTimer);
-    sheetTimer = setTimeout(function () { sheet.classList.add("open"); backdrop.classList.add("open"); if (FOCUS_SHEET) document.getElementById("m-sheet-close").focus(); }, 20);
+    sheet.scrollTop = 0;
     document.body.style.overflow = "hidden";
+    sheetClose.focus({ preventScroll: true });
+    sheetTimer = setTimeout(function () {
+      sheet.classList.add("open");
+      backdrop.classList.add("open");
+    }, 20);
   }
   function closeSheet() {
+    clearTimeout(sheetTimer);
     sheet.classList.remove("open");
     backdrop.classList.remove("open");
     document.body.style.overflow = "";
-    clearTimeout(sheetTimer);
-    sheetTimer = setTimeout(function () { sheet.hidden = true; backdrop.hidden = true; if (FOCUS_SHEET && dinnerSheetReturnFocus) dinnerSheetReturnFocus.focus(); }, 380);
+    sheetTimer = setTimeout(function () {
+      sheet.hidden = true;
+      backdrop.hidden = true;
+      var target = sheetReturnFocus;
+      sheetReturnFocus = null;
+      if ((taste && !taste.hidden) || !detail.hidden || (pendingNotice && !pendingNotice.hidden)) return;
+      if (!target || !target.isConnected || target === document.body || !target.getClientRects().length) {
+        target = liveRow.hidden ? buildBtn : reviewBtn;
+      }
+      target.focus({ preventScroll: true });
+    }, reducedMotion ? 0 : 380);
   }
 
   reviewBtn.addEventListener("click", openSheet);
-  document.getElementById("m-sheet-close").addEventListener("click", closeSheet);
+  sheetClose.addEventListener("click", closeSheet);
   backdrop.addEventListener("click", closeSheet);
   document.addEventListener("keydown", function (e) {
+    if (pendingNotice && !pendingNotice.hidden) return;
     if (!detail.hidden) {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -1573,8 +1628,8 @@
       if (e.key === "Tab") trapTab(e, taste);
       return;
     }
-    if (e.key === "Escape" && !sheet.hidden) closeSheet();
-    else if (FOCUS_SHEET && e.key === "Tab" && !sheet.hidden) trapTab(e, sheet);
+    if (e.key === "Escape" && !sheet.hidden) { e.preventDefault(); closeSheet(); }
+    else if (e.key === "Tab" && !sheet.hidden) trapTab(e, sheet);
   });
 
   function trapTab(e, box) {
@@ -2001,6 +2056,7 @@
   }
 
   (function syncWindowChips() {
+    if (cfg.OS_ITEMS) return;
     if (TASTING && !SIMPLE) return; /* the mock windows above are not in the HQ copy yet */
     var chips = document.querySelectorAll(".m-chip[data-window]");
     if (!chips.length || typeof fetch !== "function") return;
@@ -2024,9 +2080,13 @@
 
   /* pickers */
   /* the review sheet and the tasting sheet share one window + container */
+  function chooseChip(chip, selected) {
+    chip.classList.toggle("on", selected);
+    if (cfg.PROTECTED_UPDATE) chip.setAttribute("aria-pressed", String(selected));
+  }
   function syncChips() {
-    document.querySelectorAll(".m-chip[data-window]").forEach(function (c) { c.classList.toggle("on", c.dataset.window === delWindow); });
-    document.querySelectorAll(".m-chip[data-container]").forEach(function (c) { c.classList.toggle("on", c.dataset.container === container); });
+    document.querySelectorAll(".m-chip[data-window]").forEach(function (c) { chooseChip(c, c.dataset.window === delWindow); });
+    document.querySelectorAll(".m-chip[data-container]").forEach(function (c) { chooseChip(c, c.dataset.container === container); });
     renderSheet();
     renderTaste();
   }
@@ -2073,7 +2133,7 @@
     hideModNote();
     closeTaste(false);
     clearTimeout(sheetTimer);
-    dinnerSheetReturnFocus = null;
+    sheetReturnFocus = null;
     [sheet, backdrop].forEach(function (el) { el.classList.remove("open"); el.hidden = true; });
     document.body.style.overflow = "";
     clearTimeout(toastTimer);
@@ -2143,7 +2203,7 @@
     pendingCopy.forEach(function (copy) { copy.element.innerHTML = copy.html; });
     pendingMode = true;
     closedMenuMode = !!showCurrentMenu;
-    var holiday = holidayBreakActive();
+    var holiday = !cfg.OS_ITEMS && holidayBreakActive();
     setThanksgivingTheme(closedMenuMode);
     document.body.classList.add("m-pending");
     if (holiday) document.body.classList.add("m-holiday");
@@ -2151,7 +2211,7 @@
     /* menu.js already contains the ready-to-launch week. Pending mode swaps
        in the preserved prior-week snapshot before the hidden menu is revealed,
        so the operator toggle controls the first customer reveal by itself. */
-    if (!closedMenuMode && !publishedWeekDelivered() && window.HAVN_PREVIOUS_MENU_SECTIONS) {
+    if (!cfg.OS_ITEMS && !closedMenuMode && !publishedWeekDelivered() && window.HAVN_PREVIOUS_MENU_SECTIONS) {
       replaceCatalog(visibleSections(window.HAVN_PREVIOUS_MENU_SECTIONS));
     }
 
@@ -2276,6 +2336,10 @@
     }
     var checking = false;
     var generation = 0;
+    function statusUnavailable() {
+      if (cfg.MENU_STATUS_UNAVAILABLE) cfg.MENU_STATUS_UNAVAILABLE();
+      enterPendingMode(true);
+    }
     function checkAvailability() {
       if (checking || document.hidden) return;
       checking = true;
@@ -2286,9 +2350,10 @@
         generation++;
         checking = false;
         if (ctrl) ctrl.abort();
-        enterPendingMode(true);
+        statusUnavailable();
       }, 6500);
-      fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: "no-store" })
+      fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: "no-store",
+        redirect: cfg.OS_ITEMS ? "error" : "follow" })
         .then(function (r) { if (!r.ok) throw new Error("Menu status unavailable"); return r.json(); })
         .then(function (raw) {
           if (generation !== current) return;
@@ -2296,7 +2361,12 @@
           var data = isCore ? coreStatus(raw) : adapter(raw);
           if (!data) throw new Error("No menu status");
           if ((data.catalogWeek && data.catalogWeek !== DELIVERY_WEEK) || data.catalogMismatch) {
-            enterPendingMode();
+            enterPendingMode(!!cfg.OS_ITEMS);
+            if (cfg.PROTECTED_UPDATE) {
+              var banner = document.getElementById("m-pend-banner");
+              if (banner) banner.textContent = "The menu changed. Open the original menu link again.";
+              return;
+            }
             if (data.menuId && (data.catalogWeek > DELIVERY_WEEK || data.catalogMismatch)) {
               var key = "havn-menu-refresh:" + market + ":" + data.menuId;
               try { if (!sessionStorage.getItem(key)) { sessionStorage.setItem(key, "1"); location.reload(); } } catch (e) { /* retry on next focus */ }
@@ -2319,7 +2389,7 @@
             revealResolvedMenu();
           }
         })
-        .catch(function () { if (generation === current) enterPendingMode(true); })
+        .catch(function () { if (generation === current) statusUnavailable(); })
         .then(function () { if (generation === current) checking = false; clearTimeout(timer); });
     }
     function invalidate() {
@@ -2365,7 +2435,7 @@
   })();
 
   document.querySelectorAll(".m-chip[data-window]").forEach(function (c) {
-    c.classList.toggle("on", c.dataset.window === delWindow);
+    chooseChip(c, c.dataset.window === delWindow);
   });
   refresh();
 })();
