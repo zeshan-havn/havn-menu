@@ -2313,26 +2313,41 @@
       "https://api.havnclub.com/intake/menu-status";
     var isCore = market === "DC" || market === "SD";
     if (isCore) url += (url.indexOf("?") < 0 ? "?" : "&") + "city=" + market;
-    function coreStatus(raw) {
-      var release = window.HAVN_ACQUISITION_MANIFEST;
-      var menu = release && release.menu;
-      var catalog = menu && menu.catalog;
-      var local = window.HAVN_MENU_CATALOG;
-      var mismatch = !menu || raw.city !== market || !raw.release_digest ||
-        raw.release_digest !== release.releaseDigest || raw.menu_id !== menu.id ||
-        raw.menu_version !== menu.version || menu.id !== "delivery-" + DELIVERY_WEEK ||
-        !Array.isArray(catalog) || catalog.length !== local.items.length ||
-        local.items.some(function (dish) {
-          return !catalog.some(function (item) { // The acquisition bundle and its printed pack have two approved labels.
-            return item.id === dish.slot && (item.name === dish.name ||
-              (dish.slot === "wellness_shots" && dish.name === "Wellness Shots" &&
-               item.name === "Wellness Shots Collection")); });
+    // OS owns the delivery week for DMV and SoCal as well. Keep HQ's
+    // operational holds, city-specific intake, offer, and SMS attribution.
+    var coreSlug = market === "SD" ? "san-diego" : "washington-dc";
+    var cityUrl = "https://havn-os-next-production.up.railway.app/api/public/cities/" + coreSlug + "/menu-status";
+    var newestWeek = DELIVERY_WEEK;
+    var newestSections = publishedSections;
+    function coreStatus(pair) {
+      var raw = pair[0], city = pair[1];
+      var week = city.catalogWeek;
+      var open = raw.city === market && raw.ordering_allowed === true && raw.operations_state === "open" &&
+        !raw.pending && (raw.status === "open" || raw.status === "late") && city.open === true &&
+        city.menuId && week && city.deliveryDate === week;
+      if (!open) return { ordering: raw.pending ? "pending" : "closed" };
+      var sections = week === newestWeek ? newestSections :
+        week === window.DELIVERY_WEEK ? window.HAVN_PREVIOUS_MENU_SECTIONS : null;
+      var items = sections && indexItems(sections);
+      var slots = items && Object.keys(items);
+      var mismatch = !slots || !slots.length || !Array.isArray(city.items) ||
+        city.items.length !== slots.length || !slots.every(function (slot) {
+          return city.items.some(function (dish) {
+            return dish.available && dish.slot === slot && dish.name === items[slot].name;
+          });
         });
-      var week = raw.delivery_dates && raw.delivery_dates[0];
-      var open = raw.ordering_allowed === true && raw.operations_state === "open" &&
-        (raw.status === "open" || raw.status === "late") && week === DELIVERY_WEEK;
-      return { ordering: raw.pending ? "pending" : open ? "open" : "closed",
-        menuId: raw.menu_version, catalogWeek: week, catalogMismatch: mismatch };
+      if (!mismatch && week !== DELIVERY_WEEK) {
+        // Slots repeat. Clear quantities, customizations and any open detail
+        // before rendering a different week's dishes in an already open tab.
+        DELIVERY_WEEK = week;
+        publishedSections = sections;
+        window.HAVN_MENU_CATALOG = { week: week, items: slots.map(function (id) {
+          return { slot: id, name: items[id].name };
+        }) };
+        replaceCatalog(sections);
+      }
+      return { ordering: "open", menuId: city.menuId, catalogWeek: week,
+        deliveryDate: city.deliveryDate, catalogMismatch: mismatch };
     }
     var checking = false;
     var generation = 0;
@@ -2352,9 +2367,13 @@
         if (ctrl) ctrl.abort();
         statusUnavailable();
       }, 6500);
-      fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: "no-store",
-        redirect: cfg.OS_ITEMS ? "error" : "follow" })
-        .then(function (r) { if (!r.ok) throw new Error("Menu status unavailable"); return r.json(); })
+      function readStatus(endpoint) {
+        return fetch(endpoint, { signal: ctrl ? ctrl.signal : undefined, cache: "no-store",
+          redirect: cfg.OS_ITEMS ? "error" : "follow" })
+          .then(function (r) { if (!r.ok) throw new Error("Menu status unavailable"); return r.json(); });
+      }
+      var request = isCore ? Promise.all([readStatus(url), readStatus(cityUrl)]) : readStatus(url);
+      request
         .then(function (raw) {
           if (generation !== current) return;
           var adapter = window.HAVN_CONFIG && window.HAVN_CONFIG.MENU_STATUS_ADAPTER;
