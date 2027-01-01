@@ -1,22 +1,22 @@
-# Public ordering and menu publication
+# City ordering weeks
 
-The current catalog remains orderable until an explicit menu publication replaces it.
-The partner-city Saturday 3 p.m. local kitchen lock advances the fulfillment date to
-the next unlocked week; it never expires the published dishes. Havn OS returns the
-catalog week and item identities separately from the delivery date. City pauses,
-order caps and existing kitchen safeguards remain authoritative.
+The city menu URL is stable for incoming texts, quiz signups and ads. Havn OS
+selects the delivery Sunday and matching published catalog. The weekly build
+must include both the next release and the preserved previous snapshot, with
+their own photos, until all cities advance. Check both snapshots before
+replacing them. Keep the previous week available to cities still selling it.
 
-Native city pages use the live menu-status endpoint, not a captured data URL. Shared
-menu code polls every 30 seconds while visible and on focus/visibility. Pending and
-closed pages recover in place when availability changes. Recovering from the prior
-menu preview clears its selections and restores current menu cards, totals and CTA.
-A same-catalog reopen retains its selections. A changed catalog week or eligible
-slot/name set blocks ordering and refreshes static assets once per published menu ID.
-No selections persist across that reload. Drafts carry the displayed menu ID and
-exact item IDs; Havn OS rejects stale catalog identities.
+In Havn OS, stage the city menu in Settings. Once the exact public release
+and city menu agree, choose the city in Comms → Welcome and switch to the
+displayed Sunday. Agents use the same action, `switch_order_week`, with
+the city, target Sunday and owner's instruction. A weekly kitchen preview
+does not change incoming orders.
 
-DC/SD retain their explicit operator availability controls and now recover in place
-too. Date-fixed archive pages do not poll. No marketing send, ad or budget setting
-is changed by this behavior. Scheduled marketing still waits for its own explicit
-weekly publication. Backend source: havn-os-next, domain/published-catalog.ts;
-frontend source: cities.js and menu.js outside generated weekly-data markers.
+DMV and SoCal retain their HQ operational holds, attribution and SMS offers.
+Each route also checks its own Havn OS catalog and delivery date, including
+while the other region is still on the previous menu. Other cities use the OS
+adapter in cities.js. Pages recheck on focus and every 30 seconds. A changed
+week clears old selections. Date-fixed archives are unchanged.
+
+Run `node qa/cities/order-week.mjs /path/to/havn-os-next` for the isolated
+Chrome checks. Set PW_CHROMIUM_PATH if needed. No external sends or writes.
