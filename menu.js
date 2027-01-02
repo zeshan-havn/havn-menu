@@ -720,7 +720,7 @@
           card.innerHTML =
             '<span class="m-card-tag">' + item.tag + " &middot; $" + priceForSlot(item.id) + "</span>" +
             '<h3 class="m-card-name">' + item.name + "</h3>" +
-            '<p class="m-card-macros">' + item.note + "</p>" +
+            '<p class="m-card-macros">' + (item.note || item.desc || "") + "</p>" +
             stepperHTML(item.id);
         } else if (item.side) {
           /* breakfast rides imageless text cards */

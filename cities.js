@@ -107,9 +107,8 @@
   cfg.CITY = city.label;
   cfg.CITY_LABEL = city.label;
   cfg.CITY_SHORT = city.label;
-  /* Miami and Chicago have no oats or salads; Phoenix and the Dec 28 cities carry the full menu. No OS city sells shots. */
-  cfg.EXCLUDED_MENU_ITEM_IDS = slug === "miami" || slug === "chicago" ? ["oats", "salad", "salad_2"] : [];
-  cfg.EXCLUDED_MENU_ITEM_IDS.push("wellness_shots");
+  // The published OS menu owns availability, including historical smaller menus.
+  cfg.EXCLUDED_MENU_ITEM_IDS = [];
   cfg.LANDING_VARIANT = "os-" + slug;
   cfg.QR = Object.assign({}, cfg.QR, { numberLabel: SMS_LABEL });
   /* Shared menu code rechecks the live OS endpoint on focus and every 30 seconds. */
@@ -411,6 +410,11 @@
     root.HAVN_MENU_CITY = slug;
     var s = document.createElement("script");
     cfg.PUBLISHED_CATALOG_WEEK = osStatus && osStatus.catalogWeek;
+    if (!configured && osStatus && Array.isArray(osStatus.items)) {
+      cfg.EXCLUDED_MENU_ITEM_IDS = ["wellness_shots", "oats", "salad", "salad_2"].filter(function (slot) {
+        return !osStatus.items.some(function (row) { return row.slot === slot; });
+      });
+    }
     s.src = "/menu.js";
     s.async = false;
     s.onload = function () { afterMenu(mode, tiers); };
