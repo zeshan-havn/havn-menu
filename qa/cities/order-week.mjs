@@ -6,8 +6,12 @@ import { join, resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 const { chromium } = createRequire(join(resolve(process.argv[2]), 'package.json'))('playwright');
 const read = file => readFileSync(new URL('../../' + file, import.meta.url), 'utf8');
-const release = JSON.parse(read('acquisition-manifest.json'));
-const week = release.menu.id.slice(9);
+const shared = JSON.parse(read('acquisition-manifest.json'));
+const week = read('menu.js').match(/delivery-week: (\d{4}-\d{2}-\d{2})/)[1];
+const release = shared.menu.id === 'delivery-' + week
+  ? shared : JSON.parse(read('assets/menus/' + week + '/acquisition-manifest.json'));
+assert.equal(release.menu.id, 'delivery-' + week);
+assert.equal(release.menu.catalog.length, 15);
 const prior = { window: {} };
 runInNewContext(read('previous-menu.js'), prior);
 const prev = prior.DELIVERY_WEEK;
@@ -27,10 +31,10 @@ try {
       if (route.request().method() !== 'GET') return route.fulfill({status: 204});
       if (file === 'intake/menu-status') return route.fulfill({ json: {
         city: url.searchParams.get('city'), ordering_allowed: !pending, pending, operations_state: 'open', status:'open',
-        delivery_dates:[week], release_digest:release.releaseDigest, menu_id:release.menu.id, menu_version:release.menu.version,
+        delivery_dates:[shared.menu.id.slice(9)], release_digest:shared.releaseDigest, menu_id:shared.menu.id, menu_version:shared.menu.version,
       }});
       if (file === 'api/public/cities/' + slug + '/menu-status') {
-        const items = (selected === week ? release.menu.catalog : prevRows).filter(i => core || selected === week || !['wellness_shots','salad','salad_2','oats'].includes(i.id))
+        const items = (selected === week ? release.menu.catalog : prevRows).filter(i => slug !== 'boston' || selected === week || !['wellness_shots','salad','salad_2','oats'].includes(i.id))
           .map(i => ({id:'item_'+i.id,slot:i.id,name:i.name === 'Wellness Shots Collection'?'Wellness Shots':i.name,available:true}));
         return route.fulfill({json:{open:true, menuId:'id-'+selected, deliveryDate:selected, catalogWeek:selected, items}});
       }
@@ -47,6 +51,7 @@ try {
       window.HAVN_MENU_CATALOG?.week === value, date, {timeout:6000});
     await page.goto('http://127.0.0.1:3218/'+path);
     await verify(prev);
+    if (slug !== 'boston') assert.equal(await page.evaluate(() => window.HAVN_MENU_CATALOG.items.length),15);
     assert.doesNotMatch(await page.locator("#m-menu").innerText(), /undefined/);
     await page.evaluate(async () => { await document.fonts.ready; window.scrollTo(0,0); });
     if (process.env.QA_DIR) await page.screenshot({path:join(process.env.QA_DIR,slug+'-before.png')});
