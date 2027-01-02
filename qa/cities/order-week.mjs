@@ -14,9 +14,9 @@ const prev = prior.DELIVERY_WEEK;
 const prevRows = prior.window.HAVN_PREVIOUS_MENU_SECTIONS.flatMap(s => s.items);
 const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM_PATH });
 try {
-  for (const path of ['dc', 'sd/welcome/quiz', 'chicago/welcome/quiz']) {
-    const slug = path === 'dc' ? 'washington-dc' : path.startsWith('sd') ? 'san-diego' : 'chicago';
-    const core = slug !== 'chicago';
+  for (const path of ['dc', 'sd/welcome/quiz', 'chicago/welcome/quiz', 'miami', 'phoenix/welcome/quiz', 'boston']) {
+    const slug = path === 'dc' ? 'washington-dc' : path.startsWith('sd') ? 'san-diego' : path.split('/')[0];
+    const core = ['washington-dc', 'san-diego'].includes(slug);
     const page = await browser.newPage({ viewport: {width:390, height:844} });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
@@ -30,7 +30,7 @@ try {
         delivery_dates:[week], release_digest:release.releaseDigest, menu_id:release.menu.id, menu_version:release.menu.version,
       }});
       if (file === 'api/public/cities/' + slug + '/menu-status') {
-        const items = (selected === week ? release.menu.catalog : prevRows).filter(i => core || !['wellness_shots','salad','salad_2','oats'].includes(i.id))
+        const items = (selected === week ? release.menu.catalog : prevRows).filter(i => core || selected === week || !['wellness_shots','salad','salad_2','oats'].includes(i.id))
           .map(i => ({id:'item_'+i.id,slot:i.id,name:i.name === 'Wellness Shots Collection'?'Wellness Shots':i.name,available:true}));
         return route.fulfill({json:{open:true, menuId:'id-'+selected, deliveryDate:selected, catalogWeek:selected, items}});
       }
@@ -54,6 +54,7 @@ try {
     selected = week;
     await page.evaluate(() => window.dispatchEvent(new Event('focus')));
     await verify(week);
+    assert.equal(await page.evaluate(() => window.HAVN_MENU_CATALOG.items.length),release.menu.catalog.length);
     await page.evaluate(async () => { await document.fonts.ready; window.scrollTo(0,0); });
     if (process.env.QA_DIR) await page.screenshot({path:join(process.env.QA_DIR,slug+'-after.png')});
     assert.equal(await page.locator('#m-menu .m-qty').first().textContent(),'0');
