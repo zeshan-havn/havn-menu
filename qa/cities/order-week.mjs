@@ -47,6 +47,7 @@ try {
       window.HAVN_MENU_CATALOG?.week === value, date, {timeout:6000});
     await page.goto('http://127.0.0.1:3218/'+path);
     await verify(prev);
+    assert.doesNotMatch(await page.locator("#m-menu").innerText(), /undefined/);
     await page.evaluate(async () => { await document.fonts.ready; window.scrollTo(0,0); });
     if (process.env.QA_DIR) await page.screenshot({path:join(process.env.QA_DIR,slug+'-before.png')});
     await page.locator('#m-menu .m-add').first().click({timeout:3000});
