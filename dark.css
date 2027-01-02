@@ -1,0 +1,76 @@
+/* Dark mode: follows the visitor's device, on phones and laptops.
+   Linked last. The masthead, dock, order sheet and footer are forest in both
+   looks, so only the cream surfaces change here. --forest and --cream keep
+   their values because those dark pieces use them; nothing outside this media
+   query may be added to this file. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #16281F;
+    --charcoal: #F5F1EA;
+    --ink-soft: #B9C1B8;
+    --warm-1: #B9C1B8;
+    --warm-2: #A3ADA3;
+    --brass-ink: #D2B98F;
+    --hairline-light: #35493E;
+    --page-dark: #10211A;
+    --card-dark: #1A3026;
+    --leaf: #A9D4BC;
+  }
+  html, .menu-page { background: var(--page-dark); }
+
+  /* section labels and the intro */
+  .m-intro-label, .m-sec-label, .m-sec-toggle, .m-card-list, .m-city-picker p { color: var(--leaf); }
+
+  /* city picker */
+  .m-city-picker { color: var(--cream); }
+  .m-city-links a { background: var(--card-dark); color: var(--cream); }
+  .m-city-links a:focus-visible { outline-color: var(--cream); }
+
+  /* dish cards */
+  .m-card { background: var(--card-dark); box-shadow: 0 10px 26px rgba(0, 0, 0, .28); }
+  .m-card.m-picked { box-shadow: 0 12px 30px rgba(0, 0, 0, .34); }
+  .m-card-collection {
+    background:
+      linear-gradient(#1A3026, #1A3026) padding-box,
+      linear-gradient(118deg, #9A7F4E 0%, #EBD9B4 35%, #B29260 60%, #9A7F4E 100%) border-box;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, .3);
+  }
+  .m-shimmer::after { opacity: .3; }
+  .g-taste { box-shadow: 0 0 0 1px rgba(196, 168, 124, .3); }
+
+  /* the dish card */
+  .m-detail { background: radial-gradient(120% 74% at 50% 0%, #1E362B 0%, var(--paper) 62%), var(--paper); }
+  .m-detail-grain { display: none; }
+  .m-detail .m-sheet-grip { background: rgba(245, 241, 234, .24); }
+  .m-detail-img { background-color: #22392E; }
+  .m-detail-desc { color: #DAD9CF; }
+  .m-diet-tag.safe { color: var(--leaf); }
+  .m-diet-tag.safe::before { background: var(--leaf); }
+  .m-diet-tag.allergen { color: #F0A297; }
+  .m-diet-tag.allergen::before { border-color: #F0A297; }
+  .m-mod-pill { background: #1E352A; }
+  .m-mod-pill.on { background: var(--brass); border-color: var(--brass); color: var(--forest); }
+  .m-mod-pill.m-mod-off { background: transparent; color: #8C988E; }
+  .m-custom-input::placeholder { color: #98A398; }
+
+  /* the message preview inside the order sheet */
+  .m-compose { background: #1C1C1E; }
+  .m-compose-to { color: #A1A1A8; border-bottom-color: #3A3A3E; }
+  .m-compose-to b { color: #F5F5F7; }
+  .m-compose-hint { color: #A1A1A8; }
+
+  /* notices and dialogs */
+  .m-pend { background: #16281F; }
+  .m-pend-kicker, .m-pend-title { color: var(--cream); }
+  .m-pend-title em { color: var(--leaf); }
+  .m-pend-body { color: var(--ink-soft); }
+  .m-pend-ok, .qr-copy { background: var(--brass); color: var(--forest); }
+  .qr-card, .lead-form-card, .legal-sheet { background: #16281F; }
+  .lead-form input { background: var(--forest-2); border-color: var(--hairline-light); }
+  .legal-grip { background: rgba(245, 241, 234, .24); }
+  .legal-close, .legal-c, .qr-close, .qr-fine, .lp-footer-c { color: #A3ADA3 !important; }
+  /* a QR code has to stay dark on light to scan; its text is dark too */
+  .qr-code { background: #FBF8F1; border-color: #FBF8F1; }
+  .qr-code, .qr-code .qr-wait { color: #5C5A55; }
+}
