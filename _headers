@@ -18,3 +18,16 @@
 /delivery-windows.json
   Cache-Control: public,max-age=0,must-revalidate
   Content-Type: application/json; charset=UTF-8
+
+/creator-preview.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public,max-age=0,must-revalidate
+  Content-Type: application/json; charset=UTF-8
+
+/assets/fonts/city-menu.css
+  Referrer-Policy: no-referrer
+  Cache-Control: public,max-age=0,must-revalidate
+
+/assets/fonts/store-review.css
+  Referrer-Policy: no-referrer
+  Cache-Control: public,max-age=0,must-revalidate

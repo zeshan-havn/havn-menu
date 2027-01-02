@@ -14,9 +14,19 @@
 
   var priceForSlot = window.HAVN_PRICING && window.HAVN_PRICING.priceForSlot;
   if (!priceForSlot) throw new Error("Havn acquisition pricing did not load");
+  var cfg = window.HAVN_CONFIG || {};
+  var minimum = cfg.OS_ITEMS ? cfg.MINIMUM_MEALS : 4;
+  if (cfg.OS_ITEMS) {
+    priceForSlot = function (slot) {
+      var exact = cfg.OS_ITEMS.find(function (item) { return item.slot === slot; });
+      var item = exact || cfg.OS_ITEMS.find(function (row) {
+        return row.category === (slot === "chia" ? "side" : "meal");
+      });
+      return item ? item.unitCents / 100 : 0;
+    };
+  }
   var MODE = window.HAVN_MENU_MODE || "active";
   var DINNER = window.HAVN_DINNER || null;
-  var FOCUS_SHEET = DINNER || window.HAVN_FOUR_WEEK;
   var ARCHIVED_DELIVERY_DATE = /^\/sep13(?:\/|$)/i.test(window.location.pathname || "")
     ? new Date("2026-09-13T12:00:00")
     : null;
@@ -30,17 +40,17 @@
      the next weekly run overwrites it. Authored content that is not in
      the CSV (collection flavors/notes, bespoke art, short display
      names) lives in menu-data.overrides.json and survives every run. */
-  /* delivery-week: 2027-01-03 */
-  var DELIVERY_WEEK = "2027-01-03";
+  /* delivery-week: 2027-01-10 */
+  var DELIVERY_WEEK = "2027-01-10";
   var SECTIONS = [
     {
       label: "Chef Special",
       items: [
         {
-          id: "cheat", name: "Smash Burger Bowl", tag: "Chef special", img: "/assets/current/special.jpg",
-          desc: "Seasoned ground beef with a smoky special burger sauce and caramelized onions, apple cider cabbage slaw, and roasted sweet potato wedges.",
-          cal: 780, protein: 53, fat: 46, fiber: 8, carbs: 38,
-          diet: [["Dairy (yogurt)", "allergen"], ["Gluten free", "safe"]]
+          id: "cheat", name: "Beef Bourguignon", tag: "Chef special", img: "/assets/current/special.jpg",
+          desc: "Slow braised beef chuck with a red wine reduction and cremini mushrooms and pearl onions over whipped Yukon Gold purée.",
+          cal: 621, protein: 49, fat: 21, fiber: 7, carbs: 40,
+          diet: [["Dairy (potato purée)", "allergen"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -48,16 +58,16 @@
       label: "Chicken",
       items: [
         {
-          id: "chicken", name: "Honey Sriracha Chicken Bowl", tag: "Chicken", img: "/assets/current/chicken.jpg",
-          desc: "Roasted chicken breast with a sweet and spicy honey sriracha glaze, charred green beans and roasted carrots over basmati rice.",
-          cal: 742, protein: 63, fat: 16, fiber: 6, carbs: 86,
+          id: "chicken", name: "Smoky Apple Cider BBQ Chicken", tag: "Chicken", img: "/assets/current/chicken.jpg",
+          desc: "Blackened chicken with a smoky apple cider barbecue sauce, charred zucchini and roasted cauliflower over cilantro lime rice.",
+          cal: 590, protein: 65, fat: 13, fiber: 4, carbs: 62,
           diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         },
         {
-          id: "chicken_2", name: "Lemon Herb Chicken with Whipped Feta", tag: "Chicken", img: "/assets/current/chicken_2.jpg",
-          desc: "Lemon herb chicken breast with a whipped lemon garlic feta and roasted sweet potato and lacinato kale with a house pickled vegetable medley and dried cranberries.",
-          cal: 634, protein: 55, fat: 31, fiber: 6, carbs: 32,
-          diet: [["Dairy (feta)", "allergen"], ["Gluten free", "safe"]]
+          id: "chicken_2", name: "Mediterranean Chicken Bowl", tag: "Chicken", img: "/assets/current/chicken_2.jpg",
+          desc: "Pan-seared chicken breast over a dairy-free green tahini bed. Roasted chickpeas, broccoli, pickled red onions.",
+          cal: 580, protein: 57, fat: 24, fiber: 12, carbs: 28,
+          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -65,10 +75,10 @@
       label: "Beef",
       items: [
         {
-          id: "beef", name: "Texas Steakhouse Steak", tag: "Beef", img: "/assets/current/beef.jpg",
-          desc: "Sliced steak with a garlic herb steakhouse butter, roasted mushrooms and broccoli over toasted brown rice.",
-          cal: 784, protein: 64, fat: 42, fiber: 7, carbs: 33,
-          diet: [["Dairy (milk)", "allergen"], ["Gluten free", "safe"]]
+          id: "beef", name: "Rosemary Thyme Steak", tag: "Beef", img: "/assets/current/beef.jpg",
+          desc: "Rosemary thyme steak with a savory steakhouse reduction and roasted garlic potatoes and cremini mushrooms and blistered green beans.",
+          cal: 733, protein: 65, fat: 31, fiber: 7, carbs: 44,
+          diet: [["Dairy (steakhouse reduction)", "allergen"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -76,15 +86,15 @@
       label: "Seafood",
       items: [
         {
-          id: "seafood", name: "Gochujang Honey Butter Salmon", tag: "Seafood", img: "/assets/current/seafood.jpg",
-          desc: "Roasted salmon with a gochujang honey butter, roasted broccoli and red peppers over jasmine rice.",
-          cal: 748, protein: 49, fat: 40, fiber: 5, carbs: 47,
-          diet: [["Dairy (butter)", "allergen"], ["Gluten free", "safe"]]
+          id: "seafood", name: "Marry Me Salmon", tag: "Seafood", img: "/assets/current/seafood.jpg",
+          desc: "Roasted salmon with a creamy sun dried tomato parmesan sauce, roasted mushrooms and broccoli over herb orzo.",
+          cal: 750, protein: 54, fat: 41, fiber: 6, carbs: 40,
+          diet: [["Dairy (cream, parmesan)", "allergen"], ["Gluten (orzo)", "allergen"]]
         },
         {
-          id: "seafood_2", name: "Bang Bang Shrimp Bowl", tag: "Seafood", img: "/assets/current/seafood_2.jpg",
-          desc: "Garlic herb shrimp with a creamy sweet chili bang bang sauce, charred corn and roasted red peppers over cilantro lime rice.",
-          cal: 729, protein: 52, fat: 27, fiber: 4, carbs: 66,
+          id: "seafood_2", name: "Hibachi Shrimp Fried Rice", tag: "Seafood", img: "/assets/current/seafood_2.jpg",
+          desc: "Garlic hibachi shrimp with vegetable fried rice, roasted mushrooms and zucchini, finished with a ginger garlic tamari sauce.",
+          cal: 564, protein: 53, fat: 14, fiber: 6, carbs: 48,
           diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]
@@ -93,10 +103,10 @@
       label: "Pasta",
       items: [
         {
-          id: "pasta", name: "Marry Me Chicken Pasta", tag: "Pasta", img: "/assets/current/pasta.jpg",
-          desc: "Pan seared chicken breast over rigatoni in a sun dried tomato cream sauce.",
-          cal: 780, protein: 67, fat: 37, fiber: 2, carbs: 31,
-          diet: [["Dairy (cream + parmigiano)", "allergen"], ["Gluten (pasta)", "allergen"]]
+          id: "pasta", name: "Vodka Pasta", tag: "Pasta", img: "/assets/current/pasta.jpg",
+          desc: "Blackened chicken breast over luxurious shell pasta with a dairy free vodka cream sauce.",
+          cal: 717, protein: 54, fat: 33, fiber: 4, carbs: 50,
+          diet: [["Dairy free", "safe"], ["Gluten (pasta)", "allergen"]]
         }
       ]
     },
@@ -104,9 +114,9 @@
       label: "Vegetarian",
       items: [
         {
-          id: "vegetarian", name: "Thai Coconut Curry Bowl", tag: "Vegetarian", img: "/assets/current/veg.jpg",
-          desc: "Marinated tofu with a thai coconut curry sauce and roasted bell peppers and broccoli and shredded cabbage over jasmine rice.",
-          cal: 692, protein: 44, fat: 35, fiber: 7, carbs: 44,
+          id: "vegetarian", name: "Korean Seared Tofu", tag: "Vegetarian", img: "/assets/current/veg.jpg",
+          desc: "Crispy seared tofu with a gochujang glaze and charred broccoli and roasted cremini mushrooms over basmati rice.",
+          cal: 663, protein: 50, fat: 22, fiber: 10, carbs: 71,
           diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]
@@ -115,16 +125,16 @@
       label: "Salads",
       items: [
         {
-          id: "salad", name: "Green Goddess Salad", tag: "Salad", img: "/assets/current/salad.jpg",
-          desc: "Diced lemon herb chicken over shredded purple cabbage and kale with pickled red onion, cucumber, roasted chickpeas, red grapes, toasted pumpkin seeds and dried apricots, with tahini green goddess on the side.",
-          cal: 479, protein: 45, fat: 20, fiber: 10, carbs: 31,
-          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
+          id: "salad", name: "Chicken Caesar Crunch Salad", tag: "Salad", img: "/assets/current/salad.jpg",
+          desc: "Diced lemon herb chicken over shredded kale with roasted chickpeas, shaved celery, pickled cucumber, blueberries, and hemp seeds, with an eggless caper Caesar dressing on the side.",
+          cal: 419, protein: 48, fat: 17, fiber: 8, carbs: 19,
+          diet: [["Dairy (yogurt)", "allergen"], ["Gluten free", "safe"]]
         },
         {
-          id: "salad_2", name: "Chinese Chicken Salad", tag: "Salad", img: "/assets/current/salad_2.jpg",
-          desc: "Sesame chicken over kale and purple cabbage with edamame, carrots, roasted red pepper, dried mango, scallions, and pumpkin seeds, with ginger sesame tamari dressing on the side.",
-          cal: 555, protein: 49, fat: 25, fiber: 9, carbs: 28,
-          diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
+          id: "salad_2", name: "Harvest Bowl Salad", tag: "Salad", img: "/assets/current/salad_2.jpg",
+          desc: "Diced lemon herb chicken over apple cider slaw and kale with roasted sweet potato, shaved carrot and celery, spiced pickled apple and goat cheese, with balsamic vinaigrette on the side.",
+          cal: 506, protein: 42, fat: 25, fiber: 9, carbs: 28,
+          diet: [["Dairy (goat cheese)", "allergen"], ["Gluten free", "safe"]]
         }
       ]
     },
@@ -134,21 +144,21 @@
       side: true,
       items: [
         {
-          id: "oats", name: "Strawberry Overnight Oats", tag: "Oats", side: true,
-          desc: "Premium rolled oats in organic milk, lightly sweetened with maple and vanilla, finished with fresh strawberries.",
-          cal: 225, protein: 17, fat: 3, fiber: 4, carbs: 30,
-          diet: [["Dairy (milk)", "allergen"], ["Gluten free", "safe"]]
+          id: "oats", name: "Cinnamon Roll Overnight Oats", tag: "Oats", side: true,
+          desc: "Cinnamon maple overnight oats with a brown sugar cinnamon swirl and a vanilla mascarpone style layer.",
+          cal: 397, protein: 27, fat: 8, fiber: 4, carbs: 51,
+          diet: [["Dairy (yogurt, mascarpone)", "allergen"], ["Gluten free", "safe"]]
         },
         {
-          id: "chia", name: "Mango Chia Pudding", tag: "Chia", side: true,
-          desc: "Mango chia pudding with a coconut mascarpone cream and fresh mango.",
-          cal: 393, protein: 22, fat: 16, fiber: 10, carbs: 30,
-          diet: [["Dairy (mascarpone)", "allergen"], ["Gluten free", "safe"]]
+          id: "chia", name: "Strawberry Chia Pudding", tag: "Chia", side: true,
+          desc: "Strawberry chia pudding with house granola and fresh strawberries.",
+          cal: 304, protein: 18, fat: 13, fiber: 9, carbs: 22,
+          diet: [["Dairy (yogurt)", "allergen"], ["Gluten free", "safe"]]
         },
         {
-          id: "chia_2", name: "Chai Apple Crisp Chia Pudding", tag: "Chia", side: true,
-          desc: "Chai spiced chia pudding with cinnamon apples and a toasted oat crisp.",
-          cal: 400, protein: 22, fat: 15, fiber: 13, carbs: 34,
+          id: "chia_2", name: "Tiramisu Chia Pudding", tag: "Chia", side: true,
+          desc: "Tiramisu chia pudding with a vanilla mascarpone style layer and a light cocoa dusting.",
+          cal: 376, protein: 25, fat: 14, fiber: 11, carbs: 27,
           diet: [["Dairy (yogurt)", "allergen"], ["Gluten free", "safe"]]
         }
       ]
@@ -159,9 +169,9 @@
       side: true,
       items: [
         {
-          id: "broth", name: "Classic Bone Broth", tag: "Broth", side: true,
-          desc: "Our classic high protein and collagen rich chicken bone broth slow simmered for 24 hours.",
-          cal: 420, protein: 41, fat: 26, fiber: 0, carbs: 6,
+          id: "broth", name: "Golden Broth", tag: "Broth", side: true,
+          desc: "Our golden high protein and collagen rich turmeric and coconut milk bone broth slow simmered for 24 hours.",
+          cal: 394, protein: 32, fat: 28, fiber: 0, carbs: 6,
           diet: [["Dairy free", "safe"], ["Gluten free", "safe"]]
         }
       ]
@@ -173,7 +183,7 @@
       items: [
         {
           id: "wellness_shots", name: "Wellness Shots", tag: "Four 2-oz shots", addon: true,
-          desc: "Four 2oz wellness shots: Immunity, Endurance, Purify, Clarity.",
+          desc: "Four cold-pressed rituals in glass vials, made fresh the week of delivery. Coconut water base, refrigerate and enjoy within six days.",
           note: "Cold-pressed in our kitchen, fresh the week of delivery.",
           flavors: [
             ["Immunity", "Turmeric, ginger, lemon, black pepper"],
@@ -358,9 +368,19 @@
   var excludedItems = (window.HAVN_CONFIG || {}).EXCLUDED_MENU_ITEM_IDS || [];
   function visibleSections(sections) {
     return sections.map(function (section) {
-      return Object.assign({}, section, { items: section.items.filter(function (item) {
-        return excludedItems.indexOf(item.id) === -1;
-      }) });
+      var visible = section.items.filter(function (item) {
+        return excludedItems.indexOf(item.id) === -1 && (!cfg.OS_ITEMS || cfg.OS_ITEMS.some(function (row) {
+          return row.slot === item.id && row.name === item.name;
+        }));
+      });
+      var label = section.label;
+      if (cfg.OS_ITEMS && visible.length && /\$[0-9]/.test(label)) {
+        var prices = visible.map(function (item) { return priceForSlot(item.id); });
+        label = label.replace(/\$[\d.]+/, function () {
+          return prices.every(function (p) { return p === prices[0]; }) ? "$" + prices[0] : "See details";
+        });
+      }
+      return Object.assign({}, section, { items: visible, label: label });
     }).filter(function (section) { return section.items.length > 0; });
   }
   SECTIONS = visibleSections(SECTIONS);
@@ -373,8 +393,8 @@
   /* Spread DMV/SoCal defaults evenly across Sunday; OS cities keep their
      existing default. Choose once per page so both order sheets agree. */
   var splitSundayDefault = window.HAVN_MENU_CITY === "DC" || window.HAVN_MENU_CITY === "SD";
-  var delWindow = splitSundayDefault && Math.random() >= 0.5 ? "Sunday evening" : "Sunday morning";
-  var container = "Glass";
+  var delWindow = cfg.FIRST_WINDOW || (splitSundayDefault && Math.random() >= 0.5 ? "Sunday evening" : "Sunday morning");
+  var container = cfg.FIRST_CONTAINER || "Glass";
 
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -441,7 +461,7 @@
 
   function partnerWelcomeTiers() {
     var t = window.HAVN_CONFIG && window.HAVN_CONFIG.WELCOME_OFFER_TIERS;
-    return !!window.HAVN_CITY_SLUG &&
+    return (!!cfg.OS_ITEMS || !!window.HAVN_CITY_SLUG) &&
       Array.isArray(t) && t.length === 2 ? t : null;
   }
 
@@ -1001,6 +1021,7 @@
         b.type = "button";
         var blocked = modBlock(it, m);
         b.className = "m-mod-pill" + (active.indexOf(m) !== -1 ? " on" : "") + (blocked ? " m-mod-off" : "");
+        if (cfg.PROTECTED_UPDATE) b.setAttribute("aria-pressed", String(active.indexOf(m) !== -1));
         b.textContent = m;
         if (blocked) b.setAttribute("aria-disabled", "true");
         b.addEventListener("click", function () {
@@ -1009,6 +1030,7 @@
           var i = list.indexOf(m);
           if (i === -1) list.push(m); else list.splice(i, 1);
           b.classList.toggle("on", i === -1);
+          if (cfg.PROTECTED_UPDATE) b.setAttribute("aria-pressed", String(i === -1));
           refresh();
         });
         dPills.appendChild(b);
@@ -1164,7 +1186,7 @@
       if (c.sides) bits.push(c.sides + (c.sides === 1 ? " side" : " sides"));
       if (c.addons) bits.push(c.addons + (c.addons === 1 ? " collection" : " collections"));
       barCount.textContent = bits.join(" · ");
-      var ready = DINNER ? DINNER.ready(c) : c.equivalents >= 4 - 1e-9;
+      var ready = DINNER ? DINNER.ready(c) : c.equivalents >= minimum - 1e-9;
       var hint = "";
       if (DINNER) {
         hint = promoHint(c) + (DINNER.eligible(c) ? " · $25 credit next order" : "");
@@ -1173,7 +1195,7 @@
       } else if (tastingGifts && c.meals < 5) {
         hint = " · add " + (5 - c.meals) + " for $15 off";
       } else if (!ready) {
-        var needMeals = Math.ceil(4 - c.equivalents - 1e-9);
+        var needMeals = Math.ceil(minimum - c.equivalents - 1e-9);
         hint = " · add " + needMeals + " more";
       } else if (c.gifts) {
         hint = " · chia & shots free";
@@ -1333,15 +1355,20 @@
   }
 
   /* dietary pills + free text per picked dish, menu.havnclub.com style */
-  function noteLines() {
+  function noteLines(cart) {
     var out = [];
     SECTIONS.forEach(function (s) {
       s.items.forEach(function (it) {
-        if (!(qty[it.id] > 0) || noCustom(it)) return;
-        var parts = (mods[it.id] || []).filter(function (m) { return !modBlock(it, m); });
-        var free = (notes[it.id] || "").trim();
-        if (free) parts.push(free);
-        if (parts.length) out.push(it.name + ": " + parts.join(", ").toLowerCase());
+        if (!(qty[it.id] > 0)) return;
+        var parts = [];
+        if (!noCustom(it)) {
+          parts = (mods[it.id] || []).filter(function (m) { return !modBlock(it, m); });
+          var free = (notes[it.id] || "").trim();
+          if (free) parts.push(free);
+        }
+        var note = parts.join(", ").toLowerCase();
+        if (note) out.push(it.name + ": " + note);
+        if (cart) cart.push({ slot: it.id, name: it.name, qty: qty[it.id], note: note });
       });
     });
     return out;
@@ -1350,7 +1377,8 @@
   function renderSheet(c) {
     c = c || counts();
     var lines = orderLines();
-    var extra = noteLines();
+    var cart = [];
+    var extra = noteLines(cart);
 
     /* Compose the body FIRST. This used to happen at the end of the
        function, after the bubble had already been drawn, so the preview
@@ -1389,7 +1417,7 @@
       );
     }
     if (window.HAVN_MAIN_TASTING && window.HAVN_MAIN_TASTING.body) outgoingOrder = window.HAVN_MAIN_TASTING.body(outgoingOrder);
-    sendBtn.href = "sms:" + smsNumber + "?&body=" + encodeURIComponent(outgoingOrder);
+    if (!cfg.PROTECTED_UPDATE) sendBtn.href = "sms:" + smsNumber + "?&body=" + encodeURIComponent(outgoingOrder);
 
     /* The preview is a SUMMARY of what they picked — the meals and the
        container type — not a mirror of the outgoing text (Zeshan's call).
@@ -1426,7 +1454,7 @@
     var delivAmt = document.getElementById("m-r-deliv");
     if (delivAmt) delivAmt.textContent = c.delivery ? money(c.delivery) : "Free";
 
-    var short = 4 - c.equivalents;
+    var short = minimum - c.equivalents;
     gate.classList.remove("m-gate-info");
     if (DINNER) {
       gate.hidden = !lines.length;
@@ -1444,7 +1472,7 @@
     } else if (c.meals + c.sides + c.addons > 0 && short > 1e-9) {
       var needMeals = Math.ceil(short - 1e-9);
       gate.hidden = false;
-      gate.innerHTML = "Almost there! The minimum is four meals. Add <b>" +
+      gate.innerHTML = "Almost there! The minimum is " + (minimum === 4 ? "four" : minimum) + " meals. Add <b>" +
         needMeals + " more " + (needMeals === 1 ? "meal" : "meals") + "</b> (or 3 sides = 1 meal).";
       if (TASTING) {
         gate.innerHTML = "The weekly minimum is 4 meals. Add <b>" + needMeals + " more</b>, " +
@@ -1467,7 +1495,12 @@
       sendBtn.removeAttribute("href");
       sendBtn.textContent = closedMenuMode ? "Ordering is currently closed" : "Ordering opens when the new menu drops";
     }
-
+    if (cfg.PROTECTED_UPDATE) {
+      cfg.PROTECTED_UPDATE({ lines: cart, text: orderBody, window: delWindow,
+        container: container, available: canOrder() });
+    } else if (cfg.OS_ITEMS) {
+      cfg.DRAFT_LINES = cart;
+    }
   }
 
   /* g: the review sheet is the one checkout. Its note says one thing: what
@@ -1526,27 +1559,49 @@
     if (c.tasting) sendBtn.href = "sms:" + smsNumber + "?&body=" + encodeURIComponent(tastingBody());
   }
 
-  var dinnerSheetReturnFocus = null, sheetTimer = null;
-  function openSheet() {
-    if (FOCUS_SHEET && sheet.hidden) dinnerSheetReturnFocus = document.activeElement;
+  // Reuse the menu's existing sheet and focus trap for every order path.
+  var sheetReturnFocus = null;
+  var sheetTimer = null;
+  var sheetClose = document.getElementById("m-sheet-close");
+  var pendingNotice = document.getElementById("m-pend");
+  function openSheet(event) {
+    clearTimeout(sheetTimer);
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-modal", "true");
+    sheetReturnFocus = event && event.currentTarget === reviewBtn ? reviewBtn : document.activeElement;
     sheet.hidden = false;
     backdrop.hidden = false;
-    clearTimeout(sheetTimer);
-    sheetTimer = setTimeout(function () { sheet.classList.add("open"); backdrop.classList.add("open"); if (FOCUS_SHEET) document.getElementById("m-sheet-close").focus(); }, 20);
+    sheet.scrollTop = 0;
     document.body.style.overflow = "hidden";
+    sheetClose.focus({ preventScroll: true });
+    sheetTimer = setTimeout(function () {
+      sheet.classList.add("open");
+      backdrop.classList.add("open");
+    }, 20);
   }
   function closeSheet() {
+    clearTimeout(sheetTimer);
     sheet.classList.remove("open");
     backdrop.classList.remove("open");
     document.body.style.overflow = "";
-    clearTimeout(sheetTimer);
-    sheetTimer = setTimeout(function () { sheet.hidden = true; backdrop.hidden = true; if (FOCUS_SHEET && dinnerSheetReturnFocus) dinnerSheetReturnFocus.focus(); }, 380);
+    sheetTimer = setTimeout(function () {
+      sheet.hidden = true;
+      backdrop.hidden = true;
+      var target = sheetReturnFocus;
+      sheetReturnFocus = null;
+      if ((taste && !taste.hidden) || !detail.hidden || (pendingNotice && !pendingNotice.hidden)) return;
+      if (!target || !target.isConnected || target === document.body || !target.getClientRects().length) {
+        target = liveRow.hidden ? buildBtn : reviewBtn;
+      }
+      target.focus({ preventScroll: true });
+    }, reducedMotion ? 0 : 380);
   }
 
   reviewBtn.addEventListener("click", openSheet);
-  document.getElementById("m-sheet-close").addEventListener("click", closeSheet);
+  sheetClose.addEventListener("click", closeSheet);
   backdrop.addEventListener("click", closeSheet);
   document.addEventListener("keydown", function (e) {
+    if (pendingNotice && !pendingNotice.hidden) return;
     if (!detail.hidden) {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -1580,8 +1635,8 @@
       if (e.key === "Tab") trapTab(e, taste);
       return;
     }
-    if (e.key === "Escape" && !sheet.hidden) closeSheet();
-    else if (FOCUS_SHEET && e.key === "Tab" && !sheet.hidden) trapTab(e, sheet);
+    if (e.key === "Escape" && !sheet.hidden) { e.preventDefault(); closeSheet(); }
+    else if (e.key === "Tab" && !sheet.hidden) trapTab(e, sheet);
   });
 
   function trapTab(e, box) {
@@ -2008,6 +2063,7 @@
   }
 
   (function syncWindowChips() {
+    if (cfg.OS_ITEMS) return;
     if (TASTING && !SIMPLE) return; /* the mock windows above are not in the HQ copy yet */
     var chips = document.querySelectorAll(".m-chip[data-window]");
     if (!chips.length || typeof fetch !== "function") return;
@@ -2031,9 +2087,13 @@
 
   /* pickers */
   /* the review sheet and the tasting sheet share one window + container */
+  function chooseChip(chip, selected) {
+    chip.classList.toggle("on", selected);
+    if (cfg.PROTECTED_UPDATE) chip.setAttribute("aria-pressed", String(selected));
+  }
   function syncChips() {
-    document.querySelectorAll(".m-chip[data-window]").forEach(function (c) { c.classList.toggle("on", c.dataset.window === delWindow); });
-    document.querySelectorAll(".m-chip[data-container]").forEach(function (c) { c.classList.toggle("on", c.dataset.container === container); });
+    document.querySelectorAll(".m-chip[data-window]").forEach(function (c) { chooseChip(c, c.dataset.window === delWindow); });
+    document.querySelectorAll(".m-chip[data-container]").forEach(function (c) { chooseChip(c, c.dataset.container === container); });
     renderSheet();
     renderTaste();
   }
@@ -2080,7 +2140,7 @@
     hideModNote();
     closeTaste(false);
     clearTimeout(sheetTimer);
-    dinnerSheetReturnFocus = null;
+    sheetReturnFocus = null;
     [sheet, backdrop].forEach(function (el) { el.classList.remove("open"); el.hidden = true; });
     document.body.style.overflow = "";
     clearTimeout(toastTimer);
@@ -2150,7 +2210,7 @@
     pendingCopy.forEach(function (copy) { copy.element.innerHTML = copy.html; });
     pendingMode = true;
     closedMenuMode = !!showCurrentMenu;
-    var holiday = holidayBreakActive();
+    var holiday = !cfg.OS_ITEMS && holidayBreakActive();
     setThanksgivingTheme(closedMenuMode);
     document.body.classList.add("m-pending");
     if (holiday) document.body.classList.add("m-holiday");
@@ -2158,7 +2218,7 @@
     /* menu.js already contains the ready-to-launch week. Pending mode swaps
        in the preserved prior-week snapshot before the hidden menu is revealed,
        so the operator toggle controls the first customer reveal by itself. */
-    if (!closedMenuMode && !publishedWeekDelivered() && window.HAVN_PREVIOUS_MENU_SECTIONS) {
+    if (!cfg.OS_ITEMS && !closedMenuMode && !publishedWeekDelivered() && window.HAVN_PREVIOUS_MENU_SECTIONS) {
       replaceCatalog(visibleSections(window.HAVN_PREVIOUS_MENU_SECTIONS));
     }
 
@@ -2260,29 +2320,48 @@
       "https://api.havnclub.com/intake/menu-status";
     var isCore = market === "DC" || market === "SD";
     if (isCore) url += (url.indexOf("?") < 0 ? "?" : "&") + "city=" + market;
-    function coreStatus(raw) {
-      var release = window.HAVN_ACQUISITION_MANIFEST;
-      var menu = release && release.menu;
-      var catalog = menu && menu.catalog;
-      var local = window.HAVN_MENU_CATALOG;
-      var mismatch = !menu || raw.city !== market || !raw.release_digest ||
-        raw.release_digest !== release.releaseDigest || raw.menu_id !== menu.id ||
-        raw.menu_version !== menu.version || menu.id !== "delivery-" + DELIVERY_WEEK ||
-        !Array.isArray(catalog) || catalog.length !== local.items.length ||
-        local.items.some(function (dish) {
-          return !catalog.some(function (item) { // The acquisition bundle and its printed pack have two approved labels.
-            return item.id === dish.slot && (item.name === dish.name ||
-              (dish.slot === "wellness_shots" && dish.name === "Wellness Shots" &&
-               item.name === "Wellness Shots Collection")); });
+    // OS owns the delivery week for DMV and SoCal as well. Keep HQ's
+    // operational holds, city-specific intake, offer, and SMS attribution.
+    var coreSlug = market === "SD" ? "san-diego" : "washington-dc";
+    var cityUrl = "https://havn-os-next-production.up.railway.app/api/public/cities/" + coreSlug + "/menu-status";
+    var newestWeek = DELIVERY_WEEK;
+    var newestSections = publishedSections;
+    function coreStatus(pair) {
+      var raw = pair[0], city = pair[1];
+      var week = city.catalogWeek;
+      var open = raw.city === market && raw.ordering_allowed === true && raw.operations_state === "open" &&
+        !raw.pending && (raw.status === "open" || raw.status === "late") && city.open === true &&
+        city.menuId && week && city.deliveryDate === week;
+      if (!open) return { ordering: raw.pending ? "pending" : "closed" };
+      var sections = week === newestWeek ? newestSections :
+        week === window.DELIVERY_WEEK ? window.HAVN_PREVIOUS_MENU_SECTIONS : null;
+      var items = sections && indexItems(sections);
+      var slots = items && Object.keys(items);
+      var mismatch = !slots || !slots.length || !Array.isArray(city.items) ||
+        city.items.length !== slots.length || !slots.every(function (slot) {
+          return city.items.some(function (dish) {
+            return dish.available && dish.slot === slot && dish.name === items[slot].name;
+          });
         });
-      var week = raw.delivery_dates && raw.delivery_dates[0];
-      var open = raw.ordering_allowed === true && raw.operations_state === "open" &&
-        (raw.status === "open" || raw.status === "late") && week === DELIVERY_WEEK;
-      return { ordering: raw.pending ? "pending" : open ? "open" : "closed",
-        menuId: raw.menu_version, catalogWeek: week, catalogMismatch: mismatch };
+      if (!mismatch && week !== DELIVERY_WEEK) {
+        // Slots repeat. Clear quantities, customizations and any open detail
+        // before rendering a different week's dishes in an already open tab.
+        DELIVERY_WEEK = week;
+        publishedSections = sections;
+        window.HAVN_MENU_CATALOG = { week: week, items: slots.map(function (id) {
+          return { slot: id, name: items[id].name };
+        }) };
+        replaceCatalog(sections);
+      }
+      return { ordering: "open", menuId: city.menuId, catalogWeek: week,
+        deliveryDate: city.deliveryDate, catalogMismatch: mismatch };
     }
     var checking = false;
     var generation = 0;
+    function statusUnavailable() {
+      if (cfg.MENU_STATUS_UNAVAILABLE) cfg.MENU_STATUS_UNAVAILABLE();
+      enterPendingMode(true);
+    }
     function checkAvailability() {
       if (checking || document.hidden) return;
       checking = true;
@@ -2293,17 +2372,27 @@
         generation++;
         checking = false;
         if (ctrl) ctrl.abort();
-        enterPendingMode(true);
+        statusUnavailable();
       }, 6500);
-      fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: "no-store" })
-        .then(function (r) { if (!r.ok) throw new Error("Menu status unavailable"); return r.json(); })
+      function readStatus(endpoint) {
+        return fetch(endpoint, { signal: ctrl ? ctrl.signal : undefined, cache: "no-store",
+          redirect: cfg.OS_ITEMS ? "error" : "follow" })
+          .then(function (r) { if (!r.ok) throw new Error("Menu status unavailable"); return r.json(); });
+      }
+      var request = isCore ? Promise.all([readStatus(url), readStatus(cityUrl)]) : readStatus(url);
+      request
         .then(function (raw) {
           if (generation !== current) return;
           var adapter = window.HAVN_CONFIG && window.HAVN_CONFIG.MENU_STATUS_ADAPTER;
           var data = isCore ? coreStatus(raw) : adapter(raw);
           if (!data) throw new Error("No menu status");
           if ((data.catalogWeek && data.catalogWeek !== DELIVERY_WEEK) || data.catalogMismatch) {
-            enterPendingMode();
+            enterPendingMode(!!cfg.OS_ITEMS);
+            if (cfg.PROTECTED_UPDATE) {
+              var banner = document.getElementById("m-pend-banner");
+              if (banner) banner.textContent = "The menu changed. Open the original menu link again.";
+              return;
+            }
             if (data.menuId && (data.catalogWeek > DELIVERY_WEEK || data.catalogMismatch)) {
               var key = "havn-menu-refresh:" + market + ":" + data.menuId;
               try { if (!sessionStorage.getItem(key)) { sessionStorage.setItem(key, "1"); location.reload(); } } catch (e) { /* retry on next focus */ }
@@ -2326,7 +2415,7 @@
             revealResolvedMenu();
           }
         })
-        .catch(function () { if (generation === current) enterPendingMode(true); })
+        .catch(function () { if (generation === current) statusUnavailable(); })
         .then(function () { if (generation === current) checking = false; clearTimeout(timer); });
     }
     function invalidate() {
@@ -2372,7 +2461,7 @@
   })();
 
   document.querySelectorAll(".m-chip[data-window]").forEach(function (c) {
-    c.classList.toggle("on", c.dataset.window === delWindow);
+    chooseChip(c, c.dataset.window === delWindow);
   });
   refresh();
 })();
